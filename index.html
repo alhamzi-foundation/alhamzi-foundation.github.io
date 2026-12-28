@@ -12,8 +12,6 @@
 html{scroll-behavior:smooth;background:#032b18}
 body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#043927,#032b18);color:#f7fbe9;line-height:1.9;overflow-x:hidden}
 ::selection{background:#d4af37;color:#043927}
-
-/* شاشة الافتتاح */
 #loader{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at top,#0a6b3a,#032b18 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .7s;padding:20px}
 #loader img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #d4af37;box-shadow:0 0 35px rgba(212,175,55,.7);animation:pulse 1.6s infinite}
 .loader-name{font-family:'Amiri',serif;font-weight:700;font-size:clamp(27px,6vw,50px);line-height:1.8;text-align:center;color:#ffd95e;text-shadow:0 4px 18px rgba(0,0,0,.7)}
@@ -21,8 +19,6 @@ body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:linear-grad
 .loader-line{width:min(330px,75vw);height:6px;border-radius:99px;background:linear-gradient(90deg,#00a86b,#ffd95e,#00a86b);background-size:220% 100%;animation:stripMove 1.1s linear infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
 @keyframes stripMove{to{background-position:220% 0}}
-
-/* الترويسة */
 header{background:linear-gradient(135deg,#063d24,#0a6b3a 55%,#063d24);padding:20px 14px 0;box-shadow:0 10px 30px rgba(0,0,0,.4);position:relative;overflow:hidden}
 header:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -40%,rgba(255,217,94,.35),transparent 60%)}
 .header-inner{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;max-width:1100px;margin:auto}
@@ -31,19 +27,13 @@ header:before{content:"";position:absolute;inset:0;background:radial-gradient(ci
 .logo-wrap img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;background:#fff}
 .foundation-name{font-family:'Amiri',serif;font-weight:700;font-size:clamp(24px,5.2vw,47px);line-height:1.6;color:#fff;text-align:center;text-shadow:0 2px 0 #8a6d00,0 6px 16px rgba(0,0,0,.6)}
 .gold-strip{position:relative;height:8px;margin:18px -14px 0;background:linear-gradient(90deg,#046a38,#d4af37,#00a86b,#fff2b0,#d4af37,#046a38);background-size:220% 100%;animation:stripMove 3s linear infinite}
-
-/* التبويبات */
 nav{position:sticky;top:0;z-index:99;display:flex;gap:10px;overflow-x:auto;padding:12px;background:rgba(3,43,24,.96);backdrop-filter:blur(10px);scrollbar-width:none;border-bottom:2px solid rgba(212,175,55,.6)}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:0 0 auto;color:#fff;text-decoration:none;white-space:nowrap;font-weight:900;font-size:16px;padding:9px 20px;border:1.5px solid rgba(212,175,55,.9);border-radius:999px;background:linear-gradient(180deg,#0b7a42,#064d2a);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:.3s}
 nav a:hover,nav a.active{background:linear-gradient(180deg,#ffe27a,#b8860b);color:#063d24;transform:translateY(-2px)}
-
-/* شريط متحرك */
 .ticker{overflow:hidden;background:#021f11;color:#ffd95e;font-weight:700;padding:8px 0;white-space:nowrap;border-bottom:1px solid #d4af37}
 .ticker span{display:inline-block;padding-left:100%;animation:ticker 20s linear infinite}
 @keyframes ticker{to{transform:translateX(100%)}}
-
-/* الواجهة */
 .hero{text-align:center}
 .hero>img{width:100%;height:auto;display:block}
 .intro{padding:42px 20px 36px;background:radial-gradient(circle at top,#0d7a44,#043927 72%)}
@@ -51,8 +41,6 @@ nav a:hover,nav a.active{background:linear-gradient(180deg,#ffe27a,#b8860b);colo
 .intro .fields{font-size:clamp(17px,3.6vw,25px);font-weight:900;color:#fff;margin:12px 0}
 .intro p{max-width:760px;margin:8px auto;color:#eaffef}
 .hero-btns{margin-top:20px}
-
-/* الأقسام والبطاقات */
 section{max-width:1050px;margin:auto;padding:44px 20px;scroll-margin-top:82px}
 h2{font-family:'Amiri',serif;font-size:clamp(28px,5vw,40px);color:#ffd95e;text-align:center;margin:0 0 26px}
 h2:after{content:"";display:block;width:130px;height:5px;margin:10px auto 0;border-radius:99px;background:linear-gradient(90deg,#00a86b,#ffd95e,#00a86b);background-size:200% 100%;animation:stripMove 2.5s linear infinite}
@@ -65,18 +53,12 @@ h3{color:#ffe27a;margin-top:0}
 .btn{display:inline-block;background:linear-gradient(180deg,#ffe27a,#c99700);color:#043927;padding:11px 26px;border-radius:999px;text-decoration:none;font-weight:900;margin:6px;box-shadow:0 7px 18px rgba(0,0,0,.35);transition:.3s}
 .btn:hover{transform:translateY(-3px) scale(1.03)}
 .btn.green{background:linear-gradient(180deg,#12a150,#046a38);color:#fff;border:1px solid #ffd95e}
-
-/* عدادات */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;text-align:center}
 .stat{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.7);border-radius:18px;padding:20px 10px}
 .stat b{font-size:38px;color:#ffd95e;display:block;line-height:1.3}
-
-/* حركة الظهور */
 .reveal{opacity:0;transform:translateY(38px);transition:opacity .85s ease,transform .85s ease}
 .reveal.show{opacity:1;transform:none}
 .card.reveal{transition:opacity .85s,transform .35s,box-shadow .35s}
-
-/* أزرار عائمة */
 .wa-float{position:fixed;bottom:20px;left:18px;z-index:999;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:pulse 2s infinite}
 #topBtn{position:fixed;bottom:20px;right:18px;z-index:999;width:52px;height:52px;border:none;border-radius:50%;background:linear-gradient(180deg,#ffe27a,#b8860b);color:#063d24;font-size:24px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;cursor:pointer}
 footer{text-align:center;padding:32px 18px;background:#021f11;color:#ffd95e;border-top:3px solid #d4af37}
@@ -176,7 +158,8 @@ footer{text-align:center;padding:32px 18px;background:#021f11;color:#ffd95e;bord
 <h2>تواصل معنا</h2>
 <div class="card" style="text-align:center">
 <p>للتواصل مع المؤسسة:</p>
-<a class="btn" href="https://wa.me/967000000000" target="_blank">واتساب</a>
+<a class="btn" href="https://wa.me/967770551600" target="_blank">واتساب</a>
+<a class="btn" href="tel:+967770551600">اتصال</a>
 <a class="btn" href="#">فيسبوك</a>
 <a class="btn" href="#">البريد الإلكتروني</a>
 </div>
@@ -184,10 +167,11 @@ footer{text-align:center;padding:32px 18px;background:#021f11;color:#ffd95e;bord
 
 <footer>
 الجمهورية اليمنية - مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي<br>
-التنموية - الاجتماعية - الخيرية - الإنسانية - الحقوقية
+التنموية - الاجتماعية - الخيرية - الإنسانية - الحقوقية<br>
+<span dir="ltr">+967 770 551 600</span>
 </footer>
 
-<a class="wa-float" href="https://wa.me/967000000000" target="_blank" aria-label="واتساب">💬</a>
+<a class="wa-float" href="https://wa.me/967770551600" target="_blank" aria-label="واتساب">💬</a>
 <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
@@ -195,24 +179,20 @@ window.addEventListener('load',()=>setTimeout(()=>{
  const l=document.getElementById('loader');
  l.style.opacity='0';setTimeout(()=>l.remove(),750);
 },1500));
-
 const io=new IntersectionObserver(es=>es.forEach(e=>{
  if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
 }),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
 const cio=new IntersectionObserver(es=>es.forEach(e=>{
  if(!e.isIntersecting)return;cio.unobserve(e.target);
  const end=+e.target.dataset.count;let n=0;
  const t=setInterval(()=>{n+=Math.ceil(end/45);if(n>=end){n=end;clearInterval(t)}e.target.textContent=n+'+'},35);
 }),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
-
 const links=document.querySelectorAll('#mainNav a');
 links.forEach(a=>a.addEventListener('click',()=>{
  links.forEach(x=>x.classList.remove('active'));a.classList.add('active');
 }));
-
 window.addEventListener('scroll',()=>{
  document.getElementById('topBtn').style.display=window.scrollY>500?'block':'none';
 });
