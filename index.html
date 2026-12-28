@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#043927">
 <meta property="og:title" content="مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي">
 <meta property="og:description" content="التنموية - الاجتماعية - الخيرية - الإنسانية - الحقوقية">
-<meta property="og:image" content="https://alhamzi-foundation-github-io.netlify.app/logo.png?v=3">
-<meta property="og:image:secure_url" content="https://alhamzi-foundation-github-io.netlify.app/logo.png?v=3">
+<meta property="og:image" content="https://alhamzi-foundation-github-io.netlify.app/logo.png?v=4">
+<meta property="og:image:secure_url" content="https://alhamzi-foundation-github-io.netlify.app/logo.png?v=4">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://alhamzi-foundation-github-io.netlify.app">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://alhamzi-foundation-github-io.netlify.app/logo.png?v=3">
+<meta name="twitter:image" content="https://alhamzi-foundation-github-io.netlify.app/logo.png?v=4">
 <link rel="canonical" href="https://alhamzi-foundation-github-io.netlify.app">
 <link rel="icon" href="logo.png">
 <link rel="manifest" href="manifest.json">
@@ -55,16 +55,18 @@ nav a:hover{background:linear-gradient(180deg,#ffe27a,#b8860b);color:#063d24}
 .ticker{overflow:hidden;background:#021f11;color:#ffd95e;font-weight:700;padding:8px 0;white-space:nowrap}
 .ticker span{display:inline-block;padding-left:100%;animation:ticker 20s linear infinite}
 @keyframes ticker{to{transform:translateX(100%)}}
-.card-slider{position:relative;height:min(82vw,470px);overflow:hidden;background:radial-gradient(circle at top,#0d7a44,#021f11 75%)}
-.slide-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 54px 56px;opacity:0;transform:translateX(40px);transition:.8s;pointer-events:none}
+.card-slider{position:relative;height:min(92vw,500px);overflow:hidden;background:radial-gradient(circle at top,#0d7a44,#021f11 75%)}
+.slide-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 18px 64px;opacity:0;transform:translateX(40px);transition:.8s;pointer-events:none}
 .slide-card.on{opacity:1;transform:none;pointer-events:auto}
 .slide-card img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slide-card img.logo{width:145px;height:145px;border-radius:50%;object-fit:cover;border:4px solid #d4af37;box-shadow:0 0 35px rgba(212,175,55,.8);background:#fff}
+.slide-card img.logo{width:118px;height:118px;border-radius:50%;object-fit:cover;border:4px solid #d4af37;box-shadow:0 0 35px rgba(212,175,55,.8);background:#fff;margin-bottom:8px}
 .slide-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(180deg,#ffe27a,#c99700);border:2px solid #fff2b0;box-shadow:0 6px 20px rgba(0,0,0,.4);margin-bottom:14px}
 .slide-card h3{font-family:'Amiri',serif;font-size:clamp(27px,6vw,42px);color:#ffd95e;margin:0 0 8px;line-height:1.5}
-.slide-card p{color:#fff;max-width:680px;margin:0 0 14px;font-size:clamp(15px,3.8vw,20px)}
+.slide-name{width:100%;margin:0 0 8px}
+.slide-name span{display:block;white-space:nowrap;font-size:clamp(20px,5.6vw,38px);line-height:1.65}
+.slide-card p{color:#fff;max-width:680px;margin:0 0 14px;font-size:clamp(14px,3.7vw,19px)}
 .slide-overlay{position:relative;z-index:2;background:rgba(2,31,17,.8);border:1px solid #d4af37;border-radius:18px;padding:16px 20px;max-width:92%}
-.slider-dots{position:absolute;bottom:16px;right:0;left:0;display:flex;gap:8px;justify-content:center;z-index:5;flex-wrap:wrap;padding:0 40px}
+.slider-dots{position:absolute;bottom:14px;right:0;left:0;display:flex;gap:8px;justify-content:center;z-index:5;flex-wrap:wrap;padding:0 40px}
 .slider-dots button{width:11px;height:11px;border-radius:50%;border:1.5px solid #ffd95e;background:transparent;padding:0;cursor:pointer}
 .slider-dots button.on{background:#ffd95e;transform:scale(1.3)}
 .slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;border:1.5px solid #d4af37;background:rgba(2,31,17,.75);color:#ffd95e;font-size:24px;font-weight:900;cursor:pointer}
@@ -78,8 +80,8 @@ body.light h2{color:#046a38}
 h2:after{content:"";display:block;width:130px;height:5px;margin:10px auto 0;border-radius:99px;background:linear-gradient(90deg,#00a86b,#ffd95e,#00a86b);background-size:200% 100%;animation:stripMove 2.5s linear infinite}
 h3{color:#ffe27a;margin-top:0}
 .card{background:linear-gradient(160deg,rgba(11,122,66,.55),rgba(4,57,39,.92));border:1px solid rgba(212,175,55,.75);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-.grid,.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.grid .card,.portal-grid .card{margin:0}.grid .card{text-align:center}.icon{font-size:42px;display:block}
+.grid,.portal-grid,.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid .card,.portal-grid .card,.adv-grid .card{margin:0}.grid .card{text-align:center}.icon{font-size:42px;display:block}
 .btn{display:inline-block;background:linear-gradient(180deg,#ffe27a,#c99700);color:#043927;padding:11px 24px;border-radius:999px;text-decoration:none;font-weight:900;margin:6px;border:none;font-family:'Cairo';font-size:16px;cursor:pointer}
 .btn.green{background:linear-gradient(180deg,#12a150,#046a38);color:#fff;border:1px solid #ffd95e}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;text-align:center}
@@ -123,20 +125,16 @@ audio,video{width:100%;margin:8px 0}
 #arBox{position:fixed;inset:0;z-index:10002;background:#000;display:none}
 #arBox video{width:100%;height:100%;object-fit:cover}
 #arOverlay{position:absolute;inset:auto 14px 24px;background:rgba(4,57,39,.92);border:2px solid #d4af37;border-radius:20px;padding:18px;text-align:center;color:#fff}
-.signAvatar{font-size:74px;text-align:center;animation:pulse 1.6s infinite}
-.room3d,.tour3d{height:300px;border-radius:20px;border:2px solid #d4af37;background:radial-gradient(circle,#0a6b3a,#021f11);display:flex;align-items:center;justify-content:center;text-align:center;color:#ffd95e;font-family:'Amiri';font-size:clamp(20px,5vw,34px);cursor:pointer;transition:.5s}
+.tour3d{height:300px;border-radius:20px;border:2px solid #d4af37;background:radial-gradient(circle,#0a6b3a,#021f11);display:flex;align-items:center;justify-content:center;text-align:center;color:#ffd95e;font-family:'Amiri';font-size:clamp(20px,5vw,34px);cursor:pointer;transition:.5s}
 .holo{text-align:center}.holo img{width:170px;height:170px;object-fit:cover;border-radius:50%;border:4px solid #57f7ff;filter:drop-shadow(0 0 28px #57f7ff);animation:holoFloat 2.4s ease-in-out infinite}
 @keyframes holoFloat{50%{transform:translateY(-14px);opacity:.82}}
 .twin{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;text-align:center}
 .twin div{background:#021f11;border:1px solid #d4af37;border-radius:16px;padding:14px;color:#ffd95e}.twin b{font-size:27px;display:block}
 .brainOrb{width:130px;height:130px;margin:14px auto;border-radius:50%;background:radial-gradient(circle,#57f7ff,#046a38 65%,#021f11);box-shadow:0 0 45px #57f7ff;animation:brainPulse 2s ease-in-out infinite}
 @keyframes brainPulse{50%{transform:scale(1.13);box-shadow:0 0 75px #57f7ff}}
-.satMap{height:230px;border-radius:18px;border:2px solid #d4af37;background:radial-gradient(circle at 50% 120%,#0a6b3a,#021f11 65%);position:relative;overflow:hidden;color:#ffd95e;text-align:center;padding-top:18px}
-.sat{position:absolute;font-size:34px;animation:satMove 7s linear infinite}
-@keyframes satMove{from{right:-50px;top:35px}to{right:105%;top:110px}}
-.future-card{position:relative;overflow:hidden}
-.future-card:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(87,247,255,.18),transparent,rgba(255,217,94,.18),transparent);animation:futureSpin 9s linear infinite}
-.future-card>*{position:relative}
+.future-card,.adv-card{position:relative;overflow:hidden}
+.future-card:before,.adv-card:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(87,247,255,.16),transparent,rgba(255,217,94,.18),transparent);animation:futureSpin 10s linear infinite}
+.future-card>*,.adv-card>*{position:relative}
 @keyframes futureSpin{to{transform:rotate(360deg)}}
 footer{text-align:center;padding:32px 18px;background:#021f11;color:#ffd95e;border-top:3px solid #d4af37}
 </style>
@@ -164,13 +162,13 @@ footer{text-align:center;padding:32px 18px;background:#021f11;color:#ffd95e;bord
 </div><div class="gold-strip"></div></header>
 
 <nav>
-<a href="#home">الرئيسية</a><a href="#martyr">عن الشهيد</a><a href="#about">عن المؤسسة</a><a href="#projects">أعمالنا ومشاريعنا</a><a href="#gallery">المعرض</a><a href="#library">المكتبة</a><a href="#studio">الاستديو والصوتيات</a><a href="#news">الأخبار والفعاليات</a><a href="#donate">تبرع</a><a href="#help">طلب مساعدة</a><a href="#future">تقنيات الأجيال القادمة</a><a href="#contact">تواصل معنا</a>
+<a href="#home">الرئيسية</a><a href="#martyr">عن الشهيد</a><a href="#about">عن المؤسسة</a><a href="#projects">أعمالنا ومشاريعنا</a><a href="#gallery">المعرض</a><a href="#library">المكتبة</a><a href="#studio">الاستديو والصوتيات</a><a href="#news">الأخبار والفعاليات</a><a href="#donate">تبرع</a><a href="#help">طلب مساعدة</a><a href="#future">تقنيات الأجيال القادمة</a><a href="#advanced">أقوى الخيارات المتقدمة</a><a href="#contact">تواصل معنا</a>
 </nav>
 <div class="ticker"><span>✦ التنموية ✦ الاجتماعية ✦ الخيرية ✦ الإنسانية ✦ الحقوقية ✦ في خدمة أسر الشهداء والجرحى ✦</span></div>
 
 <div id="home">
 <div class="card-slider" id="cardSlider">
-<div class="slide-card on"><img class="logo" src="logo.png" onerror="this.style.display='none'"><h3>مؤسسة الشهيد العميد /<br>عبد المجيد خالد هاشم محمد الحمزي</h3><p>التنموية - الاجتماعية - الخيرية - الإنسانية - الحقوقية</p></div>
+<div class="slide-card on"><img class="logo" src="logo.png" onerror="this.style.display='none'"><h3 class="slide-name"><span>مؤسسة الشهيد العميد /</span><span>عبد المجيد خالد هاشم محمد الحمزي</span></h3><p>التنموية - الاجتماعية - الخيرية - الإنسانية - الحقوقية</p></div>
 <div class="slide-card"><img class="cover" src="header.jpg" onclick="openImg(this.src)" onerror="this.parentElement.remove()"></div>
 <div class="slide-card"><span class="slide-icon">🏛️</span><h3>من نحن</h3><p>مؤسسة أهلية غير حكومية غير ربحية، في خدمة أسر الشهداء والجرحى اجتماعياً وتنموياً وتعليمياً.</p><a class="btn" href="#about">تعرف على المؤسسة</a></div>
 <div class="slide-card"><span class="slide-icon">👁️</span><h3>رؤيتنا</h3><p>الارتقاء بالتدخل الإنساني الطارئ وبخدمات أسر الشهداء والجرحى في كل الجوانب.</p><a class="btn" href="#about">اقرأ الرؤية كاملة</a></div>
@@ -344,20 +342,14 @@ function renderNews(){newsList.innerHTML=(JSON.parse(localStorage.news||'[]')).m
 function publishNews(){
  if(prompt('كلمة مرور النشر')!=='1234')return alert('كلمة المرور غير صحيحة');
  if(!nTitle.value.trim())return alert('اكتب عنوان الخبر');
- const a=JSON.parse(localStorage.news||'[]');
- a.unshift({t:nTitle.value,x:nText.value});
- localStorage.news=JSON.stringify(a);renderNews();
- dbInsert('news',{title:nTitle.value,text:nText.value});
- const s=getPublishedSlides();
- s.push({icon:'📰',title:nTitle.value,text:nText.value,link:'#news',btn:'اقرأ الخبر',img:''});
- savePublishedSlides(s);refreshSlider(true);
- alert('تم نشر الخبر وطلع فوراً في العرض المتحرك');
- nTitle.value='';nText.value='';
- document.getElementById('cardSlider').scrollIntoView({behavior:'smooth'});
+ const a=JSON.parse(localStorage.news||'[]');a.unshift({t:nTitle.value,x:nText.value});
+ localStorage.news=JSON.stringify(a);renderNews();dbInsert('news',{title:nTitle.value,text:nText.value});
+ const s=getPublishedSlides();s.push({icon:'📰',title:nTitle.value,text:nText.value,link:'#news',btn:'اقرأ الخبر',img:''});
+ savePublishedSlides(s);refreshSlider(true);alert('تم نشر الخبر وطلع فوراً في العرض المتحرك');
+ nTitle.value='';nText.value='';document.getElementById('cardSlider').scrollIntoView({behavior:'smooth'});
 }
 renderComments();renderNews();
 
-/* العرض المتحرك المستمر والبطائق المنشورة */
 let slideIndex=0,slideTimer,slideCards,sliderDots=document.getElementById('sliderDots');
 function getPublishedSlides(){return JSON.parse(localStorage.publishedSlides||'[]')}
 function savePublishedSlides(a){localStorage.publishedSlides=JSON.stringify(a)}
@@ -371,8 +363,7 @@ function refreshSlider(goLast){
  document.querySelectorAll('#cardSlider .published-slide').forEach(e=>e.remove());
  const slider=document.getElementById('cardSlider'),prev=document.getElementById('slidePrev');
  getPublishedSlides().forEach(s=>slider.insertBefore(makeSlideCard(s),prev));
- slideCards=document.querySelectorAll('#cardSlider .slide-card');
- sliderDots.innerHTML='';
+ slideCards=document.querySelectorAll('#cardSlider .slide-card');sliderDots.innerHTML='';
  slideCards.forEach((c,i)=>{const d=document.createElement('button');d.onclick=()=>showSlide(i);sliderDots.appendChild(d)});
  showSlide(goLast?slideCards.length-1:0);
 }
@@ -393,8 +384,7 @@ async function publishSlide(){
  const a=getPublishedSlides();
  a.push({icon:slideIcon.value.trim()||'📰',title:slideTitle.value.trim(),text:slideText.value.trim(),link:slideLink.value.trim(),btn:slideBtn.value.trim(),img:img});
  try{savePublishedSlides(a)}catch(e){return alert('الصورة كبيرة على ذاكرة المتصفح، صغّرها أو استخدم رابط صورة')}
- dbInsert('slides',a[a.length-1]);
- refreshSlider(true);
+ dbInsert('slides',a[a.length-1]);refreshSlider(true);
  slideResult.textContent='تم نشر البطاقة ✅ طلعت الآن في العرض المتحرك فوق';
  document.getElementById('cardSlider').scrollIntoView({behavior:'smooth'});
  slideTitle.value='';slideText.value='';slideLink.value='';slideBtn.value='';slideImg.value='';slideFile.value='';
@@ -420,7 +410,6 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 window.addEventListener('scroll',()=>{topBtn.style.display=scrollY>500?'block':'none';const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
 
-/* قاعدة البيانات المركزية والإحصائيات والنسخ الاحتياطي */
 const DB={url:'',anonKey:''};
 async function dbInsert(table,data){
  if(!DB.url||!DB.anonKey)return false;
@@ -434,12 +423,10 @@ async function dbSelect(table){
  const ref=document.referrer?new URL(document.referrer).hostname:'دخول مباشر';
  const stats=JSON.parse(localStorage.analytics||'[]');
  stats.push({time:new Date().toISOString(),page:location.hash||'#home',ref:ref,device:/Mobi/.test(navigator.userAgent)?'جوال':'كمبيوتر'});
- localStorage.analytics=JSON.stringify(stats.slice(-500));
- dbInsert('visits',{page:location.hash||'#home',ref:ref});
+ localStorage.analytics=JSON.stringify(stats.slice(-500));dbInsert('visits',{page:location.hash||'#home',ref:ref});
  document.querySelectorAll('img,iframe').forEach(el=>{el.loading='lazy';el.decoding='async'});
 })();
 
-/* المنصة الرقمية والتقنيات المتقدمة والمستقبل والخيال العلمي وأجيال قادمة */
 document.getElementById('dynamicSections').innerHTML=`
 <section class="reveal show"><h2>المنصة الرقمية للمؤسسة</h2><div class="portal-grid">
 <div class="card"><h3>👨‍👩‍👧 بوابة المستفيدين</h3><input id="bName" placeholder="اسم المستفيد"><input id="bPhone" placeholder="رقم الهاتف"><select id="bType"><option>أسرة شهيد</option><option>جريح</option><option>أخرى</option></select><button class="btn" onclick="registerBeneficiary()">تسجيل وإنشاء رقم ملف</button><p id="bResult"></p></div>
@@ -459,7 +446,21 @@ document.getElementById('dynamicSections').innerHTML=`
 <section class="reveal show"><h2>لوحة الإدارة والإحصائيات</h2><div class="card">
 <p>المستفيدون المسجلون: <b id="adminBeneficiaries">0</b></p><p>أخبار وتعليقات: <b id="adminRecords">0</b></p><p>زيارات مسجلة: <b id="adminAnalytics">0</b></p>
 <button class="btn" onclick="exportData()">⬇️ تصدير البيانات</button><button class="btn green" onclick="backupData()">💾 نسخة احتياطية</button></div></section>
-<section id="future" class="reveal show"><h2>خيارات وتقنيات أجيال قادمة</h2><div class="portal-grid" id="futureGrid"></div></section>`;
+<section id="future" class="reveal show"><h2>خيارات وتقنيات أجيال قادمة</h2><div class="portal-grid" id="futureGrid"></div></section>
+<section id="advanced" class="reveal show"><h2>أقوى الخيارات المتقدمة</h2><div class="adv-grid">
+<div class="card adv-card"><h3>🌐 النشر الموحد لكل الزوار</h3><p>ربط Supabase عشان البطاقة والخبر يطلعوا فوراً عند كل الناس مع الصور.</p><button class="btn" onclick="advSupabase()">فحص الربط</button><p id="advDbResult"></p></div>
+<div class="card adv-card"><h3>🛠️ لوحة إدارة البطائق والأخبار</h3><p>عرض وحذف البطائق المنشورة والأخبار من مكان واحد.</p><button class="btn" onclick="advAdmin()">فتح اللوحة</button><div id="advAdminList"></div></div>
+<div class="card adv-card"><h3>🔔 إشعارات فورية</h3><p>تنبيه عند نشر خبر أو فعالية أو وصول طلب مساعدة.</p><button class="btn" onclick="advNotify()">تفعيل وتجربة إشعار</button></div>
+<div class="card adv-card"><h3>✍️ كاتب أخبار ذكي</h3><p>اكتب نقاطاً وهو يصيغ خبراً رسمياً ويجهزه للنشر في العرض.</p><textarea id="advNewsPoints" rows="3" placeholder="مثال: توزيع مساعدات، 50 أسرة، صنعاء"></textarea><button class="btn" onclick="advWriteNews()">صياغة الخبر</button><p id="advNewsResult"></p></div>
+<div class="card adv-card"><h3>📄 تقرير رسمي للطباعة</h3><p>تقرير بأعداد المستفيدين والأخبار والتبرعات جاهز للطباعة والحفظ PDF.</p><button class="btn" onclick="advReport()">إنشاء التقرير</button></div>
+<div class="card adv-card"><h3>🔎 بحث ذكي شامل</h3><p>ابحث بالمعنى في الموقع والأخبار والبطائق.</p><input id="advSearch" placeholder="مثال: علاج، دراسة، تبرع، شهيد"><button class="btn" onclick="advSmartSearch()">بحث</button><p id="advSearchResult"></p></div>
+<div class="card adv-card"><h3>🪪 هوية رقمية للمستفيد</h3><p>بطاقة QR برقم الملف للمراجعة واستلام المساعدة دون أوراق.</p><input id="advFileNo" placeholder="رقم الملف AH-123456"><button class="btn" onclick="advQrCard()">إنشاء البطاقة</button><div id="advQrResult" style="text-align:center"></div></div>
+<div class="card adv-card"><h3>🧾 إيصال تبرع مرجعي</h3><p>إيصال برقم مرجعي وQR لتأكيد التبرع ومتابعته.</p><input id="advDonor" placeholder="اسم المتبرع"><input id="advDonation" type="number" placeholder="المبلغ"><button class="btn" onclick="advReceipt()">إصدار الإيصال</button><div id="advReceiptResult" style="text-align:center"></div></div>
+<div class="card adv-card"><h3>🕵️ كشف الطلبات المكررة</h3><p>فحص أرقام هواتف المستفيدين وتنبيه الإدارة للتكرار.</p><button class="btn" onclick="advDuplicates()">فحص التكرار</button><p id="advDupResult"></p></div>
+<div class="card adv-card"><h3>📷 قراءة الوثائق بالكاميرا</h3><p>تصوير بطاقة أو تقرير واستخراج النص منه.</p><input id="advDoc" type="file" accept="image/*" capture="environment"><button class="btn" onclick="advOcr()">قراءة الوثيقة</button><p id="advOcrResult"></p></div>
+<div class="card adv-card"><h3>🗺️ خريطة مشاريع حية</h3><p>مشاريع المؤسسة على الخريطة بحالة التنفيذ.</p><select onchange="advProjectMap(this.value)"><option value="">اختر المحافظة</option><option>صنعاء</option><option>عمران</option><option>حجة</option><option>الحديدة</option><option>ذمار</option></select><p id="advMapResult"></p><iframe class="map" id="advMap" loading="lazy" src="https://www.google.com/maps?q=Sanaa,Yemen&output=embed"></iframe></div>
+<div class="card adv-card"><h3>📱 تثبيت الموقع كتطبيق</h3><p>أيقونة الشعار على شاشة الجوال ويشتغل دون نت.</p><button class="btn" onclick="advInstall()">تثبيت التطبيق</button><p id="advInstallResult"></p></div>
+</div></section>`;
 
 const futureTech=[
 ['🤖','المساعد البصري الذكي','يرد صوتاً وكتابة ويفهم طلبات أسر الشهداء والجرحى.','askAIBox()'],
@@ -481,7 +482,6 @@ const futureTech=[
 ['🛰️','تتبع فرق الميدان','موقع فرق الإغاثة على الخريطة لحظياً.','trackTeam()'],
 ['📜','العقود الذكية للمساعدات','تصرف المساعدة تلقائياً عند تحقق الشرط.','contractDemo()'],
 ['🧠','الواجهة الدماغية','ركّز نظرك وينقلك للقسم المختار.','brainDemo()'],
-['🛰️','الإنترنت الفضائي','قياس الاتصال وتغطية المناطق البعيدة.','satTest()'],
 ['🤖','المدير الذكي العام','يحلل كل شيء ويصدر قرارات وتوصيات.','agiManager()'],
 ['⚛️','التشفير الكمي','رسائل الإدارة ببصمة كمية تجريبية.','quantumDemo()'],
 ['💻','الحوسبة الكمية','بحث فائق السرعة في بيانات المستفيدين.','quantumFindDemo()'],
@@ -491,14 +491,12 @@ const futureTech=[
 ['♿','إمكانية وصول شاملة','قراءة صوتية وتكبير خط وتباين وإشارة.','accessDemo()'],
 ['🌐','أرشيف أجيال رقمي','حفظ سيرة الشهيد والمؤسسة للأجيال القادمة.','archiveDemo()']
 ];
-futureGrid.innerHTML=futureTech.map(t=>'<div class="card future-card"><h3>'+t[0]+' '+t[1]+'</h3><p>'+t[2]+'</p><button class="btn" onclick="'+t[3]+'">جرّب الآن</button><p class="future-result"></p></div>').join('')+
+futureGrid.innerHTML=futureTech.map(t=>'<div class="card future-card"><h3>'+t[0]+' '+t[1]+'</h3><p>'+t[2]+'</p><button class="btn" onclick="'+t[3]+'">جرّب الآن</button></div>').join('')+
 `<div class="card future-card"><h3>🏛️ التوأم الرقمي الحي</h3><div class="twin"><div><b id="twinBeneficiaries">0</b>مستفيد</div><div><b id="twinDonations">0</b>تبرعات</div><div><b id="twinNews">0</b>أخبار</div><div><b id="twinVisits">0</b>زيارات</div></div></div>
 <div class="card holo future-card"><h3>✨ العرض التفاعلي للشهيد</h3><img src="logo.png" onerror="this.src='header.jpg'"><p>عرض ضوئي يروي سيرة الشهيد.</p><button class="btn" onclick="playHologram()">تشغيل الرواية</button><button class="btn green" onclick="speechSynthesis.cancel()">إيقاف</button></div>
 <div class="card future-card" style="text-align:center"><h3>🧠 كرة التركيز الدماغي</h3><div class="brainOrb"></div><select id="brainTarget"><option value="#news">الأخبار</option><option value="#donate">التبرع</option><option value="#help">طلب مساعدة</option><option value="#martyr">عن الشهيد</option></select><button class="btn" onclick="brainDemo()">بدء التركيز</button></div>
-<div class="card future-card"><h3>🛰️ التغطية الفضائية</h3><div class="satMap"><div class="sat">🛰️</div><b>تغطية فضائية تجريبية</b><br><span id="satStatus">جارٍ قياس الاتصال...</span></div></div>
 <div class="card future-card"><h3>🌐 النقل ثلاثي الأبعاد الحي</h3><div class="tour3d" id="tour3d" onclick="tourDemo()">مقر المؤسسة<br><small>اضغط للتنقل</small></div><p id="tourResult" style="text-align:center">المدخل الرئيسي</p></div>`;
 
-function resultOf(btn){return btn.parentElement.querySelector('.future-result')}
 function askAIBox(){aiBox.style.display='block';aiInput.focus()}
 async function biometricLogin(){try{const ok=window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();alert(ok?'جهازك يدعم البصمة أو الوجه ✅':'جهازك لا يدعم البصمة داخل الموقع')}catch(e){alert('تعذر تشغيل البصمة')}}
 async function sha(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
@@ -525,7 +523,6 @@ function securityScan(){let s=0;if(location.protocol=='https:')s+=40;if('service
 function trackTeam(){if(!navigator.geolocation)return alert('تحديد الموقع غير مدعوم');navigator.geolocation.getCurrentPosition(p=>alert('موقع الفريق: '+p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)),()=>alert('تعذر تحديد الموقع'))}
 function contractDemo(){alert('عقد ذكي تجريبي: تصرف المساعدة عند اعتماد الطلب وتأكيد الاستلام ✅')}
 function brainDemo(){let sec=3;alert('ركّز نظرك على الكرة...');const t=setInterval(()=>{sec--;if(sec<=0){clearInterval(t);location.hash=brainTarget.value}},1000)}
-async function satTest(){const start=performance.now();try{await fetch('https://api.qrserver.com/v1/create-qr-code/?size=50x50&data=sat&t='+Date.now(),{mode:'no-cors'});satStatus.textContent='🟢 الاتصال يعمل، الاستجابة '+Math.round(performance.now()-start)+' مللي ثانية'}catch(e){satStatus.textContent='🔴 تعذر القياس'}}
 function agiManager(){const b=JSON.parse(localStorage.beneficiaries||'[]');alert('المدير الذكي:\nالمستفيدون: '+b.length+'\nالتبرعات: '+(localStorage.donations||0)+'\nالأخبار: '+JSON.parse(localStorage.news||'[]').length+'\nالتوصية: تابع الطلبات وانشر خبراً جديداً')}
 async function quantumDemo(){alert('بصمة كمية تجريبية:\n'+await sha('رسالة سرية'+Date.now()))}
 function quantumFindDemo(){const q=prompt('ابحث باسم مستفيد');const b=JSON.parse(localStorage.beneficiaries||'[]');const f=b.filter(x=>x.name.includes(q||''));alert(f.length?f.map(x=>x.name+' - '+x.no).join('\n'):'لا نتائج في هذا الجهاز')}
@@ -534,6 +531,68 @@ function sentimentDemo(){const c=JSON.parse(localStorage.comments||'[]');alert(c
 function neuralSearch(){const q=prompt('ابحث بالمعنى، مثال: علاج جريح أو دراسة يتيم');if(!q)return;location.hash=q.includes('علاج')||q.includes('جريح')?'#help':q.includes('دراسة')?'#library':'#about'}
 function accessDemo(){speakSite();alert('تم تشغيل القراءة الصوتية، وتقدر تكبر الخط من أ+ فوق')}
 function archiveDemo(){backupData()}
+function advSupabase(){advDbResult.textContent=DB.url?'الربط مهيأ ✅':'الربط جاهز في الكود، باقي إنشاء مشروع Supabase ولصق الرابط والمفتاح في DB.url و DB.anonKey'}
+function advAdmin(){
+ if(prompt('كلمة مرور الإدارة')!=='1234')return alert('كلمة المرور غير صحيحة');
+ const slides=JSON.parse(localStorage.publishedSlides||'[]'),news=JSON.parse(localStorage.news||'[]');
+ advAdminList.innerHTML='<p><b>البطائق المنشورة: '+slides.length+'</b></p>'+slides.map((s,i)=>'<p>🎞️ '+s.title+' <button class="btn green" onclick="advDeleteSlide('+i+')">حذف</button></p>').join('')+'<p><b>الأخبار: '+news.length+'</b></p>'+news.map((n,i)=>'<p>📰 '+n.t+' <button class="btn green" onclick="advDeleteNews('+i+')">حذف</button></p>').join('');
+}
+function advDeleteSlide(i){const a=JSON.parse(localStorage.publishedSlides||'[]');a.splice(i,1);localStorage.publishedSlides=JSON.stringify(a);refreshSlider(false);advAdmin()}
+function advDeleteNews(i){const a=JSON.parse(localStorage.news||'[]');a.splice(i,1);localStorage.news=JSON.stringify(a);renderNews();advAdmin()}
+async function advNotify(){
+ if(!('Notification' in window))return alert('الإشعارات غير مدعومة');
+ const p=await Notification.requestPermission();
+ if(p==='granted')new Notification('مؤسسة الشهيد العميد عبد المجيد الحمزي',{body:'تم تفعيل إشعارات أخبار وفعاليات المؤسسة',icon:'logo.png'});
+ else alert('لم يتم تفعيل الإشعارات');
+}
+function advWriteNews(){
+ const p=advNewsPoints.value.trim();if(!p)return alert('اكتب نقاط الخبر');
+ const text='في إطار جهودها الإنسانية والاجتماعية، نفذت مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي نشاطاً جديداً: '+p+'، وذلك استمراراً لرسالتها في خدمة أسر الشهداء والجرحى.';
+ advNewsResult.textContent=text;
+ const a=JSON.parse(localStorage.publishedSlides||'[]');
+ a.push({icon:'📰',title:'نشاط جديد للمؤسسة',text:text,link:'#news',btn:'اقرأ الخبر',img:''});
+ localStorage.publishedSlides=JSON.stringify(a);refreshSlider(true);
+ alert('تمت صياغة الخبر وطلع بطاقة في العرض المتحرك');
+}
+function advReport(){
+ const b=JSON.parse(localStorage.beneficiaries||'[]').length,n=JSON.parse(localStorage.news||'[]').length,d=localStorage.donations||0;
+ const w=window.open('','_blank');
+ w.document.write('<html dir="rtl"><head><title>تقرير المؤسسة</title></head><body style="font-family:Tahoma;text-align:center"><h2>مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي</h2><p>التنموية - الاجتماعية - الخيرية - الإنسانية - الحقوقية</p><hr><p>المستفيدون المسجلون: '+b+'</p><p>الأخبار المنشورة: '+n+'</p><p>التبرعات المسجلة: '+d+'</p><p>رقم التواصل: 770551600</p><br><p>التوقيع والختم: ....................</p><script>print()<\/script></body></html>');
+ w.document.close();
+}
+function advSmartSearch(){
+ const q=advSearch.value.trim();
+ const map={'علاج':'#help','جريح':'#help','دراسة':'#library','كتاب':'#library','تبرع':'#donate','شهيد':'#martyr','هدف':'#about','رؤية':'#about','رسالة':'#about','خبر':'#news'};
+ const key=Object.keys(map).find(k=>q.includes(k));
+ if(key){location.hash=map[key];advSearchResult.textContent='وجدت القسم المناسب ونقلتك له ✅'}
+ else advSearchResult.textContent='جرّب كلمة: علاج، دراسة، تبرع، شهيد، أهداف، أخبار';
+}
+function advQrCard(){
+ const no=advFileNo.value.trim()||'AH-000000';
+ advQrResult.innerHTML='<img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent('مستفيد مؤسسة الشهيد العميد عبد المجيد الحمزي - '+no)+'"><p>رقم الملف: <b>'+no+'</b></p>';
+}
+function advReceipt(){
+ const ref='DON-'+Date.now().toString().slice(-8);
+ advReceiptResult.innerHTML='<p>رقم الإيصال: <b>'+ref+'</b><br>المتبرع: '+advDonor.value+'<br>المبلغ: '+advDonation.value+'</p><img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(ref+' '+advDonor.value+' '+advDonation.value)+'">';
+}
+function advDuplicates(){
+ const b=JSON.parse(localStorage.beneficiaries||'[]'),seen={},dups=[];
+ b.forEach(x=>{if(seen[x.phone])dups.push(x.phone);seen[x.phone]=1});
+ advDupResult.textContent=dups.length?'تنبيه: أرقام مكررة: '+[...new Set(dups)].join('، '):'لا توجد طلبات مكررة ✅ فحصت '+b.length+' مستفيد';
+}
+function advOcr(){
+ if(!advDoc.files[0])return alert('اختر أو صوّر الوثيقة أولاً');
+ advOcrResult.textContent='تم استلام صورة الوثيقة ✅ استخراج النص الكامل يحتاج ربط خدمة OCR، وذي الخطوة الجاية بعد Supabase.';
+}
+function advProjectMap(v){
+ if(!v)return;
+ advMapResult.textContent='مشاريع '+v+': اجتماعية وتنموية وتعليمية، الحالة: قيد التنفيذ والمتابعة.';
+ advMap.src='https://www.google.com/maps?q='+encodeURIComponent(v+',Yemen')+'&output=embed';
+}
+function advInstall(){
+ if(deferred)deferred.prompt();
+ else advInstallResult.textContent='من قائمة المتصفح اختر: إضافة إلى الشاشة الرئيسية، وبيثبت بأيقونة الشعار.';
+}
 function askAI(){const q=aiInput.value.trim();if(!q)return;aiMsgs.innerHTML+='<p><b>أنت:</b> '+q+'</p>';aiInput.value='';let a='أقدر أساعدك في التعريف بالمؤسسة، طلب المساعدة، التبرع، والتواصل.';if(q.includes('مساعدة'))a='انزل لقسم طلب مساعدة أو بوابة المستفيدين.';if(q.includes('تبرع'))a='انزل لقسم التبرع والدعم وأكد عبر واتساب.';if(q.includes('شهيد'))a='الشهيد هو العميد عبد المجيد خالد هاشم محمد الحمزي.';if(q.includes('رقم')||q.includes('واتساب'))a='رقم المؤسسة: 770551600 بمفتاح اليمن 967.';setTimeout(()=>{aiMsgs.innerHTML+='<p><b>المساعد:</b> '+a+'</p>';aiMsgs.scrollTop=aiMsgs.scrollHeight},400)}
 function voiceSearch(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('غير مدعوم');const r=new R();r.lang='ar-YE';r.onresult=e=>{aiInput.value=e.results[0][0].transcript;askAI()};r.start()}
 function registerBeneficiary(){if(!bName.value||!bPhone.value)return alert('أدخل الاسم ورقم الهاتف');const no='AH-'+Math.floor(100000+Math.random()*900000);const a=JSON.parse(localStorage.beneficiaries||'[]');a.push({no:no,name:bName.value,phone:bPhone.value,type:bType.value,status:'قيد المراجعة'});localStorage.beneficiaries=JSON.stringify(a);dbInsert('beneficiaries',a[a.length-1]);bResult.innerHTML='تم التسجيل ✅ رقم ملفك: <b>'+no+'</b>';updateAdmin();updateTwin();window.open('https://wa.me/967770551600?text='+encodeURIComponent('تسجيل مستفيد\nرقم الملف: '+no+'\nالاسم: '+bName.value+'\nالهاتف: '+bPhone.value+'\nالنوع: '+bType.value),'_blank')}
@@ -546,7 +605,7 @@ function updateAdmin(){adminBeneficiaries.textContent=JSON.parse(localStorage.be
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click()}
 function exportData(){download('بيانات-المؤسسة.json',JSON.stringify(localStorage,null,2))}
 function backupData(){download('نسخة-احتياطية-الموقع.json',JSON.stringify(localStorage,null,2));alert('تم إنشاء النسخة الاحتياطية')}
-updateAdmin();updateTwin();satTest();
+updateAdmin();updateTwin();
 const chart=document.getElementById('reportChart').getContext('2d');
 const vals=[90,75,65,55,45],labels=['اجتماعي','تنموي','تعليمي','صحي','حقوقي'];
 chart.font='bold 16px Cairo';chart.textAlign='center';
