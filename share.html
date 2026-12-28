@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صورة مشاركة المؤسسة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:#032b18;color:#fff;text-align:center;padding:20px}
+canvas{width:100%;max-width:900px;height:auto;border:3px solid #d4af37;border-radius:18px;background:#043927}
+button{background:linear-gradient(180deg,#ffe27a,#c99700);color:#043927;border:none;border-radius:999px;padding:14px 30px;font-family:'Cairo';font-size:18px;font-weight:900;cursor:pointer;margin:16px 6px}
+p{color:#ffd95e;font-weight:700}
+</style>
+</head>
+<body>
+<h2>صورة مشاركة واتساب وتلجرام</h2>
+<canvas id="shareCanvas" width="1200" height="630"></canvas>
+<br>
+<button onclick="drawShare()">🔄 إعادة الرسم</button>
+<button onclick="downloadShare()">⬇️ تنزيل share.jpg</button>
+<p id="msg">جارٍ رسم الصورة...</p>
+
+<script>
+const canvas=document.getElementById('shareCanvas');
+const ctx=canvas.getContext('2d');
+
+async function drawShare(){
+ await document.fonts.ready;
+ const g=ctx.createRadialGradient(600,40,50,600,330,850);
+ g.addColorStop(0,'#0d7a44');g.addColorStop(.55,'#043927');g.addColorStop(1,'#021f11');
+ ctx.fillStyle=g;ctx.fillRect(0,0,1200,630);
+
+ ctx.strokeStyle='#d4af37';ctx.lineWidth=10;ctx.strokeRect(18,18,1164,594);
+ ctx.strokeStyle='rgba(255,242,176,.75)';ctx.lineWidth=3;ctx.strokeRect(36,36,1128,558);
+
+ const img=new Image();
+ img.onload=function(){
+  const cx=600,cy=205,r=128;
+  ctx.save();
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.clip();
+  ctx.fillStyle='#fff';ctx.fillRect(cx-r,cy-r,r*2,r*2);
+  const side=Math.min(img.width,img.height);
+  const sx=(img.width-side)/2,sy=(img.height-side)/2;
+  ctx.drawImage(img,sx,sy,side,side,cx-r,cy-r,r*2,r*2);
+  ctx.restore();
+
+  ctx.beginPath();ctx.arc(cx,cy,r+5,0,Math.PI*2);
+  ctx.strokeStyle='#d4af37';ctx.lineWidth=9;
+  ctx.shadowColor='rgba(212,175,55,.9)';ctx.shadowBlur=28;ctx.stroke();ctx.shadowBlur=0;
+
+  ctx.textAlign='center';
+  ctx.fillStyle='#ffffff';ctx.font='700 54px Amiri';
+  ctx.fillText('مؤسسة الشهيد العميد /',600,420);
+  ctx.fillStyle='#ffd95e';ctx.font='700 58px Amiri';
+  ctx.fillText('عبد المجيد خالد هاشم محمد الحمزي',600,492);
+
+  const line=ctx.createLinearGradient(250,0,950,0);
+  line.addColorStop(0,'#00a86b');line.addColorStop(.5,'#ffd95e');line.addColorStop(1,'#00a86b');
+  ctx.fillStyle=line;ctx.fillRect(300,520,600,6);
+
+  ctx.fillStyle='#ffffff';ctx.font='900 31px Cairo';
+  ctx.fillText('التنموية - الاجتماعية - الخيرية - الإنسانية - الحقوقية',600,578);
+  document.getElementById('msg').textContent='الصورة جاهزة ✅ اضغط تنزيل share.jpg';
+ };
+ img.onerror=function(){
+  document.getElementById('msg').textContent='ما لقيت logo.png، تأكد إنه جنب share.html بنفس الاسم';
+ };
+ img.src='logo.png?v='+Date.now();
+}
+
+function downloadShare(){
+ const a=document.createElement('a');
+ a.download='share.jpg';
+ a.href=canvas.toDataURL('image/jpeg',0.88);
+ a.click();
+}
+drawShare();
+</script>
+</body>
+</html>
