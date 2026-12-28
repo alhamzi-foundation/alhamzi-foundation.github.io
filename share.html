@@ -49,21 +49,21 @@ async function drawShare(){
   /* خط ذهبي فاصل */
   ctx.fillStyle='#d4af37';ctx.fillRect(690,105,5,420);
 
-  /* الاسم والمجالات بجانب الشعار */
+  /* الاسم والمجالات بجانب الشعار، بعرض أقصى عشان ما ينقص شيء */
   ctx.textAlign='center';
-  ctx.fillStyle='#ffffff';ctx.font='700 58px Amiri';
-  ctx.fillText('مؤسسة الشهيد العميد /',365,235);
+  ctx.fillStyle='#ffffff';ctx.font='700 54px Amiri';
+  ctx.fillText('مؤسسة الشهيد العميد /',360,235,600);
 
-  ctx.fillStyle='#ffd95e';ctx.font='700 50px Amiri';
-  ctx.fillText('عبد المجيد خالد هاشم محمد الحمزي',365,320);
+  ctx.fillStyle='#ffd95e';ctx.font='700 42px Amiri';
+  ctx.fillText('عبد المجيد خالد هاشم محمد الحمزي',360,320,600);
 
   const line=ctx.createLinearGradient(90,0,640,0);
   line.addColorStop(0,'#00a86b');line.addColorStop(.5,'#ffd95e');line.addColorStop(1,'#00a86b');
   ctx.fillStyle=line;ctx.fillRect(110,360,510,6);
 
-  ctx.fillStyle='#ffffff';ctx.font='900 34px Cairo';
-  ctx.fillText('الاجتماعية - التنموية - الخيرية',365,435);
-  ctx.fillText('الإنسانية - الحقوقية',365,495);
+  ctx.fillStyle='#ffffff';ctx.font='900 32px Cairo';
+  ctx.fillText('الاجتماعية - التنموية - الخيرية',360,435,600);
+  ctx.fillText('الإنسانية - الحقوقية',360,495,600);
 
   document.getElementById('msg').textContent='الصورة جاهزة ✅ اضغط تنزيل share.jpg';
  };
