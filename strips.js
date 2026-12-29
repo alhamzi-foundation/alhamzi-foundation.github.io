@@ -27,24 +27,29 @@ function loaderFix(){
   e.style.setProperty('text-align','center','important');
  });
 }
-/* شريط ثابت تحت النوافذ بعد ما تثبت، الكتابة بس تتحرك داخله ببطء */
+/* شريط ثابت تحت النوافذ بعد اختفاء شاشة الانتظار، الكتابة بس تتحرك داخله */
 var lastBottom=0,stable=0;
 function headStrip(){
  var old=document.getElementById('headStrip');
- if(old&&old.dataset.fixed==='6')return;
+ if(old&&old.dataset.fixed==='7')return;
  if(old){old.remove();document.body.style.removeProperty('padding-top');}
  var txt='مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي - الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية (تعمل في المجال الاجتماعي والإنساني لأسر الشهداء والجرحى) ✦ ';
  function imp(e,p,v){e.style.setProperty(p,v,'important');}
- var nav=null;
+ var nav=null,topBtn=null;
  document.querySelectorAll('a,button,div,span').forEach(function(e){
-  if(e.children.length===0&&e.textContent.trim()==='الرئيسية'&&!nav)nav=e;
+  if(e.children.length!==0)return;
+  var t=e.textContent.trim();
+  if(t==='الرئيسية'&&!nav)nav=e;
+  if(t==='قراءة'&&!topBtn)topBtn=e;
  });
- if(!nav)return;
- var r0=nav.getBoundingClientRect();
- if(r0.bottom<200||r0.width<40){stable=0;return;}
+ if(!nav||!topBtn)return;
+ var r0=nav.getBoundingClientRect(),rt=topBtn.getBoundingClientRect();
+ if(r0.bottom<200||r0.width<40||rt.top<0||rt.top>200){stable=0;return;}
+ var hit=document.elementFromPoint(r0.left+r0.width/2,r0.top+r0.height/2);
+ if(!hit||!(hit===nav||nav.contains(hit)||hit.contains(nav))){stable=0;return;}
  if(Math.abs(r0.bottom-lastBottom)<2)stable++;else{stable=0;lastBottom=r0.bottom;}
- if(stable<10)return;
- var bar=document.createElement('div');bar.id='headStrip';bar.dataset.fixed='6';
+ if(stable<5)return;
+ var bar=document.createElement('div');bar.id='headStrip';bar.dataset.fixed='7';
  imp(bar,'position','fixed');imp(bar,'left','0');imp(bar,'right','0');
  imp(bar,'top',(r0.bottom+8)+'px');
  imp(bar,'width','100vw');imp(bar,'height','56px');imp(bar,'min-height','56px');
