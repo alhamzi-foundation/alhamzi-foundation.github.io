@@ -85,7 +85,7 @@ window.publishNews=function(title,text){
  var txt=bar.textContent.replace('عاجل','').trim();
  bar.innerHTML='<b>عاجل</b><span class="tickerWrap"><span class="ticker">'+txt+' &nbsp;&nbsp;•&nbsp;&nbsp; '+txt+' &nbsp;&nbsp;•&nbsp;&nbsp; </span></span>';
  var s=document.createElement('style');
- s.textContent=".breaking{display:flex!important;align-items:center;gap:10px}.breaking b{flex:none}.tickerWrap{overflow:hidden;flex:1}.ticker{display:inline-block;white-space:nowrap;animation:tickerMove 18s linear infinite}@keyframes tickerMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}";
+ s.textContent=".breaking{display:flex!important;align-items:center;gap:10px}.breaking b{flex:none}.tickerWrap{overflow:hidden;flex:1;background:transparent!important}.ticker{display:inline-block;white-space:nowrap;background:transparent!important;color:#fff!important;box-shadow:none!important;animation:tickerMove 18s linear infinite}@keyframes tickerMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}";
  document.head.appendChild(s);
 })();
 })();
