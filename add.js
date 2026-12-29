@@ -102,25 +102,34 @@ window.publishNews=function(title,text){
  document.head.appendChild(s);
 })();
 
-/* شريط الترويسة الزمردي: كتابة ذهبية تمشي ببطء */
+/* شريط الترويسة الزمردي: كتابة ذهبية واضحة تمشي ببطء */
 (function(){
  if(document.getElementById('headStrip'))return;
- var txt='مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي - الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية';
+ var txt='مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي - الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية (تعمل في المجال الاجتماعي والإنساني لأسر الشهداء والجرحى)';
  var bar=document.createElement('div');bar.id='headStrip';
  bar.innerHTML='<span class="headTicker">'+txt+' &nbsp;&nbsp;✦&nbsp;&nbsp; '+txt+' &nbsp;&nbsp;✦&nbsp;&nbsp; </span>';
  var s=document.createElement('style');
- s.textContent="#headStrip{position:sticky;top:0;z-index:10002;background:#043927;overflow:hidden;padding:9px 0;border-bottom:2px solid #d4af37}.headTicker{display:inline-block;white-space:nowrap;color:#d4af37!important;background:transparent!important;font-family:'Cairo';font-weight:900;font-size:16px;animation:headMove 35s linear infinite}@keyframes headMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}";
+ s.textContent="#headStrip{position:sticky;top:0;z-index:10002;background:#043927!important;overflow:hidden;padding:12px 0!important;border-bottom:2px solid #d4af37}#headStrip .headTicker{display:inline-block!important;white-space:nowrap!important;color:#d4af37!important;background:transparent!important;font-family:'Cairo'!important;font-weight:900!important;font-size:19px!important;line-height:1.6!important;animation:headMove 40s linear infinite}@keyframes headMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}";
  document.head.appendChild(s);
  document.body.insertBefore(bar,document.body.firstChild);
 })();
 
 /* سطر الاجتماعية التنموية الخيرية الإنسانية الحقوقية: سطر واحد */
 (function(){
- document.querySelectorAll('div,p,span,h1,h2,h3').forEach(function(e){
-  if(e.children.length===0&&e.textContent.indexOf('الاجتماعية')>-1&&e.textContent.indexOf('الحقوقية')>-1){
-   e.style.whiteSpace='nowrap';
-   e.style.fontSize='min(20px,'+(150/e.textContent.trim().length).toFixed(2)+'vw)';
+ function fix(){
+  var best=null;
+  document.querySelectorAll('div,p,span,h1,h2,h3').forEach(function(e){
+   var t=e.textContent.trim();
+   if(t.indexOf('الاجتماعية')>-1&&t.indexOf('الحقوقية')>-1&&t.length<70){
+    if(!best||t.length<best.textContent.trim().length)best=e;
+   }
+  });
+  if(best){
+   best.querySelectorAll('br').forEach(function(b){b.remove();});
+   best.style.setProperty('white-space','nowrap','important');
+   best.style.setProperty('font-size','min(20px,4.6vw)','important');
   }
- });
+ }
+ fix();setInterval(fix,500);
 })();
 })();
