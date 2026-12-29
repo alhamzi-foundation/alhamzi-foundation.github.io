@@ -10,7 +10,7 @@ function spell(t){
  .replace(/([.,،؛:])([^\s\d])/g,'$1 $2').replace(/([!?؟])([^\s])/g,'$1 $2')
  .replace(/\.{3,}/g,'…').replace(/"([^"]+)"/g,'«$1»').trim();
 }
-/* منسق العناوين والخطوط الذاتي: يقسم العنوان سطورًا متوازنة ويضبط الخط على أطول سطر */
+/* منسق العناوين والخطوط الذاتي */
 function titleHTML(t){
  t=spell(t);
  var w=t.split(' '),lines=[t];
@@ -41,7 +41,7 @@ st.textContent="@import url('https://fonts.googleapis.com/css2?family=Cairo:wght
 document.head.appendChild(st);
 document.querySelectorAll('#news p,#news h3,.news-card p').forEach(function(e){if(!e.children.length)e.textContent=spell(e.textContent);});
 
-/* الصورة شريحة فقط: بدون لمس إعدادات الشرائح ولا أزرارها ولا حركتها */
+/* الصورة شريحة فقط */
 (function(){
  var slider=document.getElementById('cardSlider');if(!slider)return;
  if(document.getElementById('slide1448'))return;
@@ -92,7 +92,7 @@ window.publishNews=function(title,text){
  win.style.display='block';win.scrollTop=0;
 };
 
-/* شريط عاجل متحرك مثل القنوات الإخبارية */
+/* شريط عاجل متحرك */
 (function(){
  var bar=win.querySelector('.breaking');if(!bar)return;
  var txt=bar.textContent.replace('عاجل','').trim();
@@ -102,16 +102,41 @@ window.publishNews=function(title,text){
  document.head.appendChild(s);
 })();
 
-/* شريط الترويسة الزمردي: كتابة ذهبية واضحة تمشي ببطء */
+/* شريط الترويسة نفسه: زمردي وكتابة ذهبية واضحة تمشي ببطء */
 (function(){
- if(document.getElementById('headStrip'))return;
  var txt='مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي - الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية (تعمل في المجال الاجتماعي والإنساني لأسر الشهداء والجرحى)';
- var bar=document.createElement('div');bar.id='headStrip';
- bar.innerHTML='<span class="headTicker">'+txt+' &nbsp;&nbsp;✦&nbsp;&nbsp; '+txt+' &nbsp;&nbsp;✦&nbsp;&nbsp; </span>';
- var s=document.createElement('style');
- s.textContent="#headStrip{position:sticky;top:0;z-index:10002;background:#043927!important;overflow:hidden;padding:12px 0!important;border-bottom:2px solid #d4af37}#headStrip .headTicker{display:inline-block!important;white-space:nowrap!important;color:#d4af37!important;background:transparent!important;font-family:'Cairo'!important;font-weight:900!important;font-size:19px!important;line-height:1.6!important;animation:headMove 40s linear infinite}@keyframes headMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}";
- document.head.appendChild(s);
- document.body.insertBefore(bar,document.body.firstChild);
+ function fix(){
+  var best=null;
+  document.querySelectorAll('div,p,span').forEach(function(e){
+   var t=e.textContent.trim();
+   if(t.indexOf('أسر الشهداء')>-1&&t.length<200&&e.id!=='headTicker'){
+    if(!best||t.length<best.textContent.trim().length)best=e;
+   }
+  });
+  if(!best||best.dataset.done)return;
+  best.dataset.done='1';
+  var bar=best;
+  while(bar.parentElement&&bar.parentElement.children.length===1&&bar.parentElement!==document.body)bar=bar.parentElement;
+  bar.style.setProperty('background','#043927','important');
+  bar.style.setProperty('overflow','hidden','important');
+  bar.style.setProperty('padding','12px 0','important');
+  bar.style.setProperty('border-top','2px solid #d4af37','important');
+  bar.style.setProperty('border-bottom','2px solid #d4af37','important');
+  bar.innerHTML='<div id="headTicker">'+txt+' &nbsp;&nbsp;✦&nbsp;&nbsp; '+txt+' &nbsp;&nbsp;✦&nbsp;&nbsp; </div>';
+  var tk=document.getElementById('headTicker');
+  tk.style.setProperty('display','inline-block','important');
+  tk.style.setProperty('white-space','nowrap','important');
+  tk.style.setProperty('color','#d4af37','important');
+  tk.style.setProperty('background','transparent','important');
+  tk.style.setProperty('font-family',"'Cairo'",'important');
+  tk.style.setProperty('font-weight','900','important');
+  tk.style.setProperty('font-size','19px','important');
+  tk.style.setProperty('line-height','1.6','important');
+  var s=document.createElement('style');
+  s.textContent="#headTicker{animation:headMove 40s linear infinite}@keyframes headMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}";
+  document.head.appendChild(s);
+ }
+ fix();setInterval(fix,700);
 })();
 
 /* سطر الاجتماعية التنموية الخيرية الإنسانية الحقوقية: سطر واحد */
