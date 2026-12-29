@@ -105,24 +105,32 @@ window.publishNews=function(title,text){
 /* شريط الترويسة: زمردي وكتابة ذهبية واضحة تمشي ببطء */
 (function(){
  if(document.getElementById('headStrip'))return;
- var txt='مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي - الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية (تعمل في المجال الاجتماعي والإنساني لأسر الشهداء والجرحى)';
+ var txt='مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي - الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية (تعمل في المجال الاجتماعي والإنساني لأسر الشهداء والجرحى) ✦ ';
  var bar=document.createElement('div');bar.id='headStrip';
- bar.innerHTML='<div id="headTicker">'+txt+' &nbsp;&nbsp;✦&nbsp;&nbsp; '+txt+' &nbsp;&nbsp;✦&nbsp;&nbsp; </div>';
  function imp(e,p,v){e.style.setProperty(p,v,'important');}
  imp(bar,'position','fixed');imp(bar,'top','0');imp(bar,'left','0');imp(bar,'right','0');
+ imp(bar,'width','100vw');imp(bar,'height','56px');imp(bar,'min-height','56px');
  imp(bar,'z-index','99999');imp(bar,'background','#043927');imp(bar,'overflow','hidden');
- imp(bar,'padding','12px 0');imp(bar,'border-bottom','2px solid #d4af37');
- imp(bar,'font-size','19px');imp(bar,'line-height','1.6');
- document.body.appendChild(bar);
- document.body.style.setProperty('padding-top','54px','important');
- var tk=document.getElementById('headTicker');
- imp(tk,'display','inline-block');imp(tk,'white-space','nowrap');
- imp(tk,'color','#d4af37');imp(tk,'background','transparent');
- imp(tk,'font-family',"'Cairo',sans-serif");imp(tk,'font-weight','900');
- imp(tk,'font-size','19px');imp(tk,'line-height','1.6');
- var s=document.createElement('style');
- s.textContent="#headTicker{animation:headMove 40s linear infinite}@keyframes headMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}";
- document.head.appendChild(s);
+ imp(bar,'border-bottom','2px solid #d4af37');imp(bar,'margin','0');imp(bar,'padding','0');
+ var cv=document.createElement('canvas');
+ imp(cv,'display','block');imp(cv,'width','100vw');imp(cv,'height','56px');
+ bar.appendChild(cv);
+ document.documentElement.appendChild(bar);
+ document.body.style.setProperty('padding-top','56px','important');
+ var ctx=cv.getContext('2d'),x=0;
+ function draw(){
+  var W=window.innerWidth,H=56,d=window.devicePixelRatio||1;
+  if(cv.width!==W*d){cv.width=W*d;cv.height=H*d;}
+  ctx.setTransform(d,0,0,d,0,0);
+  ctx.fillStyle='#043927';ctx.fillRect(0,0,W,H);
+  ctx.font='900 19px Cairo, sans-serif';
+  ctx.fillStyle='#d4af37';ctx.textBaseline='middle';ctx.direction='rtl';
+  var w=ctx.measureText(txt).width;
+  x-=0.6;if(x<-w)x+=w;
+  for(var i=x;i<W+w;i+=w)ctx.fillText(txt,i,H/2);
+  requestAnimationFrame(draw);
+ }
+ draw();
 })();
 
 /* سطر الاجتماعية التنموية الخيرية الإنسانية الحقوقية: سطر واحد */
@@ -131,7 +139,7 @@ window.publishNews=function(title,text){
   var best=null;
   document.querySelectorAll('div,p,span,h1,h2,h3').forEach(function(e){
    var t=e.textContent.trim();
-   if(t.indexOf('الاجتماعية')>-1&&t.indexOf('الحقوقية')>-1&&t.length<70&&e.id!=='headTicker'){
+   if(t.indexOf('الاجتماعية')>-1&&t.indexOf('الحقوقية')>-1&&t.length<70){
     if(!best||t.length<best.textContent.trim().length)best=e;
    }
   });
