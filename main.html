@@ -4,19 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي</title>
+<meta name="description" content="مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي - الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية">
+<meta property="og:type" content="website">
 <meta property="og:title" content="مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي">
 <meta property="og:description" content="الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية">
 <meta property="og:image" content="https://rawcdn.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/logo.png">
-<style>html,body{margin:0;height:100%;background:#032b18}iframe{width:100%;height:100%;border:0;display:block}</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي">
+<meta name="twitter:description" content="الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية">
+<meta name="twitter:image" content="https://rawcdn.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/logo.png">
+<link rel="icon" href="https://rawcdn.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/logo.png">
+<style>
+html,body{margin:0;padding:0;height:100%;background:#032b18;overflow:hidden}
+iframe{width:100%;height:100%;border:0;display:block}
+</style>
 </head>
 <body>
-<iframe id="site" src="https://rawcdn.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/index.html"></iframe>
+<iframe id="site" title="مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي"></iframe>
 <script>
-document.getElementById('site').onload=function(){
+var frame=document.getElementById('site');
+frame.src='https://rawcdn.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/index.html?v='+Date.now();
+frame.onload=function(){
  try{
-  var d=this.contentDocument;
+  var d=frame.contentDocument;
   var s=d.createElement('script');
-  s.src='https://rawcdn.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/add.js?v=1';
+  s.src='https://rawcdn.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/add.js?v='+Date.now();
   d.body.appendChild(s);
  }catch(e){}
 };
