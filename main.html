@@ -24,9 +24,19 @@ iframe{width:100%;height:100%;border:0;display:block}
 <script>
 var frame=document.getElementById('site');
 var BASE='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/';
-function oneLine(d){
- var s=d.createElement('style');
- s.textContent=".art h2{white-space:nowrap!important;font-size:clamp(20px,6.4vw,52px)!important}.art h3{white-space:nowrap!important;font-size:clamp(17px,5.6vw,38px)!important}.breaking{white-space:nowrap!important;font-size:clamp(12px,3.9vw,16px)!important;overflow:hidden}.mast .ag,.mast .nm{white-space:nowrap!important}h1,h2,h3,.foundation-name,.loader-name,.slide-name{white-space:nowrap!important}";
+function ensureStyle(d){
+ if(!d||!d.head||d.getElementById('fixStyle'))return;
+ var s=d.createElement('style');s.id='fixStyle';
+ s.textContent=
+ ".loader-name{white-space:nowrap!important;font-size:3.85vw!important;line-height:1.6!important;width:100%!important;text-align:center!important}"+
+ ".loader-name span{display:inline!important;white-space:nowrap!important;font-size:inherit!important}"+
+ "#loader>div:nth-child(3){white-space:nowrap!important;font-size:min(20px,4.4vw)!important;width:100%!important;text-align:center!important}"+
+ ".ticker{line-height:1!important}.ticker span{line-height:1.4!important;padding:6px 0!important}"+
+ ".art h2{white-space:nowrap!important;font-size:clamp(20px,6.4vw,52px)!important}"+
+ ".art h3{white-space:nowrap!important;font-size:clamp(17px,5.6vw,38px)!important}"+
+ ".breaking{white-space:nowrap!important;font-size:clamp(12px,3.9vw,16px)!important;overflow:hidden}"+
+ ".mast .ag,.mast .nm{white-space:nowrap!important}"+
+ "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}";
  d.head.appendChild(s);
 }
 function loadJS(d,file){
@@ -37,18 +47,19 @@ function loadJS(d,file){
 function inject(){
  try{
   var d=frame.contentDocument;
+  ensureStyle(d);
   if(!d||!d.body||d.body.dataset.injected)return;
   d.body.dataset.injected='1';
   loadJS(d,'add.js')
-  .then(function(){oneLine(d);return loadJS(d,'strips.js');})
+  .then(function(){ensureStyle(d);return loadJS(d,'strips.js');})
   .catch(function(){});
   [3000,5000,8000,12000].forEach(function(t){
    setTimeout(function(){try{loadJS(frame.contentDocument,'strips.js');}catch(e){}},t);
   });
  }catch(e){}
 }
-var iv=setInterval(inject,100);
-setTimeout(function(){clearInterval(iv);},20000);
+var iv=setInterval(inject,50);
+setTimeout(function(){clearInterval(iv);},30000);
 frame.onload=function(){inject();setTimeout(inject,800);setTimeout(inject,2000);};
 frame.src=BASE+'index.html?v='+Date.now();
 </script>
