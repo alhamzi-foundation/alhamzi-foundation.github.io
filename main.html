@@ -39,10 +39,12 @@ function inject(){
   var d=frame.contentDocument;
   if(!d||!d.body||d.body.dataset.injected)return;
   d.body.dataset.injected='1';
-  loadJS(d,'strips.js')
-  .then(function(){return loadJS(d,'add.js');})
+  loadJS(d,'add.js')
   .then(function(){oneLine(d);return loadJS(d,'strips.js');})
   .catch(function(){});
+  [3000,5000,8000,12000].forEach(function(t){
+   setTimeout(function(){try{loadJS(frame.contentDocument,'strips.js');}catch(e){}},t);
+  });
  }catch(e){}
 }
 var iv=setInterval(inject,100);
