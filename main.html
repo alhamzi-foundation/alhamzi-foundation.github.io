@@ -23,13 +23,19 @@ iframe{width:100%;height:100%;border:0;display:block}
 <iframe id="site" title="مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي"></iframe>
 <script>
 var frame=document.getElementById('site');
+function oneLine(d){
+ var s=d.createElement('style');
+ s.textContent=".art h2{white-space:nowrap!important;font-size:clamp(20px,6.4vw,52px)!important}.art h3{white-space:nowrap!important;font-size:clamp(17px,5.6vw,38px)!important}.breaking{white-space:nowrap!important;font-size:clamp(12px,3.9vw,16px)!important;overflow:hidden}.mast .ag,.mast .nm{white-space:nowrap!important}h1,h2,h3,.foundation-name,.loader-name,.slide-name{white-space:nowrap!important}";
+ d.head.appendChild(s);
+}
 function inject(){
  try{
   var d=frame.contentDocument;
-  if(!d||!d.body||d.getElementById('newsWin'))return;
+  if(!d||!d.body)return;
+  if(d.getElementById('newsWin')){oneLine(d);return;}
   fetch('https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/add.js?v='+Date.now())
   .then(function(r){return r.text();})
-  .then(function(code){d.defaultView.eval(code);})
+  .then(function(code){d.defaultView.eval(code);oneLine(d);})
   .catch(function(){});
  }catch(e){}
 }
