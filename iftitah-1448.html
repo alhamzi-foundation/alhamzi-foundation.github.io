@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>افتتاحية المؤسسة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#043927,#032b18);color:#fff;text-align:center;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:18px}
+img{width:100%;max-width:900px;border:3px solid #d4af37;border-radius:16px}
+button,a{font-family:Tahoma,Arial,sans-serif;font-size:19px;font-weight:bold;padding:13px 34px;border-radius:999px;border:none;cursor:pointer;text-decoration:none}
+#playBtn{background:linear-gradient(180deg,#ffe27a,#c99700);color:#043927}
+#enterBtn{background:linear-gradient(180deg,#12a150,#046a38);color:#fff;border:1.5px solid #ffd95e;display:none}
+</style>
+</head>
+<body>
+
+<img src="slide-1448.jpg" alt="للذكرى السنوية للشهيد 1448هـ / 2026م">
+
+<audio id="nasheed" src="nasheed.mp3" preload="metadata" loop></audio>
+
+<button id="playBtn" onclick="playNasheed()">▶ تشغيل نشيد الافتتاحية</button>
+<a id="enterBtn" href="index.html">دخول الموقع</a>
+
+<script>
+function playNasheed(){
+  var nasheed=document.getElementById('nasheed');
+  var btn=document.getElementById('playBtn');
+  if(nasheed.paused){
+    nasheed.play();
+    btn.textContent='⏸ إيقاف النشيد';
+    document.getElementById('enterBtn').style.display='inline-block';
+  }else{
+    nasheed.pause();
+    btn.textContent='▶ تشغيل نشيد الافتتاحية';
+  }
+}
+</script>
+
+</body>
+</html>
