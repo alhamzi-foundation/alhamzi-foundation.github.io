@@ -78,4 +78,14 @@ window.publishNews=function(title,text){
  win.querySelector('.art').innerHTML=article(title,'خاص',text);
  win.style.display='block';win.scrollTop=0;
 };
+
+/* شريط عاجل متحرك مثل القنوات الإخبارية */
+(function(){
+ var bar=win.querySelector('.breaking');if(!bar)return;
+ var txt=bar.textContent.replace('عاجل','').trim();
+ bar.innerHTML='<b>عاجل</b><span class="tickerWrap"><span class="ticker">'+txt+' &nbsp;&nbsp;•&nbsp;&nbsp; '+txt+' &nbsp;&nbsp;•&nbsp;&nbsp; </span></span>';
+ var s=document.createElement('style');
+ s.textContent=".breaking{display:flex!important;align-items:center;gap:10px}.breaking b{flex:none}.tickerWrap{overflow:hidden;flex:1}.ticker{display:inline-block;white-space:nowrap;animation:tickerMove 18s linear infinite}@keyframes tickerMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}";
+ document.head.appendChild(s);
+})();
 })();
