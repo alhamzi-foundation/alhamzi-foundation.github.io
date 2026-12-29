@@ -23,7 +23,6 @@ iframe{width:100%;height:100%;border:0;display:block}
 <iframe id="site" title="مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي"></iframe>
 <script>
 var frame=document.getElementById('site');
-frame.src='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/index.html?v='+Date.now();
 frame.onload=function(){
  try{
   var d=frame.contentDocument;
@@ -32,6 +31,7 @@ frame.onload=function(){
   d.body.appendChild(s);
  }catch(e){}
 };
+frame.src='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/index.html?v='+Date.now();
 </script>
 </body>
 </html>
