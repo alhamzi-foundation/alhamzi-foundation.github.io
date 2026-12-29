@@ -28,18 +28,56 @@ function oneLine(d){
  s.textContent=".art h2{white-space:nowrap!important;font-size:clamp(20px,6.4vw,52px)!important}.art h3{white-space:nowrap!important;font-size:clamp(17px,5.6vw,38px)!important}.breaking{white-space:nowrap!important;font-size:clamp(12px,3.9vw,16px)!important;overflow:hidden}.mast .ag,.mast .nm{white-space:nowrap!important}h1,h2,h3,.foundation-name,.loader-name,.slide-name{white-space:nowrap!important}";
  d.head.appendChild(s);
 }
+/* شريط الترويسة تحت أزرار الرئيسية: زمردي وكتابة ذهبية واضحة تمشي ببطء */
+function headStrip(d){
+ if(d.getElementById('headStrip'))return;
+ var txt='مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي - الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية (تعمل في المجال الاجتماعي والإنساني لأسر الشهداء والجرحى) ✦ ';
+ function imp(e,p,v){e.style.setProperty(p,v,'important');}
+ var nav=null;
+ d.querySelectorAll('a,button,div,span').forEach(function(e){
+  if(e.children.length===0&&e.textContent.trim()==='الرئيسية'&&!nav)nav=e;
+ });
+ if(!nav)return;
+ var box=nav;
+ while(box.parentElement&&box.parentElement.querySelectorAll('a,button').length<3)box=box.parentElement;
+ box=box.parentElement||box;
+ var bar=d.createElement('div');bar.id='headStrip';
+ imp(bar,'position','relative');imp(bar,'width','100%');imp(bar,'height','56px');
+ imp(bar,'min-height','56px');imp(bar,'background','#043927');imp(bar,'overflow','hidden');
+ imp(bar,'border-top','2px solid #d4af37');imp(bar,'border-bottom','2px solid #d4af37');
+ imp(bar,'margin','0');imp(bar,'padding','0');imp(bar,'z-index','5');
+ var cv=d.createElement('canvas');
+ imp(cv,'display','block');imp(cv,'width','100%');imp(cv,'height','56px');
+ bar.appendChild(cv);
+ box.parentElement.insertBefore(bar,box.nextSibling);
+ var ctx=cv.getContext('2d'),x=0,w=d.defaultView;
+ function draw(){
+  var W=bar.clientWidth||w.innerWidth,H=56,dp=w.devicePixelRatio||1;
+  if(cv.width!==Math.round(W*dp)){cv.width=W*dp;cv.height=H*dp;}
+  ctx.setTransform(dp,0,0,dp,0,0);
+  ctx.fillStyle='#043927';ctx.fillRect(0,0,W,H);
+  ctx.font='900 19px Cairo, sans-serif';
+  ctx.fillStyle='#d4af37';ctx.textBaseline='middle';ctx.direction='ltr';ctx.textAlign='left';
+  var tw=ctx.measureText(txt).width;
+  x-=0.6;if(x<-tw)x+=tw;
+  for(var i=x;i<W+tw;i+=tw)ctx.fillText(txt,i,H/2);
+  w.requestAnimationFrame(draw);
+ }
+ draw();
+}
 function inject(){
  try{
   var d=frame.contentDocument;
   if(!d||!d.body)return;
+  headStrip(d);
   if(d.getElementById('newsWin')){oneLine(d);return;}
   fetch('https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/add.js?v='+Date.now())
   .then(function(r){return r.text();})
-  .then(function(code){d.defaultView.eval(code);oneLine(d);})
+  .then(function(code){d.defaultView.eval(code);oneLine(d);headStrip(d);})
   .catch(function(){});
  }catch(e){}
 }
-frame.onload=function(){inject();setTimeout(inject,800);setTimeout(inject,2000);};
+frame.onload=function(){inject();setTimeout(inject,800);setTimeout(inject,2000);setTimeout(inject,4000);};
 frame.src='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/index.html?v='+Date.now();
 </script>
 </body>
