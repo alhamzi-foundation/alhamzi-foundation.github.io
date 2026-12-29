@@ -1,6 +1,6 @@
 (function(){
 var NAME='مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي';
-var BASE='https://rawcdn.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/slide-1448.';
+var BASE='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/slide-1448.';
 
 /* المصحح الإملائي */
 var FIX={'انشاء الله':'إن شاء الله','هاذا':'هذا','هاذه':'هذه','لاكن':'لكن','اللذي':'الذي','اللتي':'التي','الحمدلله':'الحمد لله','باذن الله':'بإذن الله','ذالك':'ذلك','هاؤلاء':'هؤلاء','شئ':'شيء','مسؤل':'مسؤول','ابناء':'أبناء','الاخبار':'الأخبار','الاعلان':'الإعلان','الادارة':'الإدارة','الى':'إلى','الا':'إلا','اذا':'إذا','ايضا':'أيضًا','جدا':'جدًا','ابدا':'أبدًا','دائما':'دائمًا','حاليا':'حاليًا','رسميا':'رسميًا','المؤسسه':'المؤسسة'};
@@ -21,14 +21,14 @@ function article(title,meta,text){
  });
  return h;
 }
-/* الخطوط والتنسيق */
+/* الخطوط والتنسيق: كل العناوين والأسماء البارزة سطر واحد */
 var st=document.createElement('style');
-st.textContent="@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Noto+Naskh+Arabic:wght@500;700&display=swap');.loader-name span,.foundation-name span,.intro h1 span{white-space:nowrap!important;font-size:clamp(15px,4.4vw,38px)!important}.slide-name span{white-space:nowrap!important;font-size:clamp(14px,4.2vw,34px)!important}.newsWin{position:fixed;inset:0;z-index:10003;background:#e9ecea;display:none;overflow:auto}.newsPaper{max-width:900px;margin:0 auto;background:#fff;color:#111;box-shadow:0 0 40px rgba(0,0,0,.25);font-family:'Noto Naskh Arabic',serif}.mast{background:#043927;color:#fff;text-align:center;padding:20px 12px 14px}.mast .ag{font-family:'Cairo';font-weight:900;font-size:clamp(24px,6vw,40px)}.mast .nm{white-space:nowrap;font-size:clamp(11px,3.1vw,17px);color:#d4af37;font-weight:700;margin-top:4px}.breaking{background:#c8102e;color:#fff;font-family:'Cairo';font-weight:900;padding:8px 16px}.breaking b{background:#fff;color:#c8102e;border-radius:4px;padding:1px 10px;margin-left:8px}.art{padding:24px 22px 40px}.art h2{font-family:'Cairo';font-weight:900;color:#0b0b0b!important;font-size:clamp(30px,7vw,52px);line-height:1.35;margin:0 0 10px;text-align:right}.art h2:after{display:none}.meta{font-family:'Cairo';font-size:14px;color:#666;border-top:3px solid #c8102e;border-bottom:1px solid #ddd;padding:9px 0;margin-bottom:20px}.art h3{font-family:'Cairo';font-weight:900;color:#043927;font-size:clamp(25px,5.5vw,38px);margin:36px 0 8px;border-right:6px solid #c8102e;padding-right:12px}.art p{text-align:justify;line-height:2.05;font-size:20px;margin:0 0 16px}.art p.first{font-size:22px;font-weight:700}.art .last{text-align:center;color:#043927;font-weight:700}.newsClose{position:sticky;top:10px;display:block;margin:12px auto 0;background:#c8102e;color:#fff;border:none;border-radius:999px;padding:9px 30px;font-family:'Cairo';font-weight:900;cursor:pointer;z-index:2}";
+st.textContent="@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Noto+Naskh+Arabic:wght@500;700&display=swap');.loader-name span,.foundation-name span,.intro h1 span{white-space:nowrap!important;font-size:clamp(15px,4.4vw,38px)!important}.slide-name span{white-space:nowrap!important;font-size:clamp(14px,4.2vw,34px)!important}h1,h2,h3,.foundation-name,.loader-name,.slide-name{white-space:nowrap!important}.newsWin{position:fixed;inset:0;z-index:10003;background:#e9ecea;display:none;overflow:auto}.newsPaper{max-width:900px;margin:0 auto;background:#fff;color:#111;box-shadow:0 0 40px rgba(0,0,0,.25);font-family:'Noto Naskh Arabic',serif}.mast{background:#043927;color:#fff;text-align:center;padding:20px 12px 14px}.mast .ag{font-family:'Cairo';font-weight:900;font-size:clamp(24px,6vw,40px);white-space:nowrap}.mast .nm{white-space:nowrap;font-size:clamp(11px,3.1vw,17px);color:#d4af37;font-weight:700;margin-top:4px}.breaking{background:#c8102e;color:#fff;font-family:'Cairo';font-weight:900;padding:8px 16px;white-space:nowrap;font-size:clamp(12px,3.9vw,16px);overflow:hidden}.breaking b{background:#fff;color:#c8102e;border-radius:4px;padding:1px 10px;margin-left:8px}.art{padding:24px 22px 40px}.art h2{font-family:'Cairo';font-weight:900;color:#0b0b0b!important;font-size:clamp(20px,6.4vw,52px);line-height:1.35;margin:0 0 10px;text-align:right;white-space:nowrap}.art h2:after{display:none}.meta{font-family:'Cairo';font-size:14px;color:#666;border-top:3px solid #c8102e;border-bottom:1px solid #ddd;padding:9px 0;margin-bottom:20px}.art h3{font-family:'Cairo';font-weight:900;color:#043927;font-size:clamp(17px,5.6vw,38px);margin:36px 0 8px;border-right:6px solid #c8102e;padding-right:12px;white-space:nowrap}.art p{text-align:justify;line-height:2.05;font-size:20px;margin:0 0 16px}.art p.first{font-size:22px;font-weight:700}.art .last{text-align:center;color:#043927;font-weight:700}.newsClose{position:sticky;top:10px;display:block;margin:12px auto 0;background:#c8102e;color:#fff;border:none;border-radius:999px;padding:9px 30px;font-family:'Cairo';font-weight:900;cursor:pointer;z-index:2}";
 document.head.appendChild(st);
 document.querySelectorAll('.loader-name,.foundation-name,.intro h1,.slide-name').forEach(function(e){e.innerHTML='<span>'+NAME+'</span>';});
 document.querySelectorAll('#news p,#news h3,.news-card p').forEach(function(e){if(!e.children.length)e.textContent=spell(e.textContent);});
 
-/* الصورة شريحة حقيقية: نسخ شريحة أصلية وإعادة حساب الحركة */
+/* الصورة شريحة حقيقية بالتمرير الأصلي، بدون transform */
 (function(){
  var slider=document.getElementById('cardSlider');if(!slider)return;
  var slides=slider.querySelectorAll('.slide-card');if(!slides.length)return;
@@ -41,13 +41,14 @@ document.querySelectorAll('#news p,#news h3,.news-card p').forEach(function(e){i
   img.onclick=function(){if(window.openImg)openImg(img.src);};}
  clone.querySelectorAll('.slide-name,.slide-caption,.caption').forEach(function(e){e.remove();});
  var track=slides[0].parentElement;track.appendChild(clone);
+ track.style.transform='none';
  slides=slider.querySelectorAll('.slide-card');
  var total=slides.length,cur=0,dots=document.getElementById('sliderDots');
  if(dots){dots.innerHTML='';slides.forEach(function(_,i){
   var b=document.createElement('button');b.onclick=function(){go(i);};dots.appendChild(b);});}
  function go(i){cur=(i%total+total)%total;
-  track.style.transition='transform .6s ease';
-  track.style.transform='translateX('+(cur*100)+'%)';
+  track.style.transform='none';
+  slider.scrollTo({left:slides[cur].offsetLeft-slider.offsetLeft,behavior:'smooth'});
   if(dots)dots.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('active',j===cur);});}
  window.goSlide=go;window.moveSlide=function(d){go(cur+d);};
  window.nextSlide=function(){go(cur+1);};window.prevSlide=function(){go(cur-1);};
