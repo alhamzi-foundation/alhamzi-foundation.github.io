@@ -30,10 +30,27 @@ function oneLine(d){
 }
 /* شاشة أول ما يفتح: الاسم سطر واحد والاجتماعية... سطر واحد */
 function loaderFix(d){
+ if(!d.head)return;
+ if(!d.getElementById('loaderFixStyle')){
+  var s=d.createElement('style');s.id='loaderFixStyle';
+  s.textContent="*{ }";
+  d.head.appendChild(s);
+ }
  d.querySelectorAll('div,p,span,h1,h2,h3').forEach(function(e){
   var t=e.textContent.trim().replace(/\s+/g,' ');
   var isCat=t.indexOf('الاجتماعية')>-1&&t.indexOf('الحقوقية')>-1&&t.length<70;
   var isName=t.indexOf('مؤسسة الشهيد العميد')>-1&&t.indexOf('الحمزي')>-1&&t.length<80;
+  var isPart=(t==='مؤسسة الشهيد العميد /'||t.indexOf('عبد المجيد خالد هاشم')===0&&t.length<45);
+  if(isPart&&e.parentElement){
+   e.style.setProperty('display','inline','important');
+   e.style.setProperty('white-space','nowrap','important');
+   var p=e.parentElement;
+   p.style.setProperty('white-space','nowrap','important');
+   p.style.setProperty('font-size','3.9vw','important');
+   p.style.setProperty('text-align','center','important');
+   p.querySelectorAll('br').forEach(function(b){b.remove();});
+   return;
+  }
   if(!isCat&&!isName)return;
   if(e.querySelectorAll('div,p,h1,h2,h3').length)return;
   e.querySelectorAll('br').forEach(function(b){b.remove();});
@@ -42,10 +59,10 @@ function loaderFix(d){
   e.style.setProperty('text-align','center','important');
  });
 }
-/* شريط الترويسة تحت النوافذ: زمردي وكتابة ذهبية واضحة تمشي ببطء */
+/* شريط الترويسة تحت النوافذ برا حاويتها: زمردي وكتابة ذهبية تمشي ببطء */
 function headStrip(d){
  var old=d.getElementById('headStrip');
- if(old&&old.dataset.fixed)return;
+ if(old&&old.dataset.fixed==='2')return;
  if(old){old.remove();d.body.style.removeProperty('padding-top');}
  var txt='مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي - الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية (تعمل في المجال الاجتماعي والإنساني لأسر الشهداء والجرحى) ✦ ';
  function imp(e,p,v){e.style.setProperty(p,v,'important');}
@@ -55,9 +72,8 @@ function headStrip(d){
  });
  if(!nav)return;
  var box=nav;
- while(box.parentElement&&box.parentElement.querySelectorAll('a,button').length<3)box=box.parentElement;
- box=box.parentElement||box;
- var bar=d.createElement('div');bar.id='headStrip';bar.dataset.fixed='1';
+ while(box.parentElement&&box.parentElement!==d.body)box=box.parentElement;
+ var bar=d.createElement('div');bar.id='headStrip';bar.dataset.fixed='2';
  imp(bar,'position','relative');imp(bar,'width','100%');imp(bar,'height','56px');
  imp(bar,'min-height','56px');imp(bar,'max-height','56px');imp(bar,'background','#043927');
  imp(bar,'overflow','hidden');imp(bar,'flex','0 0 56px');imp(bar,'flex-shrink','0');
@@ -67,7 +83,7 @@ function headStrip(d){
  var cv=d.createElement('canvas');
  imp(cv,'display','block');imp(cv,'width','100%');imp(cv,'height','52px');
  bar.appendChild(cv);
- box.parentElement.insertBefore(bar,box.nextSibling);
+ d.body.insertBefore(bar,box.nextSibling);
  var ctx=cv.getContext('2d'),x=0,w=d.defaultView;
  function draw(){
   if(!bar.isConnected)return;
@@ -96,12 +112,12 @@ function inject(){
   .catch(function(){});
  }catch(e){}
 }
+var iv=setInterval(function(){
+ try{var d=frame.contentDocument;if(d&&d.body){loaderFix(d);headStrip(d);}}catch(e){}
+},100);
+setTimeout(function(){clearInterval(iv);},20000);
 frame.onload=function(){
  inject();
- var iv=setInterval(function(){
-  try{var d=frame.contentDocument;if(d&&d.body){loaderFix(d);headStrip(d);}}catch(e){}
- },300);
- setTimeout(function(){clearInterval(iv);},15000);
  setTimeout(inject,800);setTimeout(inject,2000);setTimeout(inject,4000);
 };
 frame.src='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/index.html?v='+Date.now();
