@@ -6,12 +6,18 @@
 <title>مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي</title>
 <meta property="og:title" content="مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي">
 <meta property="og:description" content="الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية">
-<meta property="og:image" content="https://alhamzi-foundation.github.io/share.jpg">
+<meta property="og:image" content="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/share.jpg">
+<meta property="og:image:secure_url" content="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://alhamzi-foundation.github.io/share.html">
+<meta property="og:url" content="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/share.html">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي">
+<meta name="twitter:description" content="الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية">
+<meta name="twitter:image" content="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/share.jpg">
+<script>location.replace('https://alhamzi-foundation-github-io.netlify.app');</script>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:#032b18;color:#fff;text-align:center;padding:20px}
@@ -42,7 +48,6 @@ async function drawShare(){
 
  const img=new Image();
  img.onload=function(){
-  /* الشعار على اليمين */
   const cx=935,cy=315,r=205;
   ctx.save();
   ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.clip();
@@ -53,26 +58,18 @@ async function drawShare(){
   ctx.beginPath();ctx.arc(cx,cy,r+6,0,Math.PI*2);
   ctx.strokeStyle='#d4af37';ctx.lineWidth=10;
   ctx.shadowColor='rgba(212,175,55,.9)';ctx.shadowBlur=28;ctx.stroke();ctx.shadowBlur=0;
-
-  /* خط ذهبي فاصل */
   ctx.fillStyle='#d4af37';ctx.fillRect(690,105,5,420);
-
-  /* الاسم والمجالات بجانب الشعار، بعرض أقصى عشان ما ينقص شيء */
   ctx.textAlign='center';
   ctx.fillStyle='#ffffff';ctx.font='700 54px Amiri';
   ctx.fillText('مؤسسة الشهيد العميد /',360,235,600);
-
   ctx.fillStyle='#ffd95e';ctx.font='700 42px Amiri';
   ctx.fillText('عبد المجيد خالد هاشم محمد الحمزي',360,320,600);
-
   const line=ctx.createLinearGradient(90,0,640,0);
   line.addColorStop(0,'#00a86b');line.addColorStop(.5,'#ffd95e');line.addColorStop(1,'#00a86b');
   ctx.fillStyle=line;ctx.fillRect(110,360,510,6);
-
   ctx.fillStyle='#ffffff';ctx.font='900 32px Cairo';
   ctx.fillText('الاجتماعية - التنموية - الخيرية',360,435,600);
   ctx.fillText('الإنسانية - الحقوقية',360,495,600);
-
   document.getElementById('msg').textContent='الصورة جاهزة ✅ اضغط تنزيل share.jpg';
  };
  img.onerror=function(){
