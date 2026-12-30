@@ -28,9 +28,7 @@ var frame=document.getElementById('site');
 var BASE='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/';
 
 function ensureStyle(d){
- if(!d||!d.head)return;
- var old=d.getElementById('fixStyle');
- if(old)old.remove();
+ if(!d||!d.head||d.getElementById('fixStyle'))return;
  var s=d.createElement('style');s.id='fixStyle';
  s.textContent=
  ".loader-name{white-space:nowrap!important;font-size:3.85vw!important;line-height:1.6!important;width:100%!important;text-align:center!important}"+
@@ -44,41 +42,8 @@ function ensureStyle(d){
  "@keyframes hamziMove{0%{transform:translateX(0)}100%{transform:translateX(100%)}}"+
  ".mast .ag,.mast .nm{white-space:nowrap!important}"+
  "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}"+
- "button{font-size:13px!important;font-weight:bold!important;padding:7px 14px!important;margin:2px!important;border-radius:20px!important;white-space:nowrap!important;line-height:1.4!important;min-height:auto!important;height:auto!important;width:auto!important;min-width:auto!important;flex:0 0 auto!important}"+
- "button:empty{font-size:0!important;padding:0!important;width:12px!important;height:12px!important;min-width:12px!important;border-radius:50%!important}";
+ "button{font-size:13px!important;padding:7px 14px!important}";
  d.head.appendChild(s);
-}
-
-function fixNavRow(d){
- try{
-  d.querySelectorAll('button,a,div,span').forEach(function(el){
-   var t=(el.textContent||'').trim();
-   if(t.indexOf('الرئيسية')>-1&&t.length<25&&el.parentElement){
-    var row=el.parentElement;
-    if((row.textContent||'').indexOf('عن الشهيد')>-1){
-     row.style.setProperty('display','flex','important');
-     row.style.setProperty('flex-wrap','nowrap','important');
-     row.style.setProperty('overflow-x','auto','important');
-     row.style.setProperty('overflow-y','hidden','important');
-     row.style.setProperty('justify-content','flex-start','important');
-     row.style.setProperty('gap','5px','important');
-     row.style.setProperty('padding','8px 6px','important');
-    }
-   }
-  });
- }catch(e){}
-}
-
-function removeContainer(d){
- try{
-  var win=d.defaultView;
-  d.querySelectorAll('body *').forEach(function(el){
-   if(win.getComputedStyle(el).position==='fixed'){
-    var r=el.getBoundingClientRect();
-    if(r.bottom>win.innerHeight-160&&r.width<220&&r.height<220)el.remove();
-   }
-  });
- }catch(e){}
 }
 
 function fixLogo(d){
@@ -122,7 +87,7 @@ function loadJS(d,file){
 
 function clean(d){
  if(!d||!d.body)return;
- ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);fixNavRow(d);removeContainer(d);
+ ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);
 }
 
 function inject(){
@@ -136,15 +101,15 @@ function inject(){
   .then(function(){clean(d);return loadJS(d,'strips.js');})
   .then(function(){clean(d);})
   .catch(function(){});
+  [3000,5000,8000,12000].forEach(function(t){
+   setTimeout(function(){try{var dd=frame.contentDocument;clean(dd);loadJS(dd,'strips.js').then(function(){clean(dd);});}catch(e){}},t);
+  });
  }catch(e){}
 }
 
-var iv=setInterval(function(){
- inject();
- try{clean(frame.contentDocument);}catch(e){}
-},500);
-setTimeout(function(){clearInterval(iv);},60000);
-frame.onload=function(){inject();};
+var iv=setInterval(inject,50);
+setTimeout(function(){clearInterval(iv);},30000);
+frame.onload=function(){inject();setTimeout(inject,800);setTimeout(inject,2000);};
 frame.src=BASE+'index.html?v='+Date.now();
 </script>
 </body>
