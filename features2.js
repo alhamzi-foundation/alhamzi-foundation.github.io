@@ -79,3 +79,16 @@ out.appendChild(d);
 if(!out.children.length)out.innerHTML='<div>لا توجد نتائج</div>';
 };
 })();
+(function(){
+var all=[].slice.call(document.querySelectorAll('button,a'));
+function find(t){return all.find(function(e){return e.textContent.includes(t);});}
+var read=find('قراءة'),notif=find('الإشعارات'),share=find('مشاركة');
+if(read&&notif){
+read.parentNode.insertBefore(notif,read.nextSibling);
+[share,read,notif].forEach(function(e){
+if(e){e.style.fontSize='13px';e.style.padding='6px 10px';e.style.whiteSpace='nowrap';}
+});
+var row=read.parentNode;
+row.style.display='flex';row.style.flexWrap='nowrap';row.style.gap='6px';row.style.alignItems='center';
+}
+})();
