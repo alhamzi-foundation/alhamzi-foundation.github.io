@@ -165,3 +165,32 @@ window.publishNews=function(title,text){
 })();
 })();
 var s4=document.createElement('script');s4.src='features4.js?v=1';document.body.appendChild(s4);
+setTimeout(function(){
+/* رفع الإشعارات جنب قراءة */
+function findBtn(t){
+var e=[].slice.call(document.querySelectorAll('body *'))
+.filter(function(x){
+return x.textContent.includes(t)
+&&x.textContent.trim().length<20
+&&!x.closest('#fxMenu');
+})
+.sort(function(a,b){return a.textContent.length-b.textContent.length;})[0];
+return e?(e.closest('button,a')||e):null;
+}
+var read=findBtn('قراءة'),notif=findBtn('الإشعارات'),share=findBtn('مشاركة');
+if(read&&notif){
+read.parentNode.insertBefore(notif,read.nextSibling);
+[share,read,notif].forEach(function(e){
+if(e){e.style.fontSize='13px';e.style.padding='6px 9px';e.style.whiteSpace='nowrap';}
+});
+var row=read.parentNode;
+row.style.display='flex';row.style.flexWrap='nowrap';row.style.gap='5px';row.style.alignItems='center';row.style.justifyContent='center';
+}
+
+/* تصغير خط الشريط الذهبي */
+[].slice.call(document.querySelectorAll('body *')).forEach(function(e){
+if(e.textContent.includes('الاجتماعية')&&e.textContent.trim().length<500){
+e.style.fontSize='15px';
+}
+});
+},800);
