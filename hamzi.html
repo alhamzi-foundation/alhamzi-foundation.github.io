@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مؤسسة الشهيد العميد عبد المجيد خالد هاشم الحمزي</title>
+<style>
+body{font-family:Tahoma,Arial;margin:0;background:#f7f9f7;color:#222}
+header{background:#14532d;color:#fff;text-align:center;padding:35px 15px}
+nav{background:#0f3d22;padding:12px;text-align:center;position:sticky;top:0;z-index:99}
+nav button{background:none;border:0;color:#fff;margin:5px;cursor:pointer;font-size:15px}
+section{display:none;max-width:1000px;margin:auto;padding:30px 15px}
+section.active{display:block}
+.card{background:#fff;border:1px solid #ddd;border-radius:15px;padding:22px;margin:12px 0}
+.btn{background:#14532d;color:#fff;padding:12px 24px;border:0;border-radius:30px;cursor:pointer;margin:5px}
+.gold{background:#c9a227}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+.stats{display:flex;flex-wrap:wrap;gap:15px;justify-content:center}
+.stats div{background:#14532d;color:#fff;padding:20px;border-radius:15px;width:150px;text-align:center}
+footer{background:#0f3d22;color:#fff;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>مؤسسة الشهيد العميد عبد المجيد خالد هاشم الحمزي</h1>
+<p>الاجتماعية، التنموية، الخيرية، الإنسانية، الحقوقية، الفكرية، الثقافية</p>
+<p>عهدٌ باقٍ، ووفاءٌ لا ينتهي</p>
+<button class="btn gold" onclick="show('help')">اطلب مساعدة</button>
+<button class="btn gold" onclick="show('donate')">تبرع الآن</button>
+</header>
+
+<nav>
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('martyr')">عن الشهيد</button>
+<button onclick="show('about')">عن المؤسسة</button>
+<button onclick="show('projects')">مشاريعنا</button>
+<button onclick="show('help')">طلب مساعدة</button>
+<button onclick="show('track')">تتبع طلب</button>
+<button onclick="show('donate')">تبرع</button>
+<button onclick="show('orphan')">كفالة يتيم</button>
+<button onclick="show('academy')">الأكاديمية</button>
+<button onclick="show('library')">المكتبة</button>
+<button onclick="show('market')">السوق الخيري</button>
+<button onclick="show('jobs')">وظائف</button>
+<button onclick="show('consult')">استشارات</button>
+<button onclick="show('rights')">بلاغ حقوقي</button>
+<button onclick="show('rehab')">التأهيل</button>
+<button onclick="show('wall')">جدار الوفاء</button>
+<button onclick="show('contact')">تواصل معنا</button>
+</nav>
