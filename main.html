@@ -47,7 +47,7 @@ function ensureStyle(d){
 
 function fixNavButtons(d){
  try{
-  var names=['الرئيسية','عن الشهيد','عن المؤسسة','مشاريعنا','طلب مساعدة','تتبع طلب','تبرع','كفالة يتيم','الأكاديمية','المكتبة','السوق الخيري','وظائف','استشارات','بلاغ حقوقي','التأهيل','جدار الوفاء','تواصل معنا'];
+  var names=['الرئيسية','عن الشهيد','عن المؤسسة','مشاريعنا','طلب مساعدة','تتبع طلب','تبرع','كفالة يتيم','الأكاديمية','المكتبة','السوق الخيري','وظائف','استشارات','بلاغ حقوقي','التأهيل','جدار الوفاء','تواصل معنا','واتساب المؤسسة'];
   d.querySelectorAll('a,button').forEach(function(el){
    var t=(el.textContent||'').trim();
    if(t.length>30)return;
@@ -58,6 +58,7 @@ function fixNavButtons(d){
      el.style.setProperty('line-height','1.4','important');
      el.style.setProperty('height','auto','important');
      el.style.setProperty('min-height','auto','important');
+     el.style.setProperty('width','auto','important');
      break;
     }
    }
