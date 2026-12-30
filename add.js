@@ -164,3 +164,4 @@ window.publishNews=function(title,text){
  fix();setInterval(fix,500);
 })();
 })();
+var s4=document.createElement('script');s4.src='features4.js?v=1';document.body.appendChild(s4);
