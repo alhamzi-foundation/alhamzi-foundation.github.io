@@ -13,6 +13,8 @@ css.textContent=`
 `;
 document.head.appendChild(css);
 
+var l=document.createElement('link');l.rel='stylesheet';l.href='nav-fix.css?v='+Date.now();document.head.appendChild(l);
+
 var visits=+(localStorage.getItem('fxVisits')||0)+1;
 localStorage.setItem('fxVisits',visits);
 addEventListener('scroll',function(){localStorage.setItem('fxPos',scrollY);},{passive:true});
@@ -78,17 +80,33 @@ out.appendChild(d);
 }});
 if(!out.children.length)out.innerHTML='<div>لا توجد نتائج</div>';
 };
-})();
-(function(){
-var all=[].slice.call(document.querySelectorAll('button,a'));
-function find(t){return all.find(function(e){return e.textContent.includes(t);});}
-var read=find('قراءة'),notif=find('الإشعارات'),share=find('مشاركة');
-if(read&&notif){
+
+/* رفع الإشعارات جنب قراءة */
+function findSmall(t){
+return [].slice.call(document.querySelectorAll('body *'))
+.filter(function(e){
+return e.textContent.includes(t)
+&&e.textContent.trim().length<20
+&&!e.closest('#fxMenu');
+})
+.sort(function(a,b){return a.textContent.length-b.textContent.length;})[0];
+}
+var read=findSmall('قراءة'),notif=findSmall('الإشعارات'),share=findSmall('مشاركة');
+if(read&&notif&&read!==notif){
 read.parentNode.insertBefore(notif,read.nextSibling);
 [share,read,notif].forEach(function(e){
 if(e){e.style.fontSize='13px';e.style.padding='6px 10px';e.style.whiteSpace='nowrap';}
 });
 var row=read.parentNode;
 row.style.display='flex';row.style.flexWrap='nowrap';row.style.gap='6px';row.style.alignItems='center';
+}
+
+/* تصغير كتابة الشريط الذهبي بس */
+var gold=[].slice.call(document.querySelectorAll('body *'))
+.filter(function(e){return e.textContent.includes('الاجتماعية')&&e.textContent.trim().length<80;})
+.sort(function(a,b){return a.textContent.length-b.textContent.length;})[0];
+if(gold){
+gold.style.fontSize='13px';
+[].slice.call(gold.querySelectorAll('*')).forEach(function(e){e.style.fontSize='13px';});
 }
 })();
