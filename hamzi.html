@@ -4,17 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مؤسسة الشهيد العميد عبد المجيد خالد هاشم الحمزي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:Tahoma,Arial;margin:0;background:#f7f9f7;color:#222}
+body{font-family:'Cairo',Tahoma,Arial;margin:0;background:#f7f9f7;color:#222}
 header{background:#14532d;color:#fff;text-align:center;padding:35px 15px}
+header h1{font-family:'Amiri',serif;font-weight:700;line-height:1.5;margin:0;text-align:center}
+header h1 .line1{display:block;white-space:nowrap;font-size:clamp(22px,6vw,44px);color:#fff}
+header h1 .line2{display:block;white-space:nowrap;font-size:clamp(24px,6.8vw,50px);color:#f3d27a;text-shadow:0 2px 8px rgba(0,0,0,.45)}
 nav{background:#0f3d22;padding:12px;text-align:center;position:sticky;top:0;z-index:99}
-nav button{background:none;border:0;color:#fff;margin:5px;cursor:pointer;font-size:15px}
+nav button{background:none;border:0;color:#fff;margin:5px;cursor:pointer;font-size:15px;font-family:'Cairo',Tahoma}
 section{display:none;max-width:1000px;margin:auto;padding:30px 15px}
 section.active{display:block}
 .card{background:#fff;border:1px solid #ddd;border-radius:15px;padding:22px;margin:12px 0}
-.btn{background:#14532d;color:#fff;padding:12px 24px;border:0;border-radius:30px;cursor:pointer;margin:5px}
+.btn{background:#14532d;color:#fff;padding:12px 24px;border:0;border-radius:30px;cursor:pointer;margin:5px;font-family:'Cairo',Tahoma}
 .gold{background:#c9a227}
-input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-family:'Cairo',Tahoma}
 .stats{display:flex;flex-wrap:wrap;gap:15px;justify-content:center}
 .stats div{background:#14532d;color:#fff;padding:20px;border-radius:15px;width:150px;text-align:center}
 footer{background:#0f3d22;color:#fff;text-align:center;padding:25px}
@@ -23,7 +27,10 @@ footer{background:#0f3d22;color:#fff;text-align:center;padding:25px}
 <body>
 
 <header>
-<h1>مؤسسة الشهيد العميد عبد المجيد خالد هاشم الحمزي</h1>
+<h1>
+<span class="line1">مؤسسة الشهيد العميد</span>
+<span class="line2">عبد المجيد خالد هاشم الحمزي</span>
+</h1>
 <p>الاجتماعية، التنموية، الخيرية، الإنسانية، الحقوقية، الفكرية، الثقافية</p>
 <p>عهدٌ باقٍ، ووفاءٌ لا ينتهي</p>
 <button class="btn gold" onclick="show('help')">اطلب مساعدة</button>
@@ -49,3 +56,63 @@ footer{background:#0f3d22;color:#fff;text-align:center;padding:25px}
 <button onclick="show('wall')">جدار الوفاء</button>
 <button onclick="show('contact')">تواصل معنا</button>
 </nav>
+
+<section id="home" class="active">
+<div class="stats">
+<div><h2>0</h2>أسر شهداء</div>
+<div><h2>0</h2>جرحى</div>
+<div><h2>0</h2>نازحون</div>
+<div><h2>0</h2>متأهلون</div>
+<div><h2>0</h2>مشاريع منجزة</div>
+</div>
+<div class="card">
+<h2>مجالاتنا</h2>
+<p>نعمل في إعانة أسر الشهداء، وإغاثة أسر الجرحى والنازحين، وإعادة تدريب وتأهيل المغرر بهم من قبل العدو سلوكياً وأخلاقياً ونفسياً واجتماعياً.</p>
+</div>
+</section>
+
+<section id="martyr"><div class="card"><h2>عن الشهيد العميد</h2><p>عبد المجيد خالد هاشم الحمزي، سيرته وصوره وفيديوهاته وأرشيفه هنا.</p></div></section>
+<section id="about"><div class="card"><h2>عن المؤسسة</h2><p>الرؤية والرسالة والأهداف ومجلس الإدارة وتقارير الشفافية.</p></div></section>
+<section id="projects"><div class="card"><h2>مشاريعنا</h2><p>أسر الشهداء، الجرحى، النازحون، التعليم، الصحة، كفالة يتيم.</p></div></section>
+
+<section id="help"><div class="card"><h2>طلب مساعدة</h2>
+<form>
+<input required placeholder="الاسم الكامل">
+<input required placeholder="رقم الهاتف والواتساب">
+<select required><option value="">نوع الحالة</option><option>أسرة شهيد</option><option>جريح</option><option>نازح</option><option>محتاج</option></select>
+<select required><option value="">نوع الاحتياج</option><option>إعانة</option><option>إغاثة</option><option>علاج</option><option>سكن</option><option>تعليم</option></select>
+<textarea placeholder="اشرح احتياجك"></textarea>
+<button class="btn">إرسال الطلب</button>
+</form></div></section>
+
+<section id="track"><div class="card"><h2>تتبع الطلب</h2><input placeholder="رقم الطلب"><button class="btn">تتبع</button></div></section>
+
+<section id="donate"><div class="card"><h2>تبرع الآن</h2>
+<select><option>مشروع عام</option><option>أسرة شهيد</option><option>جريح</option><option>نازح</option><option>يتيم</option></select>
+<input type="number" placeholder="مبلغ التبرع">
+<button class="btn gold">تبرع</button></div></section>
+
+<section id="orphan"><div class="card"><h2>كفالة يتيم</h2><p>اكفل يتيماً وتصلك تقارير دورية عنه.</p><button class="btn">اكفل يتيماً</button></div></section>
+<section id="academy"><div class="card"><h2>الأكاديمية</h2><p>دورات تدريبية بشهادات إلكترونية.</p></div></section>
+<section id="library"><div class="card"><h2>المكتبة</h2><p>مكتبة فكرية وثقافية للقراءة والتحميل.</p><input placeholder="ابحث في المكتبة"></div></section>
+<section id="market"><div class="card"><h2>السوق الخيري</h2><p>منتجات أسر الشهداء والمتأهلين.</p></div></section>
+<section id="jobs"><div class="card"><h2>بنك الوظائف</h2><p>وظائف للمستفيدين وفرص للشركات.</p></div></section>
+<section id="consult"><div class="card"><h2>الاستشارات</h2><p>نفسية وقانونية وأسرية بسرية تامة.</p><button class="btn">احجز استشارة</button></div></section>
+<section id="rights"><div class="card"><h2>بلاغ حقوقي</h2><textarea placeholder="اكتب بلاغك بسرية"></textarea><button class="btn">إرسال البلاغ</button></div></section>
+<section id="rehab"><div class="card"><h2>تأهيل المغرر بهم</h2><p>إعادة تدريب وتأهيل سلوكي وأخلاقي ونفسي واجتماعي، بسرية تامة.</p><button class="btn">طلب تأهيل سري</button></div></section>
+<section id="wall"><div class="card"><h2>جدار الوفاء</h2><input placeholder="اسمك"><textarea placeholder="اكتب كلمة وفاء للشهيد العميد"></textarea><button class="btn">انشر كلمتك</button></div></section>
+<section id="contact"><div class="card"><h2>تواصل معنا</h2><input placeholder="الاسم"><input placeholder="رقم الهاتف"><textarea placeholder="رسالتك"></textarea><button class="btn">إرسال</button></div></section>
+
+<footer>مؤسسة الشهيد العميد عبد المجيد خالد هاشم الحمزي، عهدٌ باقٍ، ووفاءٌ لا ينتهي</footer>
+
+<a href="https://wa.me/967XXXXXXXXX" target="_blank" style="position:fixed;bottom:20px;left:20px;background:#25D366;color:#fff;padding:13px 18px;border-radius:30px;text-decoration:none">واتساب المؤسسة</a>
+
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
