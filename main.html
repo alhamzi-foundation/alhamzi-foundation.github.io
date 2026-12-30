@@ -46,6 +46,31 @@ function ensureStyle(d){
  d.head.appendChild(s);
 }
 
+function fixNavRow(d){
+ try{
+  d.querySelectorAll('button').forEach(function(btn){
+   if((btn.textContent||'').indexOf('الرئيسية')===-1)return;
+   var row=btn.parentElement;
+   if(!row)return;
+   var btns=row.querySelectorAll(':scope > button');
+   if(btns.length<5)return;
+   row.style.setProperty('display','flex','important');
+   row.style.setProperty('flex-direction','row','important');
+   row.style.setProperty('flex-wrap','nowrap','important');
+   row.style.setProperty('overflow-x','auto','important');
+   row.style.setProperty('overflow-y','hidden','important');
+   row.style.setProperty('align-items','center','important');
+   row.style.setProperty('justify-content','flex-start','important');
+   row.style.setProperty('height','auto','important');
+   row.style.setProperty('gap','5px','important');
+   btns.forEach(function(b){
+    b.style.setProperty('flex','0 0 auto','important');
+    b.style.setProperty('align-self','center','important');
+   });
+  });
+ }catch(e){}
+}
+
 function fixLogo(d){
  try{
   d.querySelectorAll('img[src*="logo"],.logo img,header img,.mast img').forEach(function(el){
@@ -87,7 +112,7 @@ function loadJS(d,file){
 
 function clean(d){
  if(!d||!d.body)return;
- ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);
+ ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);fixNavRow(d);
 }
 
 function inject(){
@@ -101,8 +126,8 @@ function inject(){
   .then(function(){clean(d);return loadJS(d,'strips.js');})
   .then(function(){clean(d);})
   .catch(function(){});
-  [3000,5000,8000,12000].forEach(function(t){
-   setTimeout(function(){try{var dd=frame.contentDocument;clean(dd);loadJS(dd,'strips.js').then(function(){clean(dd);});}catch(e){}},t);
+  [1000,3000,5000,8000,12000].forEach(function(t){
+   setTimeout(function(){try{clean(frame.contentDocument);}catch(e){}},t);
   });
  }catch(e){}
 }
