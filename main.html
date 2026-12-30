@@ -28,7 +28,9 @@ var frame=document.getElementById('site');
 var BASE='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/';
 
 function ensureStyle(d){
- if(!d||!d.head||d.getElementById('fixStyle'))return;
+ if(!d||!d.head)return;
+ var old=d.getElementById('fixStyle');
+ if(old)old.remove();
  var s=d.createElement('style');s.id='fixStyle';
  s.textContent=
  ".loader-name{white-space:nowrap!important;font-size:3.85vw!important;line-height:1.6!important;width:100%!important;text-align:center!important}"+
@@ -41,45 +43,26 @@ function ensureStyle(d){
  ".breaking{position:relative!important;overflow:hidden!important;background:#c8102e!important;color:#fff!important;height:42px!important;line-height:42px!important;white-space:nowrap!important;font-size:clamp(12px,3.9vw,16px)!important}"+
  "@keyframes hamziMove{0%{transform:translateX(0)}100%{transform:translateX(100%)}}"+
  ".mast .ag,.mast .nm{white-space:nowrap!important}"+
- "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}";
+ "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}"+
+ "button{font-size:13px!important;font-weight:bold!important;padding:7px 14px!important;margin:2px!important;border-radius:20px!important;white-space:nowrap!important;line-height:1.4!important;min-height:auto!important;height:auto!important;width:auto!important;min-width:auto!important;flex:0 0 auto!important}"+
+ "button:empty{font-size:0!important;padding:0!important;width:12px!important;height:12px!important;min-width:12px!important;border-radius:50%!important}";
  d.head.appendChild(s);
-}
-
-function smallBtn(b){
- b.style.setProperty('font-size','13px','important');
- b.style.setProperty('font-weight','bold','important');
- b.style.setProperty('padding','7px 14px','important');
- b.style.setProperty('margin','0','important');
- b.style.setProperty('border-radius','20px','important');
- b.style.setProperty('white-space','nowrap','important');
- b.style.setProperty('line-height','1.4','important');
- b.style.setProperty('height','auto','important');
- b.style.setProperty('min-height','auto','important');
- b.style.setProperty('width','auto','important');
- b.style.setProperty('min-width','auto','important');
- b.style.setProperty('flex','0 0 auto','important');
 }
 
 function fixNavRow(d){
  try{
-  var names=['الرئيسية','عن الشهيد','عن المؤسسة','مشاريعنا','طلب مساعدة','تبرع','كفالة يتيم','الأكاديمية','المكتبة','تواصل معنا'];
-  d.querySelectorAll('button,a,div,span,li').forEach(function(el){
+  d.querySelectorAll('button,a,div,span').forEach(function(el){
    var t=(el.textContent||'').trim();
-   if(names.indexOf(t)>-1&&el.children.length===0){
-    smallBtn(el);
-    var p=el.parentElement;
-    for(var i=0;i<3&&p;i++){
-     if((p.textContent||'').indexOf('عن الشهيد')>-1&&(p.textContent||'').indexOf('الرئيسية')>-1){
-      p.style.setProperty('display','flex','important');
-      p.style.setProperty('flex-wrap','nowrap','important');
-      p.style.setProperty('overflow-x','auto','important');
-      p.style.setProperty('overflow-y','hidden','important');
-      p.style.setProperty('justify-content','flex-start','important');
-      p.style.setProperty('gap','5px','important');
-      p.style.setProperty('padding','8px 6px','important');
-      Array.prototype.forEach.call(p.children,function(c){smallBtn(c);});
-     }
-     p=p.parentElement;
+   if(t.indexOf('الرئيسية')>-1&&t.length<25&&el.parentElement){
+    var row=el.parentElement;
+    if((row.textContent||'').indexOf('عن الشهيد')>-1){
+     row.style.setProperty('display','flex','important');
+     row.style.setProperty('flex-wrap','nowrap','important');
+     row.style.setProperty('overflow-x','auto','important');
+     row.style.setProperty('overflow-y','hidden','important');
+     row.style.setProperty('justify-content','flex-start','important');
+     row.style.setProperty('gap','5px','important');
+     row.style.setProperty('padding','8px 6px','important');
     }
    }
   });
