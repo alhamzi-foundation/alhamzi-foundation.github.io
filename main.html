@@ -28,9 +28,7 @@ var frame=document.getElementById('site');
 var BASE='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/';
 
 function ensureStyle(d){
- if(!d||!d.head)return;
- var old=d.getElementById('fixStyle');
- if(old)old.remove();
+ if(!d||!d.head||d.getElementById('fixStyle'))return;
  var s=d.createElement('style');s.id='fixStyle';
  s.textContent=
  ".loader-name{white-space:nowrap!important;font-size:3.85vw!important;line-height:1.6!important;width:100%!important;text-align:center!important}"+
@@ -43,8 +41,7 @@ function ensureStyle(d){
  ".breaking{position:relative!important;overflow:hidden!important;background:#c8102e!important;color:#fff!important;height:42px!important;line-height:42px!important;white-space:nowrap!important;font-size:clamp(12px,3.9vw,16px)!important}"+
  "@keyframes hamziMove{0%{transform:translateX(0)}100%{transform:translateX(100%)}}"+
  ".mast .ag,.mast .nm{white-space:nowrap!important}"+
- "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}"+
- "button{font-size:13px!important;font-weight:bold!important;padding:7px 14px!important;margin:2px!important;border-radius:20px!important;white-space:nowrap!important;line-height:1.4!important;min-height:auto!important;height:auto!important;width:auto!important;flex:0 0 auto!important}";
+ "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}";
  d.head.appendChild(s);
 }
 
@@ -52,7 +49,28 @@ function fixNavRow(d){
  try{
   d.querySelectorAll('button').forEach(function(btn){
    if(btn.textContent.trim()==='الرئيسية'&&btn.parentElement){
-    btn.parentElement.style.cssText+=';display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;gap:5px!important;padding:8px 6px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important';
+    var row=btn.parentElement;
+    row.style.setProperty('display','flex','important');
+    row.style.setProperty('flex-wrap','nowrap','important');
+    row.style.setProperty('overflow-x','auto','important');
+    row.style.setProperty('overflow-y','hidden','important');
+    row.style.setProperty('justify-content','flex-start','important');
+    row.style.setProperty('gap','5px','important');
+    row.style.setProperty('padding','8px 6px','important');
+    row.querySelectorAll('button,a').forEach(function(b){
+     b.style.setProperty('font-size','13px','important');
+     b.style.setProperty('font-weight','bold','important');
+     b.style.setProperty('padding','7px 14px','important');
+     b.style.setProperty('margin','0','important');
+     b.style.setProperty('border-radius','20px','important');
+     b.style.setProperty('white-space','nowrap','important');
+     b.style.setProperty('line-height','1.4','important');
+     b.style.setProperty('height','auto','important');
+     b.style.setProperty('min-height','auto','important');
+     b.style.setProperty('width','auto','important');
+     b.style.setProperty('min-width','auto','important');
+     b.style.setProperty('flex','0 0 auto','important');
+    });
    }
   });
  }catch(e){}
