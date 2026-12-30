@@ -41,56 +41,50 @@ function ensureStyle(d){
  ".breaking{position:relative!important;overflow:hidden!important;background:#c8102e!important;color:#fff!important;height:42px!important;line-height:42px!important;white-space:nowrap!important;font-size:clamp(12px,3.9vw,16px)!important}"+
  "@keyframes hamziMove{0%{transform:translateX(0)}100%{transform:translateX(100%)}}"+
  ".mast .ag,.mast .nm{white-space:nowrap!important}"+
- "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}"+
- "button{font-size:13px!important;padding:7px 14px!important}";
+ "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}";
  d.head.appendChild(s);
 }
 
-function shrinkBox(el){
+function smallNav(el){
  if(!el)return;
+ el.style.setProperty('font-size','13px','important');
+ el.style.setProperty('padding','7px 14px','important');
+ el.style.setProperty('line-height','1.4','important');
  el.style.setProperty('height','auto','important');
- el.style.setProperty('min-height','0','important');
- el.style.setProperty('max-height','none','important');
- el.style.setProperty('padding-top','6px','important');
- el.style.setProperty('padding-bottom','6px','important');
- el.style.setProperty('margin-top','0','important');
- el.style.setProperty('margin-bottom','0','important');
+ el.style.setProperty('min-height','auto','important');
 }
 
-function fixNavRow(d){
+function fixNavButtons(d){
  try{
-  d.querySelectorAll('button').forEach(function(btn){
-   if((btn.textContent||'').indexOf('الرئيسية')===-1)return;
-   var row=btn.parentElement;
-   if(!row)return;
-   var btns=row.querySelectorAll(':scope > button');
-   if(btns.length<5)return;
-   row.style.setProperty('display','flex','important');
-   row.style.setProperty('flex-direction','row','important');
-   row.style.setProperty('flex-wrap','nowrap','important');
-   row.style.setProperty('overflow-x','auto','important');
-   row.style.setProperty('overflow-y','hidden','important');
-   row.style.setProperty('align-items','center','important');
-   row.style.setProperty('justify-content','flex-start','important');
-   row.style.setProperty('gap','5px','important');
-   shrinkBox(row);
-   shrinkBox(row.parentElement);
-   btns.forEach(function(b){
-    b.style.setProperty('flex','0 0 auto','important');
-    b.style.setProperty('align-self','center','important');
-   });
+  var names=['الرئيسية','عن الشهيد','عن المؤسسة','مشاريعنا','طلب مساعدة','تتبع طلب','تبرع','كفالة يتيم','الأكاديمية','المكتبة','السوق الخيري','وظائف','استشارات','بلاغ حقوقي','التأهيل','جدار الوفاء','تواصل معنا'];
+  d.querySelectorAll('a,div,span,li,button').forEach(function(el){
+   var t=(el.textContent||'').trim();
+   if(t.length>30)return;
+   for(var i=0;i<names.length;i++){
+    if(t.indexOf(names[i])>-1){
+     smallNav(el);
+     smallNav(el.closest('button,a'));
+     if(el.parentElement&&(el.parentElement.textContent||'').trim().length<=30)smallNav(el.parentElement);
+     break;
+    }
+   }
   });
  }catch(e){}
 }
 
-function removeContainer(d){
+function fixDots(d){
  try{
-  d.querySelectorAll('div,a,button,span').forEach(function(el){
-   var t=(el.textContent||'').trim();
-   if((t.indexOf('🤖')>-1||t.indexOf('🌹')>-1)&&t.length<30){
-    var box=el.closest('div');
-    if(box&&box!==d.body&&box.children.length<6)box.remove();
-    else el.remove();
+  d.querySelectorAll('button').forEach(function(b){
+   var t=(b.textContent||'').trim();
+   if(t.length<=2){
+    b.style.setProperty('width','12px','important');
+    b.style.setProperty('height','12px','important');
+    b.style.setProperty('min-width','12px','important');
+    b.style.setProperty('min-height','12px','important');
+    b.style.setProperty('padding','0','important');
+    b.style.setProperty('font-size','0','important');
+    b.style.setProperty('border-radius','50%','important');
+    b.style.setProperty('flex','0 0 auto','important');
    }
   });
  }catch(e){}
@@ -137,7 +131,7 @@ function loadJS(d,file){
 
 function clean(d){
  if(!d||!d.body)return;
- ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);fixNavRow(d);removeContainer(d);
+ ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);fixNavButtons(d);fixDots(d);
 }
 
 function inject(){
