@@ -44,18 +44,27 @@ function ensureStyle(d){
  "@keyframes hamziMove{0%{transform:translateX(0)}100%{transform:translateX(100%)}}"+
  ".mast .ag,.mast .nm{white-space:nowrap!important}"+
  "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}"+
- "button{font-size:12px!important;font-weight:bold!important;padding:5px 10px!important;margin:2px!important;border-radius:20px!important;white-space:nowrap!important;line-height:1.4!important;min-height:auto!important;height:auto!important;width:auto!important;flex:0 0 auto!important}";
+ "button{font-size:13px!important;font-weight:bold!important;padding:7px 14px!important;margin:2px!important;border-radius:20px!important;white-space:nowrap!important;line-height:1.4!important;min-height:auto!important;height:auto!important;width:auto!important;flex:0 0 auto!important}";
  d.head.appendChild(s);
+}
+
+function fixNavRow(d){
+ try{
+  d.querySelectorAll('button').forEach(function(btn){
+   if(btn.textContent.trim()==='الرئيسية'&&btn.parentElement){
+    btn.parentElement.style.cssText+=';display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;gap:5px!important;padding:8px 6px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important';
+   }
+  });
+ }catch(e){}
 }
 
 function removeContainer(d){
  try{
-  d.querySelectorAll('div,a,button,span').forEach(function(el){
-   var t=(el.textContent||'').trim();
-   if((t.indexOf('🤖')>-1||t.indexOf('🌹')>-1)&&t.length<30){
-    var box=el.closest('div');
-    if(box&&box!==d.body&&box.children.length<6)box.remove();
-    else el.remove();
+  var win=d.defaultView;
+  d.querySelectorAll('body *').forEach(function(el){
+   if(win.getComputedStyle(el).position==='fixed'){
+    var r=el.getBoundingClientRect();
+    if(r.bottom>win.innerHeight-160&&r.width<220&&r.height<220)el.remove();
    }
   });
  }catch(e){}
@@ -101,7 +110,8 @@ function loadJS(d,file){
 }
 
 function clean(d){
- ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);removeContainer(d);
+ if(!d||!d.body)return;
+ ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);fixNavRow(d);removeContainer(d);
 }
 
 function inject(){
