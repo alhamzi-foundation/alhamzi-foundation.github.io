@@ -149,3 +149,6 @@ inp.parentElement.style.flex='0 0 105px';
 fixSearch();
 setInterval(fixSearch,1000);
 })();
+var etraScript=document.createElement('script');
+etraScript.src='etra.js?v=1';
+document.head.appendChild(etraScript);
