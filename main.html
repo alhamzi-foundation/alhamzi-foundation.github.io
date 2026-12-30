@@ -116,6 +116,13 @@ function fixTicker(d){
  }catch(e){}
 }
 
+function hideLoader(d){
+ try{
+  var l=d.getElementById('loader');
+  if(l)l.style.setProperty('display','none','important');
+ }catch(e){}
+}
+
 function loadJS(d,file){
  return fetch(BASE+file+'?v='+Date.now())
  .then(function(r){return r.text();})
@@ -130,23 +137,19 @@ function clean(d){
 function inject(){
  try{
   var d=frame.contentDocument;
-  if(!d||!d.body)return;
-  clean(d);
-  if(d.body.dataset.injected)return;
+  if(!d||!d.body||d.body.dataset.injected)return;
   d.body.dataset.injected='1';
+  clean(d);
   loadJS(d,'add.js')
   .then(function(){clean(d);return loadJS(d,'strips.js');})
   .then(function(){clean(d);})
   .catch(function(){});
-  [3000,5000,8000,12000].forEach(function(t){
-   setTimeout(function(){try{var dd=frame.contentDocument;clean(dd);loadJS(dd,'strips.js').then(function(){clean(dd);});}catch(e){}},t);
-  });
+  setTimeout(function(){try{clean(frame.contentDocument);}catch(e){}},3000);
+  setTimeout(function(){try{var dd=frame.contentDocument;clean(dd);hideLoader(dd);}catch(e){}},6000);
  }catch(e){}
 }
 
-var iv=setInterval(inject,50);
-setTimeout(function(){clearInterval(iv);},30000);
-frame.onload=function(){inject();setTimeout(inject,800);setTimeout(inject,2000);};
+frame.onload=function(){inject();};
 frame.src=BASE+'index.html?v='+Date.now();
 </script>
 </body>
