@@ -21,7 +21,7 @@ iframe{width:100%;height:100%;border:0;display:block}
 </style>
 </head>
 <body>
-<iframe id="site" src="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/index.html" title="مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي"></iframe>
+<iframe id="site" title="مؤسسة الشهيد العميد عبد المجيد خالد هاشم محمد الحمزي"></iframe>
 <a id="hamziBtn" href="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/hamzi.html">بوابة المؤسسة</a>
 <script>
 var frame=document.getElementById('site');
@@ -45,15 +45,6 @@ function ensureStyle(d){
  d.head.appendChild(s);
 }
 
-function smallNav(el){
- if(!el)return;
- el.style.setProperty('font-size','13px','important');
- el.style.setProperty('padding','7px 14px','important');
- el.style.setProperty('line-height','1.4','important');
- el.style.setProperty('height','auto','important');
- el.style.setProperty('min-height','auto','important');
-}
-
 function fixNavButtons(d){
  try{
   var names=['الرئيسية','عن الشهيد','عن المؤسسة','مشاريعنا','طلب مساعدة','تتبع طلب','تبرع','كفالة يتيم','الأكاديمية','المكتبة','السوق الخيري','وظائف','استشارات','بلاغ حقوقي','التأهيل','جدار الوفاء','تواصل معنا'];
@@ -61,7 +52,14 @@ function fixNavButtons(d){
    var t=(el.textContent||'').trim();
    if(t.length>30)return;
    for(var i=0;i<names.length;i++){
-    if(t.indexOf(names[i])>-1){smallNav(el);break;}
+    if(t.indexOf(names[i])>-1){
+     el.style.setProperty('font-size','13px','important');
+     el.style.setProperty('padding','7px 14px','important');
+     el.style.setProperty('line-height','1.4','important');
+     el.style.setProperty('height','auto','important');
+     el.style.setProperty('min-height','auto','important');
+     break;
+    }
    }
   });
  }catch(e){}
@@ -123,29 +121,32 @@ function loadJS(d,file){
  .then(function(code){d.defaultView.eval(code);});
 }
 
-function clean(){
+function clean(d){
+ if(!d||!d.body)return;
+ ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);fixNavButtons(d);fixDots(d);
+}
+
+function inject(){
  try{
   var d=frame.contentDocument;
   if(!d||!d.body)return;
-  ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);fixNavButtons(d);fixDots(d);
+  clean(d);
+  if(d.body.dataset.injected)return;
+  d.body.dataset.injected='1';
+  loadJS(d,'add.js')
+  .then(function(){clean(d);return loadJS(d,'strips.js');})
+  .then(function(){clean(d);})
+  .catch(function(){});
+  [3000,5000,8000,12000].forEach(function(t){
+   setTimeout(function(){try{var dd=frame.contentDocument;clean(dd);loadJS(dd,'strips.js').then(function(){clean(dd);});}catch(e){}},t);
+  });
  }catch(e){}
 }
 
-frame.onload=function(){
- clean();
- setTimeout(clean,1000);
- setTimeout(clean,3000);
- try{
-  var d=frame.contentDocument;
-  if(d&&d.body&&!d.body.dataset.injected){
-   d.body.dataset.injected='1';
-   loadJS(d,'add.js')
-   .then(function(){clean();return loadJS(d,'strips.js');})
-   .then(function(){clean();setTimeout(clean,2000);})
-   .catch(function(){});
-  }
- }catch(e){}
-};
+var iv=setInterval(inject,50);
+setTimeout(function(){clearInterval(iv);},30000);
+frame.onload=function(){inject();setTimeout(inject,800);setTimeout(inject,2000);};
+frame.src=BASE+'index.html?v='+Date.now();
 </script>
 </body>
 </html>
