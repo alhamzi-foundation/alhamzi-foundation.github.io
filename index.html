@@ -41,26 +41,9 @@ function ensureStyle(d){
  ".breaking{position:relative!important;overflow:hidden!important;background:#c8102e!important;color:#fff!important;height:42px!important;line-height:42px!important;white-space:nowrap!important;font-size:clamp(12px,3.9vw,16px)!important}"+
  "@keyframes hamziMove{0%{transform:translateX(0)}100%{transform:translateX(100%)}}"+
  ".mast .ag,.mast .nm{white-space:nowrap!important}"+
- "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}";
+ "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}"+
+ "button{font-size:13px!important;padding:7px 14px!important}";
  d.head.appendChild(s);
-}
-
-function fixNavButtons(d){
- try{
-  var names=['الرئيسية','عن الشهيد','عن المؤسسة','مشاريعنا','طلب مساعدة','تتبع طلب','تبرع','كفالة يتيم','الأكاديمية','المكتبة','السوق الخيري','وظائف','استشارات','بلاغ حقوقي','التأهيل','جدار الوفاء','تواصل معنا'];
-  d.querySelectorAll('a,div,span,li,button').forEach(function(el){
-   var t=(el.textContent||'').trim();
-   if(t.length>30)return;
-   for(var i=0;i<names.length;i++){
-    if(t.indexOf(names[i])>-1){
-     el.style.setProperty('font-size','13px','important');
-     el.style.setProperty('padding','7px 14px','important');
-     el.style.setProperty('line-height','1.4','important');
-     break;
-    }
-   }
-  });
- }catch(e){}
 }
 
 function fixLogo(d){
@@ -104,7 +87,7 @@ function loadJS(d,file){
 
 function clean(d){
  if(!d||!d.body)return;
- ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);fixNavButtons(d);
+ ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);
 }
 
 function inject(){
@@ -118,8 +101,8 @@ function inject(){
   .then(function(){clean(d);return loadJS(d,'strips.js');})
   .then(function(){clean(d);})
   .catch(function(){});
-  [1000,3000,5000,8000,12000].forEach(function(t){
-   setTimeout(function(){try{clean(frame.contentDocument);}catch(e){}},t);
+  [3000,5000,8000,12000].forEach(function(t){
+   setTimeout(function(){try{var dd=frame.contentDocument;clean(dd);loadJS(dd,'strips.js').then(function(){clean(dd);});}catch(e){}},t);
   });
  }catch(e){}
 }
