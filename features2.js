@@ -122,3 +122,30 @@ e.style.fontSize='15px';
 var seoScript=document.createElement('script');
 seoScript.src='seo.js?v=1';
 document.head.appendChild(seoScript);
+(function(){
+function fixSearch(){
+document.querySelectorAll('input').forEach(function(inp){
+var p=(inp.placeholder||'')+(inp.type||'');
+if(p.indexOf('بحث')>-1||p.indexOf('ابحث')>-1||inp.type=='search'){
+inp.placeholder='بحث';
+inp.style.width='105px';
+inp.style.maxWidth='105px';
+inp.style.minWidth='105px';
+inp.style.height='42px';
+inp.style.padding='0 12px';
+inp.style.borderRadius='999px';
+inp.style.fontSize='16px';
+inp.style.textAlign='center';
+inp.style.flex='0 0 105px';
+inp.style.boxSizing='border-box';
+if(inp.parentElement){
+inp.parentElement.style.width='105px';
+inp.parentElement.style.maxWidth='105px';
+inp.parentElement.style.flex='0 0 105px';
+}
+}
+});
+}
+fixSearch();
+setInterval(fixSearch,1000);
+})();
