@@ -28,7 +28,9 @@ var frame=document.getElementById('site');
 var BASE='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/';
 
 function ensureStyle(d){
- if(!d||!d.head||d.getElementById('fixStyle'))return;
+ if(!d||!d.head)return;
+ var old=d.getElementById('fixStyle');
+ if(old)old.remove();
  var s=d.createElement('style');s.id='fixStyle';
  s.textContent=
  ".loader-name{white-space:nowrap!important;font-size:3.85vw!important;line-height:1.6!important;width:100%!important;text-align:center!important}"+
@@ -42,9 +44,33 @@ function ensureStyle(d){
  "@keyframes hamziMove{0%{transform:translateX(0)}100%{transform:translateX(100%)}}"+
  ".mast .ag,.mast .nm{white-space:nowrap!important}"+
  "h1,h2,h3,.foundation-name,.slide-name{white-space:nowrap!important}"+
- "nav,.nav,.menu,.tabs,.nav-btns{display:flex!important;flex-wrap:wrap!important;gap:5px!important;justify-content:center!important;padding:7px 5px!important}"+
- "nav button,nav a,.nav button,.nav a,.menu button,.menu a,.tabs button,.tabs a,.tab,.nav-btn{font-size:12.5px!important;font-weight:bold!important;padding:5px 11px!important;margin:0!important;border-radius:20px!important;white-space:nowrap!important;line-height:1.4!important;min-height:auto!important;height:auto!important;width:auto!important;flex:0 0 auto!important}";
+ "button{font-size:12px!important;font-weight:bold!important;padding:5px 10px!important;margin:2px!important;border-radius:20px!important;white-space:nowrap!important;line-height:1.4!important;min-height:auto!important;height:auto!important;width:auto!important;flex:0 0 auto!important}";
  d.head.appendChild(s);
+}
+
+function removeContainer(d){
+ try{
+  d.querySelectorAll('div,a,button,span').forEach(function(el){
+   var t=(el.textContent||'').trim();
+   if((t.indexOf('🤖')>-1||t.indexOf('🌹')>-1)&&t.length<30){
+    var box=el.closest('div');
+    if(box&&box!==d.body&&box.children.length<6)box.remove();
+    else el.remove();
+   }
+  });
+ }catch(e){}
+}
+
+function fixLogo(d){
+ try{
+  d.querySelectorAll('img[src*="logo"],.logo img,header img,.mast img').forEach(function(el){
+   if(el.dataset.linked)return;
+   el.dataset.linked='1';
+   el.style.cursor='pointer';
+   el.title='بوابة المؤسسة';
+   el.onclick=function(){window.top.location.href=BASE+'hamzi.html';};
+  });
+ }catch(e){}
 }
 
 function fixBreaking(d){
@@ -65,8 +91,6 @@ function fixTicker(d){
   if(!t||t.dataset.done)return;
   t.dataset.done='1';
   t.style.cssText+=';position:relative!important;z-index:50!important;overflow:hidden!important;height:40px!important;display:flex!important;align-items:center!important;background:#c9a227!important;margin:0!important';
-  var next=t.nextElementSibling;
-  if(next){next.style.cssText+=';position:relative!important;z-index:1!important;margin-top:0!important;transform:none!important';}
  }catch(e){}
 }
 
@@ -76,28 +100,30 @@ function loadJS(d,file){
  .then(function(code){d.defaultView.eval(code);});
 }
 
+function clean(d){
+ ensureStyle(d);fixBreaking(d);fixTicker(d);fixLogo(d);removeContainer(d);
+}
+
 function inject(){
  try{
   var d=frame.contentDocument;
   if(!d||!d.body)return;
-  ensureStyle(d);
-  fixBreaking(d);
-  fixTicker(d);
+  clean(d);
   if(d.body.dataset.injected)return;
   d.body.dataset.injected='1';
   loadJS(d,'add.js')
-  .then(function(){ensureStyle(d);fixBreaking(d);fixTicker(d);return loadJS(d,'strips.js');})
-  .then(function(){ensureStyle(d);fixBreaking(d);fixTicker(d);})
+  .then(function(){clean(d);return loadJS(d,'strips.js');})
+  .then(function(){clean(d);})
   .catch(function(){});
-  [3000,5000,8000,12000].forEach(function(t){
-   setTimeout(function(){try{var dd=frame.contentDocument;ensureStyle(dd);fixBreaking(dd);fixTicker(dd);loadJS(dd,'strips.js').then(function(){ensureStyle(dd);fixBreaking(dd);fixTicker(dd);});}catch(e){}},t);
-  });
  }catch(e){}
 }
 
-var iv=setInterval(inject,50);
-setTimeout(function(){clearInterval(iv);},30000);
-frame.onload=function(){inject();setTimeout(inject,800);setTimeout(inject,2000);};
+var iv=setInterval(function(){
+ inject();
+ try{clean(frame.contentDocument);}catch(e){}
+},500);
+setTimeout(function(){clearInterval(iv);},60000);
+frame.onload=function(){inject();};
 frame.src=BASE+'index.html?v='+Date.now();
 </script>
 </body>
