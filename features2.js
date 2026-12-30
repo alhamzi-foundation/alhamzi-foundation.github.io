@@ -119,3 +119,6 @@ e.style.fontSize='15px';
 });
 }
 })();
+var seoScript=document.createElement('script');
+seoScript.src='seo.js?v=1';
+document.head.appendChild(seoScript);
