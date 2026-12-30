@@ -82,31 +82,40 @@ if(!out.children.length)out.innerHTML='<div>لا توجد نتائج</div>';
 };
 
 /* رفع الإشعارات جنب قراءة */
-function findSmall(t){
-return [].slice.call(document.querySelectorAll('body *'))
-.filter(function(e){
-return e.textContent.includes(t)
-&&e.textContent.trim().length<20
-&&!e.closest('#fxMenu');
+function findBtn(t){
+var e=[].slice.call(document.querySelectorAll('body *'))
+.filter(function(x){
+return x.textContent.includes(t)
+&&x.textContent.trim().length<20
+&&!x.closest('#fxMenu');
 })
 .sort(function(a,b){return a.textContent.length-b.textContent.length;})[0];
+return e?(e.closest('button,a')||e):null;
 }
-var read=findSmall('قراءة'),notif=findSmall('الإشعارات'),share=findSmall('مشاركة');
+var read=findBtn('قراءة'),notif=findBtn('الإشعارات'),share=findBtn('مشاركة');
 if(read&&notif&&read!==notif){
 read.parentNode.insertBefore(notif,read.nextSibling);
 [share,read,notif].forEach(function(e){
-if(e){e.style.fontSize='13px';e.style.padding='6px 10px';e.style.whiteSpace='nowrap';}
+if(e){e.style.fontSize='14px';e.style.padding='7px 12px';e.style.whiteSpace='nowrap';}
 });
 var row=read.parentNode;
-row.style.display='flex';row.style.flexWrap='nowrap';row.style.gap='6px';row.style.alignItems='center';
+row.style.display='flex';row.style.flexWrap='nowrap';row.style.gap='6px';row.style.alignItems='center';row.style.justifyContent='center';
 }
 
-/* تصغير كتابة الشريط الذهبي بس */
+/* تصغير خط الشريط الذهبي لوسط بس */
 var gold=[].slice.call(document.querySelectorAll('body *'))
-.filter(function(e){return e.textContent.includes('الاجتماعية')&&e.textContent.trim().length<80;})
+.filter(function(e){
+return (e.textContent.includes('الاجتماعية')||e.textContent.includes('التنموية'))
+&&e.textContent.trim().length<120;
+})
 .sort(function(a,b){return a.textContent.length-b.textContent.length;})[0];
 if(gold){
-gold.style.fontSize='13px';
-[].slice.call(gold.querySelectorAll('*')).forEach(function(e){e.style.fontSize='13px';});
+var bar=gold;
+while(bar.parentElement&&bar.parentElement.textContent.trim().length<160){
+bar=bar.parentElement;
+}
+[].slice.call(bar.querySelectorAll('*')).concat([bar]).forEach(function(e){
+e.style.fontSize='15px';
+});
 }
 })();
