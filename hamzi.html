@@ -21,7 +21,8 @@ section.active{display:block}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-family:'Cairo',Tahoma}
 .stats{display:flex;flex-wrap:wrap;gap:15px;justify-content:center}
 .stats div{background:#14532d;color:#fff;padding:20px;border-radius:15px;width:150px;text-align:center}
-footer{background:#0f3d22;color:#fff;text-align:center;padding:25px}
+footer{background:#0f3d22;color:#fff;text-align:center;padding:25px;padding-bottom:90px}
+.floatBtn{position:fixed;bottom:20px;color:#fff;padding:13px 18px;border-radius:30px;text-decoration:none;font-family:'Cairo',Tahoma;font-weight:bold;z-index:9999;box-shadow:0 4px 15px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -45,6 +46,9 @@ footer{background:#0f3d22;color:#fff;text-align:center;padding:25px}
 <button onclick="show('help')">طلب مساعدة</button>
 <button onclick="show('track')">تتبع طلب</button>
 <button onclick="show('donate')">تبرع</button>
+<button onclick="show('liveDonate')">عداد التبرع</button>
+<button onclick="show('quiz')">المسابقة الثقافية</button>
+<button onclick="show('notify')">الإشعارات</button>
 <button onclick="show('orphan')">كفالة يتيم</button>
 <button onclick="show('academy')">الأكاديمية</button>
 <button onclick="show('library')">المكتبة</button>
@@ -90,7 +94,49 @@ footer{background:#0f3d22;color:#fff;text-align:center;padding:25px}
 <section id="donate"><div class="card"><h2>تبرع الآن</h2>
 <select><option>مشروع عام</option><option>أسرة شهيد</option><option>جريح</option><option>نازح</option><option>يتيم</option></select>
 <input type="number" placeholder="مبلغ التبرع">
-<button class="btn gold">تبرع</button></div></section>
+<button class="btn gold">تبرع</button>
+<hr>
+<h3>تبرع بـ 100 ريال من رصيد جوالك</h3>
+<p>اختر شركة الاتصالات، وبيفتح لك رسالة جاهزة، ارسلها وينخصم 100 ريال من رصيدك</p>
+<button class="btn" onclick="donateMobile('يمن موبايل','XXXX')">يمن موبايل</button>
+<button class="btn" onclick="donateMobile('سبأفون','XXXX')">سبأفون</button>
+<button class="btn" onclick="donateMobile('YOU','XXXX')">YOU</button>
+<button class="btn" onclick="donateMobile('واي','XXXX')">واي</button>
+<p id="mobileMsg"></p>
+</div></section>
+
+<section id="liveDonate"><div class="card">
+<h2>عداد التبرع المباشر</h2>
+<p>هدف مشروع إغاثة أسر الجرحى والنازحين</p>
+<h3><span id="donated">0</span> من <span id="goal">1000000</span> ريال</h3>
+<div style="background:#e5e5e5;border-radius:30px;overflow:hidden;height:28px">
+<div id="donateBar" style="background:#c9a227;height:100%;width:0%;transition:width 1s"></div>
+</div>
+<p id="donatePercent">0%</p>
+<input id="donateAmount" type="number" placeholder="مبلغ تبرعك">
+<button class="btn gold" onclick="addDonate()">تبرع الآن</button>
+</div></section>
+
+<section id="quiz"><div class="card">
+<h2>المسابقة الثقافية الأسبوعية</h2>
+<p><b>سؤال الأسبوع:</b> ما هي مجالات مؤسسة الشهيد العميد عبد المجيد خالد هاشم الحمزي؟</p>
+<label><input type="radio" name="q1" value="0" style="width:auto"> اجتماعية وخيرية فقط</label><br>
+<label><input type="radio" name="q1" value="1" style="width:auto"> اجتماعية، تنموية، خيرية، إنسانية، حقوقية، فكرية، ثقافية</label><br>
+<label><input type="radio" name="q1" value="0" style="width:auto"> رياضية وفنية فقط</label><br><br>
+<input id="quizName" placeholder="اسمك">
+<input id="quizPhone" placeholder="رقم هاتفك">
+<button class="btn" onclick="checkQuiz()">إرسال الإجابة</button>
+<p id="quizMsg"></p>
+<h3>نقاطي: <span id="myPoints">0</span></h3>
+</div></section>
+
+<section id="notify"><div class="card">
+<h2>الإشعارات الفورية</h2>
+<p>فعّل الإشعارات عشان يوصلك جديد المؤسسة وحالة طلبك أول بأول.</p>
+<button class="btn" onclick="enableNotify()">تفعيل الإشعارات</button>
+<button class="btn gold" onclick="testNotify()">تجربة إشعار</button>
+<p id="notifyMsg"></p>
+</div></section>
 
 <section id="orphan"><div class="card"><h2>كفالة يتيم</h2><p>اكفل يتيماً وتصلك تقارير دورية عنه.</p><button class="btn">اكفل يتيماً</button></div></section>
 <section id="academy"><div class="card"><h2>الأكاديمية</h2><p>دورات تدريبية بشهادات إلكترونية.</p></div></section>
@@ -105,13 +151,61 @@ footer{background:#0f3d22;color:#fff;text-align:center;padding:25px}
 
 <footer>مؤسسة الشهيد العميد عبد المجيد خالد هاشم الحمزي، عهدٌ باقٍ، ووفاءٌ لا ينتهي</footer>
 
-<a href="https://wa.me/967XXXXXXXXX" target="_blank" style="position:fixed;bottom:20px;left:20px;background:#25D366;color:#fff;padding:13px 18px;border-radius:30px;text-decoration:none">واتساب المؤسسة</a>
+<a class="floatBtn" href="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/main.html" style="right:20px;background:#c9a227">العودة للموقع الرئيسي</a>
+<a class="floatBtn" href="https://wa.me/967XXXXXXXXX" target="_blank" style="left:20px;background:#25D366">واتساب المؤسسة</a>
 
 <script>
 function show(id){
 document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 window.scrollTo(0,0);
+}
+function donateMobile(company,code){
+document.getElementById('mobileMsg').textContent='جاري تحويلك للتبرع بـ 100 ريال عبر '+company;
+window.location.href='sms:'+code+'?&body='+encodeURIComponent('تبرع 100');
+}
+function enableNotify(){
+if(!('Notification' in window)){document.getElementById('notifyMsg').textContent='متصفحك ما يدعم الإشعارات';return;}
+Notification.requestPermission().then(function(p){
+document.getElementById('notifyMsg').textContent=p==='granted'?'تم تفعيل الإشعارات بنجاح':'ما تم التفعيل، اسمح بالإشعارات من المتصفح';
+});
+}
+function testNotify(){
+if(Notification.permission==='granted'){
+new Notification('مؤسسة الشهيد العميد عبد المجيد الحمزي',{body:'عهدٌ باقٍ، ووفاءٌ لا ينتهي'});
+}else{enableNotify();}
+}
+var donated=Number(localStorage.getItem('donated')||0);
+var goal=1000000;
+function renderDonate(){
+var percent=Math.min(100,Math.round(donated/goal*100));
+document.getElementById('donated').textContent=donated.toLocaleString();
+document.getElementById('goal').textContent=goal.toLocaleString();
+document.getElementById('donateBar').style.width=percent+'%';
+document.getElementById('donatePercent').textContent=percent+'% من الهدف';
+}
+function addDonate(){
+var amount=Number(document.getElementById('donateAmount').value||0);
+if(amount<=0){alert('ادخل مبلغ التبرع');return;}
+donated+=amount;
+localStorage.setItem('donated',donated);
+renderDonate();
+alert('جزاك الله خيراً، تم تسجيل تبرعك');
+}
+renderDonate();
+var points=Number(localStorage.getItem('points')||0);
+document.getElementById('myPoints').textContent=points;
+function checkQuiz(){
+var answer=document.querySelector('input[name="q1"]:checked');
+if(!answer){alert('اختر إجابة');return;}
+if(answer.value==='1'){
+points+=10;
+localStorage.setItem('points',points);
+document.getElementById('myPoints').textContent=points;
+document.getElementById('quizMsg').textContent='إجابة صحيحة، ربحت 10 نقاط';
+}else{
+document.getElementById('quizMsg').textContent='إجابة خاطئة، حاول مرة ثانية';
+}
 }
 </script>
 </body>
