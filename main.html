@@ -260,5 +260,9 @@ setInterval(function(){
   }
 },100);
 </script>
+ <script>
+for(var i=1;i<10000;i++){clearInterval(i);}
+window.setInterval=function(){return 0;};
+</script>
 </body>
 </html>
