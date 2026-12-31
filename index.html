@@ -745,6 +745,19 @@ setInterval(function(){
 for(var i=1;i<10000;i++){clearInterval(i);}
 window.setInterval=function(){return 0;};
 </script>
+ <script>
+setTimeout(function(){
+  var seen=false;
+  document.querySelectorAll('a,button,div,span').forEach(function(b){
+    var t=(b.textContent||'').trim();
+    if(b.children.length===0&&(t==='دخول الإدارة'||t==='الإدارة')){
+      var el=b.closest('a,button')||b;
+      if(seen){el.remove();}
+      else{seen=true;}
+    }
+  });
+},500);
+</script>
 </body>
 </html>
 <link rel="stylesheet" href="nav-fix.css?v=1">
