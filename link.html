@@ -16,34 +16,45 @@
 *{font-family:Tahoma,sans-serif;box-sizing:border-box}
 body{margin:0}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-#agencyBtn{position:fixed;top:40px;right:6px;z-index:9999;background:#063d24;color:#fff;border:2px solid #c9a227;padding:9px 10px;border-radius:30px;font-size:12px;font-weight:900;box-shadow:0 4px 14px #0007;white-space:nowrap}
+#bar{position:fixed;top:40px;left:6px;right:6px;z-index:9999;display:flex;gap:6px}
+#bar button{background:#063d24;color:#fff;border:2px solid #c9a227;padding:9px 4px;border-radius:30px;font-size:13px;font-weight:900;box-shadow:0 4px 14px #0007;white-space:nowrap;height:42px}
+#agencyBtn{flex:1.7}
+#shareBtn{flex:1}
+#notifBtn{flex:1.1}
 </style>
 </head>
 <body>
 <iframe id="site" src="index.html?v=54" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
+<div id="bar">
 <button id="agencyBtn" onclick="location.href='agency3.html?v=5'">📰 وكالة أخبار المؤسسة</button>
+<button id="shareBtn" onclick="press('مشاركة')">مشاركة 🔗</button>
+<button id="notifBtn" onclick="press('الإشعارات')">الإشعارات 🔔</button>
+</div>
 <script>
-function shrink(){
+function findBtn(word){
  try{
   var d=document.getElementById('site').contentDocument;
-  if(!d)return;
+  var found=null;
   d.querySelectorAll('button,a').forEach(function(el){
    var t=(el.textContent||'').trim();
-   if((t.indexOf('مشاركة')>-1||t.indexOf('الإشعارات')>-1)&&t.length<25){
-    el.style.fontSize='12px';
-    el.style.padding='9px 10px';
-    el.style.minWidth='0';
-    el.style.width='auto';
-    el.style.height='auto';
-    el.style.lineHeight='1.4';
-    el.style.transform='translateX(-92px)';
-   }
+   if(t.indexOf(word)>-1&&t.length<25)found=el;
   });
- }catch(e){}
+  return found;
+ }catch(e){return null;}
+}
+function hideOriginals(){
+ ['مشاركة','الإشعارات'].forEach(function(w){
+  var el=findBtn(w);
+  if(el)el.style.visibility='hidden';
+ });
+}
+function press(word){
+ var el=findBtn(word);
+ if(el)el.click();
 }
 document.getElementById('site').addEventListener('load',function(){
- shrink();
- setInterval(shrink,1000);
+ hideOriginals();
+ setInterval(hideOriginals,1000);
 });
 </script>
 </body>
