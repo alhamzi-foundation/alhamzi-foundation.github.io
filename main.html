@@ -152,5 +152,64 @@ function inject(){
 frame.onload=function(){inject();};
 frame.src=BASE+'index.html?v='+Date.now();
 </script>
+ <script>
+setInterval(function(){
+  var read=null,notif=null;
+  document.querySelectorAll('*').forEach(function(b){
+    var t=(b.textContent||'').trim();
+    if(t.length<22&&(t.includes('قراءة')||t.includes('الإشعارات')||t.includes('مشاركة'))){
+      b.style.setProperty('font-size','11px','important');
+      b.style.setProperty('padding','4px 7px','important');
+      b.style.setProperty('white-space','nowrap','important');
+      b.style.setProperty('line-height','1.4','important');
+      if(t.includes('قراءة')&&!read)read=b;
+      if(t.includes('الإشعارات')&&!notif)notif=b;
+    }
+  });
+  if(read&&notif&&read.parentElement&&notif.parentElement!==read.parentElement){
+    read.parentElement.insertBefore(notif,read);
+  }
+  var s=document.querySelector('input[placeholder*="ابحث"]');
+  if(s){
+    s.style.setProperty('width','210px','important');
+    s.style.setProperty('max-width','80vw','important');
+    s.style.setProperty('font-size','13px','important');
+    s.style.setProperty('padding','7px 12px','important');
+  }
+  ['adminBtnTop','adminBtn2','adminBtn3'].forEach(function(id){
+    var o=document.getElementById(id);
+    if(o)o.style.setProperty('display','none','important');
+  });
+  document.querySelectorAll('button,a').forEach(function(b){
+    if(b.id==='adminFinal')return;
+    var t=b.textContent.trim();
+    if(t.includes('دخول الإدارة')||t.includes('الإدارة مسجلة')){
+      b.style.setProperty('display','none','important');
+    }
+  });
+  var a=document.getElementById('adminFinal');
+  if(!a){
+    a=document.createElement('button');
+    a.id='adminFinal';
+    a.textContent='🔐 دخول الإدارة';
+    a.onclick=function(){location.href='https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/admin.html?v=1';};
+    document.documentElement.appendChild(a);
+  }
+  a.style.setProperty('display','block','important');
+  a.style.setProperty('position','fixed','important');
+  a.style.setProperty('left','12px','important');
+  a.style.setProperty('top','calc(100dvh - 138px)','important');
+  a.style.setProperty('width','175px','important');
+  a.style.setProperty('height','50px','important');
+  a.style.setProperty('z-index','999999','important');
+  a.style.setProperty('background','#065f46','important');
+  a.style.setProperty('color','#fff','important');
+  a.style.setProperty('border','2px solid #f59e0b','important');
+  a.style.setProperty('border-radius','25px','important');
+  a.style.setProperty('font-size','16px','important');
+  a.style.setProperty('font-weight','bold','important');
+  a.style.setProperty('box-shadow','0 4px 14px rgba(0,0,0,.4)','important');
+},100);
+</script>
 </body>
 </html>
