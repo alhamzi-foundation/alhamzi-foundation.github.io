@@ -69,3 +69,32 @@ run();
 var iv=setInterval(run,50);
 setTimeout(function(){clearInterval(iv);},30000);
 })();
+(function(){
+ var st=document.createElement('style');
+ st.textContent=
+ ".ticker{height:26px!important;min-height:26px!important;overflow:hidden!important;display:flex!important;align-items:center!important;background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b)!important;margin:0!important;padding:0!important}"+
+ ".ticker span{display:inline-block!important;white-space:nowrap!important;color:#3a2a00!important;font-size:11px!important;font-weight:bold!important;line-height:26px!important;opacity:1!important;animation:goldFix 14s linear infinite!important}"+
+ "@keyframes goldFix{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}"+
+ "input[placeholder*='ابحث']{width:110px!important;height:22px!important;font-size:10px!important;padding:2px 6px!important;margin:0!important}";
+ document.head.appendChild(st);
+ function fix(){
+  var t=document.querySelector('.ticker');
+  if(t){
+   var s=t.querySelector('span');
+   if(!s){s=document.createElement('span');t.appendChild(s);}
+   if(!s.dataset.goldFix){
+    s.dataset.goldFix='1';
+    s.textContent='الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية - الفكرية - الثقافية';
+   }
+  }
+  document.querySelectorAll('*').forEach(function(b){
+   var x=(b.textContent||'').trim();
+   if(x.length<22&&(x.includes('قراءة')||x.includes('الإشعارات')||x.includes('مشاركة')||x==='EN'||x==='+I'||x==='-I'||x==='+ا'||x==='-ا')){
+    b.style.cssText+=';font-size:8px!important;line-height:1.2!important;height:22px!important;min-height:22px!important;padding:2px 5px!important;white-space:nowrap!important;margin:0 1px!important;vertical-align:middle!important;';
+   }
+  });
+ }
+ fix();
+ setTimeout(fix,1000);
+ setTimeout(fix,3000);
+})();
