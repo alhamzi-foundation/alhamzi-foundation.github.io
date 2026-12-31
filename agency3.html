@@ -12,8 +12,9 @@
 <meta name="twitter:image" content="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/logo.png?v=1">
 <link rel="icon" href="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/logo.png?v=1">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
-*{font-family:'Cairo',Tahoma,sans-serif!important;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@400;700&family=Tajawal:wght@400;700;900&family=Almarai:wght@400;700;800&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Rubik:wght@400;700;900&family=Harmattan:wght@400;700&display=swap');
+:root{--font:'Cairo';--size:21px;--color:#111111}
+*{font-family:var(--font),Tahoma,sans-serif!important;box-sizing:border-box}
 body{margin:0;background:#fff}
 header{background:#063d24;padding:26px 10px 20px;text-align:center}
 .t{color:#fff;font-size:8.5vw;font-weight:900;line-height:1.5;white-space:nowrap!important}
@@ -25,15 +26,44 @@ header{background:#063d24;padding:26px 10px 20px;text-align:center}
 @keyframes tick{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .close{display:block;margin:20px auto;background:#c8102e;color:#fff;border:0;padding:10px 46px;border-radius:30px;font-size:20px;font-weight:900}
 article{padding:6px 22px 30px}
-h1{font-size:7vw;font-weight:900;text-align:center;line-height:1.55;margin:8px 0;color:#111;white-space:nowrap!important}
+h1{font-size:7vw;font-weight:900;text-align:center;line-height:1.55;margin:8px 0;color:var(--color);white-space:nowrap!important}
 .line{height:3px;background:#c8102e;margin:14px 0}
 .src{color:#777;text-align:left;font-size:16px;border-bottom:1px solid #ddd;padding-bottom:10px}
-p{font-size:21px;line-height:2;text-align:justify;margin:14px 0}
+p{font-size:var(--size);line-height:2;text-align:justify;margin:14px 0;color:var(--color)}
 .last{font-weight:700;color:#063d24;text-align:center}
-.back{position:fixed;bottom:26px;left:22px;background:#d4af37;color:#fff;padding:11px 18px;border-radius:25px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px #0005}
+.back{position:fixed;bottom:26px;left:22px;background:#d4af37;color:#fff;padding:11px 18px;border-radius:25px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px #0005;z-index:9998}
+#menuBtn{position:fixed;top:14px;left:14px;z-index:10000;background:#063d24;color:#fff;border:2px solid #c9a227;width:48px;height:48px;border-radius:50%;font-size:24px;font-weight:900;box-shadow:0 4px 14px #0007}
+#panel{position:fixed;top:70px;left:14px;z-index:10000;background:#fff;border:2px solid #c9a227;border-radius:18px;padding:16px;width:250px;box-shadow:0 8px 24px #0006;display:none}
+#panel h3{margin:0 0 12px;color:#063d24;text-align:center}
+#panel label{display:block;font-weight:700;margin:12px 0 6px;color:#333}
+#panel select{width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;font-size:17px}
+#panel input[type=range]{width:100%}
+#panel input[type=color]{width:100%;height:44px;border:1px solid #ccc;border-radius:10px;background:#fff}
+#sizeVal{color:#c8102e;font-weight:900}
+#resetBtn{width:100%;margin-top:14px;background:#c8102e;color:#fff;border:0;padding:11px;border-radius:25px;font-size:17px;font-weight:900}
 </style>
 </head>
 <body>
+<button id="menuBtn" onclick="togglePanel()">☰</button>
+<div id="panel">
+<h3>إعدادات الخط</h3>
+<label>نوع الخط</label>
+<select id="fontSel" onchange="applyFont()">
+<option value="Cairo">القاهرة Cairo</option>
+<option value="Amiri">أميري Amiri</option>
+<option value="Tajawal">تجول Tajawal</option>
+<option value="Almarai">المراعي Almarai</option>
+<option value="Scheherazade New">شهرزاد Scheherazade</option>
+<option value="Noto Naskh Arabic">نسخ Noto Naskh</option>
+<option value="Rubik">روبيك Rubik</option>
+<option value="Harmattan">هرمطان Harmattan</option>
+</select>
+<label>حجم الخط: <span id="sizeVal">21</span></label>
+<input type="range" id="sizeRange" min="16" max="32" value="21" oninput="applyFont()">
+<label>لون الخط</label>
+<input type="color" id="colorPick" value="#111111" oninput="applyFont()">
+<button id="resetBtn" onclick="resetFont()">إعادة الافتراضي</button>
+</div>
 <header>
 <div class="t">وكالة أخبار المؤسسة</div>
 <div class="s">مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي</div>
@@ -66,5 +96,36 @@ p{font-size:21px;line-height:2;text-align:justify;margin:14px 0}
 <p class="last">رحمك الله رحمة الأبرار، وأسكنك الفردوس الأعلى مع النبيين والصديقين والشهداء والصالحين، وحسن أولئك رفيقًا.</p>
 </article>
 <a class="back" href="link.html?v=17">بوابة المؤسسة</a>
+<script>
+function togglePanel(){
+ var p=document.getElementById('panel');
+ p.style.display=(p.style.display=='block')?'none':'block';
+}
+function applyFont(){
+ var f=document.getElementById('fontSel').value;
+ var s=document.getElementById('sizeRange').value;
+ var c=document.getElementById('colorPick').value;
+ document.documentElement.style.setProperty('--font',"'"+f+"'");
+ document.documentElement.style.setProperty('--size',s+'px');
+ document.documentElement.style.setProperty('--color',c);
+ document.getElementById('sizeVal').textContent=s;
+ localStorage.setItem('agencyFont',JSON.stringify({f:f,s:s,c:c}));
+}
+function resetFont(){
+ document.getElementById('fontSel').value='Cairo';
+ document.getElementById('sizeRange').value=21;
+ document.getElementById('colorPick').value='#111111';
+ applyFont();
+}
+try{
+ var saved=JSON.parse(localStorage.getItem('agencyFont'));
+ if(saved){
+  document.getElementById('fontSel').value=saved.f;
+  document.getElementById('sizeRange').value=saved.s;
+  document.getElementById('colorPick').value=saved.c;
+  applyFont();
+ }
+}catch(e){}
+</script>
 </body>
 </html>
