@@ -16,8 +16,8 @@
 *{font-family:'Cairo',Tahoma,sans-serif!important;box-sizing:border-box}
 body{margin:0;background:#fff}
 header{background:#063d24;padding:26px 10px 20px;text-align:center}
-.t{color:#fff;font-size:38px;font-weight:900;line-height:1.5;white-space:nowrap}
-.s{color:#c9a227;font-size:14px;font-weight:700;margin-top:8px;white-space:nowrap}
+.t{color:#fff;font-size:8.5vw;font-weight:900;line-height:1.5;white-space:nowrap!important}
+.s{color:#c9a227;font-size:3.4vw;font-weight:700;margin-top:8px;white-space:nowrap!important}
 .breaking{background:#c8102e;display:flex;height:50px;overflow:hidden}
 .label{background:#fff;color:#c8102e;font-weight:900;font-size:20px;padding:9px 18px;flex-shrink:0;position:relative;z-index:2}
 .box{flex:1;overflow:hidden;display:flex;align-items:center}
@@ -25,7 +25,7 @@ header{background:#063d24;padding:26px 10px 20px;text-align:center}
 @keyframes tick{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .close{display:block;margin:20px auto;background:#c8102e;color:#fff;border:0;padding:10px 46px;border-radius:30px;font-size:20px;font-weight:900}
 article{padding:6px 22px 30px}
-h1{font-size:44px;font-weight:900;text-align:center;line-height:1.55;margin:8px 0;color:#111;white-space:nowrap}
+h1{font-size:7vw;font-weight:900;text-align:center;line-height:1.55;margin:8px 0;color:#111;white-space:nowrap!important}
 .line{height:3px;background:#c8102e;margin:14px 0}
 .src{color:#777;text-align:left;font-size:16px;border-bottom:1px solid #ddd;padding-bottom:10px}
 p{font-size:21px;line-height:2;text-align:justify;margin:14px 0}
@@ -35,13 +35,13 @@ p{font-size:21px;line-height:2;text-align:justify;margin:14px 0}
 </head>
 <body>
 <header>
-<div class="t fit">وكالة أخبار المؤسسة</div>
-<div class="s fit">مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي</div>
+<div class="t">وكالة أخبار المؤسسة</div>
+<div class="s">مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي</div>
 </header>
 <div class="breaking"><div class="label">عاجل</div><div class="box"><div class="ticker">كلمة وفاء في ذكرى أربعين الشهيد</div></div></div>
-<button class="close" onclick="location.href='link.html'">إغلاق ✕</button>
+<button class="close" onclick="location.href='link.html?v=17'">إغلاق ✕</button>
 <article>
-<h1 class="fit">كلمة وفاء في ذكرى أربعين الشهيد</h1>
+<h1>كلمة وفاء في ذكرى أربعين الشهيد</h1>
 <div class="line"></div>
 <div class="src">وكالة أخبار المؤسسة | خاص</div>
 <p>أربعون يومًا مرّت، وما مرّ الغياب. أربعون يومًا، وكل يومٍ منها يسألنا: كيف يرحل من كان حضوره وطنًا، وصوته أمانًا، ووقفته عزًّا لا ينكسر؟</p>
@@ -53,7 +53,7 @@ p{font-size:21px;line-height:2;text-align:justify;margin:14px 0}
 <p class="last">رحمك الله يا شهيدنا، وجعل ذكراك نورًا لا ينطفئ، وسيرتك عهدًا لا يُنسى.</p>
 </article>
 <article>
-<h1 class="fit">كلمة المؤسسة في حق الشهيد</h1>
+<h1>كلمة المؤسسة في حق الشهيد</h1>
 <div class="line"></div>
 <div class="src">وكالة أخبار المؤسسة | خاص</div>
 <p>ثمة رجالٌ يمرّون في الدنيا مرور العابرين، وثمة رجالٌ إذا مرّوا تركوا في الأرض أثرًا، وفي القلوب نارًا لا تنطفئ، وفي التاريخ صفحةً لا تُطوى. وكان شهيدنا من أولئك الذين لا تُقاس أعمارهم بالسنين، بل بما قدّموا فيها لله.</p>
@@ -65,19 +65,6 @@ p{font-size:21px;line-height:2;text-align:justify;margin:14px 0}
 <p>سلامٌ عليك يوم وُلدت، ويوم جاهدت، ويوم استشهدت، ويوم تُبعث حيًّا. وسلامٌ على خطاك التي ما زالت تهدي السائرين، وعلى دمك الذي ما زال يروي الأرض عزّةً وكرامة.</p>
 <p class="last">رحمك الله رحمة الأبرار، وأسكنك الفردوس الأعلى مع النبيين والصديقين والشهداء والصالحين، وحسن أولئك رفيقًا.</p>
 </article>
-<a class="back" href="link.html">بوابة المؤسسة</a>
-<script>
-function autoFit(){
- document.querySelectorAll('.fit').forEach(function(el){
-  el.style.fontSize='';
-  var size=parseFloat(getComputedStyle(el).fontSize);
-  while(el.scrollWidth>el.clientWidth&&size>10){size-=1;el.style.fontSize=size+'px';}
- });
-}
-window.addEventListener('load',autoFit);
-window.addEventListener('resize',autoFit);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(autoFit);
-autoFit();
-</script>
+<a class="back" href="link.html?v=17">بوابة المؤسسة</a>
 </body>
 </html>
