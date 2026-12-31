@@ -1,5 +1,4 @@
 (function(){
-/* بداية فتح الرابط: الاسم كامل سطر واحد والاجتماعية... سطر واحد */
 function loaderFix(){
  var name=document.querySelector('#loader .loader-name');
  if(name){
@@ -24,36 +23,36 @@ function loaderFix(){
   }
  });
 }
-/* تثبيت الشريط الأصلي تحت النوافذ، الكتابة بس تتحرك داخله */
 function headStrip(){
  var old=document.getElementById('headStrip');
  if(old)old.remove();
  var nav=document.querySelector('nav'),bar=document.querySelector('.ticker');
  if(!nav||!bar)return;
- if(bar.dataset.fixed==='9')return;
- bar.dataset.fixed='9';
- var txt='مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي - الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية (تعمل في المجال الاجتماعي والإنساني لأسر الشهداء والجرحى) ✦ ';
- bar.innerHTML='<span>'+txt+txt+'</span>';
+ if(bar.dataset.fixed==='10')return;
+ bar.dataset.fixed='10';
+ var txt='الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية - الفكرية - الثقافية ✦ ';
+ bar.innerHTML='<span>'+txt+txt+txt+txt+'</span>';
  function imp(e,p,v){e.style.setProperty(p,v,'important');}
  imp(bar,'position','sticky');
  imp(bar,'top',nav.offsetHeight+'px');
  imp(bar,'z-index','98');
- imp(bar,'height','56px');imp(bar,'min-height','56px');
- imp(bar,'background','#043927');imp(bar,'overflow','hidden');
+ imp(bar,'height','26px');imp(bar,'min-height','26px');
+ imp(bar,'background','linear-gradient(90deg,#b8860b,#ffd700,#b8860b)');
+ imp(bar,'overflow','hidden');
  imp(bar,'display','flex');imp(bar,'align-items','center');
- imp(bar,'border-top','2px solid #d4af37');imp(bar,'border-bottom','2px solid #d4af37');
+ imp(bar,'border-top','none');imp(bar,'border-bottom','none');
  imp(bar,'margin','0');imp(bar,'padding','0');imp(bar,'white-space','nowrap');
  var sp=bar.querySelector('span');
  imp(sp,'display','inline-block');imp(sp,'white-space','nowrap');
- imp(sp,'color','#d4af37');imp(sp,'font-weight','900');imp(sp,'font-size','19px');
- imp(sp,'padding','0');imp(sp,'animation','headTicker 40s linear infinite');
+ imp(sp,'color','#3a2a00');imp(sp,'font-weight','bold');imp(sp,'font-size','11px');
+ imp(sp,'line-height','26px');imp(sp,'opacity','1');imp(sp,'position','relative');imp(sp,'z-index','10');
+ imp(sp,'padding','0');imp(sp,'animation','headTicker 20s linear infinite');
  if(!document.getElementById('headTickerStyle')){
   var s=document.createElement('style');s.id='headTickerStyle';
-  s.textContent='@keyframes headTicker{from{transform:translateX(0)}to{transform:translateX(50%)}}';
+  s.textContent='@keyframes headTicker{from{transform:translateX(0)}to{transform:translateX(25%)}}';
   document.head.appendChild(s);
  }
 }
-/* شريط عاجل متحرك */
 function breakingStrip(){
  var bar=document.querySelector('.breaking');
  if(!bar||bar.dataset.fixed)return;
@@ -64,72 +63,24 @@ function breakingStrip(){
  s.textContent=".breaking{display:flex!important;align-items:center;gap:10px}.breaking *{background:transparent!important;background-color:transparent!important;box-shadow:none!important;padding:0!important;border:none!important}.breaking b{flex:none;background:#fff!important;color:#c8102e!important;padding:1px 10px!important;border-radius:4px}.tickerWrap{overflow:hidden;flex:1}.tickerMove{display:inline-block;white-space:nowrap;color:#fff!important;animation:tickerMove 30s linear infinite}@keyframes tickerMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}";
  document.head.appendChild(s);
 }
-function run(){loaderFix();headStrip();breakingStrip();}
+function topFix(){
+ var s=document.querySelector("input[placeholder*='ابحث'],input[placeholder='البحث']");
+ if(s){
+  s.placeholder='البحث';
+  s.style.cssText+=';width:52px!important;min-width:52px!important;height:22px!important;font-size:8px!important;padding:2px 4px!important;margin:0!important;flex:0 0 auto!important;';
+ }
+ document.querySelectorAll('*').forEach(function(b){
+  var x=(b.textContent||'').trim();
+  if(x.length<22&&(x.includes('قراءة')||x.includes('الإشعارات')||x.includes('مشاركة')||x==='EN'||x==='+I'||x==='-I'||x==='+ا'||x==='-ا')){
+   b.style.cssText+=';font-size:7px!important;line-height:1.2!important;height:22px!important;min-height:22px!important;padding:2px 4px!important;white-space:nowrap!important;margin:0 1px!important;flex:0 0 auto!important;';
+   var bar=b.parentElement;
+   if(bar&&bar.parentElement)bar=bar.parentElement;
+   if(bar)bar.style.cssText+=';display:flex!important;flex-wrap:nowrap!important;align-items:center!important;transform:none!important;width:100%!important;max-width:100vw!important;overflow:visible!important;gap:2px!important;';
+  }
+ });
+}
+function run(){loaderFix();headStrip();breakingStrip();topFix();}
 run();
 var iv=setInterval(run,50);
-setTimeout(function(){clearInterval(iv);},30000);
-})();
-(function(){
- var st=document.createElement('style');
- st.textContent=
- ".ticker{height:26px!important;min-height:26px!important;overflow:hidden!important;display:flex!important;align-items:center!important;background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b)!important;margin:0!important;padding:0!important}"+
- ".ticker span{display:inline-block!important;white-space:nowrap!important;color:#3a2a00!important;font-size:11px!important;font-weight:bold!important;line-height:26px!important;opacity:1!important;animation:goldFix 14s linear infinite!important}"+
- "@keyframes goldFix{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}"+
- "input[placeholder*='ابحث']{width:110px!important;height:22px!important;font-size:10px!important;padding:2px 6px!important;margin:0!important}";
- document.head.appendChild(st);
- function fix(){
-  var t=document.querySelector('.ticker');
-  if(t){
-   var s=t.querySelector('span');
-   if(!s){s=document.createElement('span');t.appendChild(s);}
-   if(!s.dataset.goldFix){
-    s.dataset.goldFix='1';
-    s.textContent='الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية - الفكرية - الثقافية';
-   }
-  }
-  document.querySelectorAll('*').forEach(function(b){
-   var x=(b.textContent||'').trim();
-   if(x.length<22&&(x.includes('قراءة')||x.includes('الإشعارات')||x.includes('مشاركة')||x==='EN'||x==='+I'||x==='-I'||x==='+ا'||x==='-ا')){
-    b.style.cssText+=';font-size:8px!important;line-height:1.2!important;height:22px!important;min-height:22px!important;padding:2px 5px!important;white-space:nowrap!important;margin:0 1px!important;vertical-align:middle!important;';
-   }
-  });
- }
- fix();
- setTimeout(fix,1000);
- setTimeout(fix,3000);
-})();
-(function(){
- var st=document.createElement('style');
- st.textContent=
- ".goldStripFix{position:relative!important;overflow:hidden!important;height:26px!important;min-height:26px!important;background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b)!important;margin:0!important;padding:0!important;z-index:998!important}"+
- ".goldStripFix::before,.goldStripFix::after{display:none!important;content:none!important}"+
- ".goldTextFix{position:absolute!important;right:0!important;top:0!important;z-index:10!important;display:inline-block!important;white-space:nowrap!important;color:#3a2a00!important;font-size:11px!important;font-weight:bold!important;line-height:26px!important;opacity:1!important;animation:goldFixAll 14s linear infinite!important}"+
- "@keyframes goldFixAll{from{transform:translateX(100%)}to{transform:translateX(-100vw)}}" +
- "input[placeholder*='ابحث']{width:80px!important;height:22px!important;font-size:9px!important;padding:2px 5px!important;margin:0!important}";
- document.head.appendChild(st);
-
- function fixAll(){
-  document.querySelectorAll('*').forEach(function(b){
-   var x=(b.textContent||'').trim();
-
-   if(b.children.length===0&&x.includes('الاجتماعية')&&x.includes('التنموية')){
-    if(!b.dataset.goldDone){
-     b.dataset.goldDone='1';
-     b.textContent='الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية - الفكرية - الثقافية';
-    }
-    b.classList.add('goldTextFix');
-    if(b.parentElement)b.parentElement.classList.add('goldStripFix');
-   }
-
-   if(x.length<22&&(x.includes('قراءة')||x.includes('الإشعارات')||x.includes('مشاركة')||x==='EN'||x==='+I'||x==='-I'||x==='+ا'||x==='-ا')){
-    b.style.cssText+=';font-size:8px!important;line-height:1.2!important;height:22px!important;min-height:22px!important;padding:2px 5px!important;white-space:nowrap!important;margin:0 1px!important;vertical-align:middle!important;';
-    var bar=b.parentElement;
-    if(bar&&bar.parentElement)bar=bar.parentElement;
-    if(bar)bar.style.cssText+=';display:flex!important;flex-wrap:nowrap!important;align-items:center!important;transform:scale(.72)!important;transform-origin:top right!important;width:138%!important;overflow:visible!important;';
-   }
-  });
- }
-
- fixAll();
- setInterval(fixAll,500);
+setTimeout(function(){clearInterval(iv);setInterval(topFix,500);},30000);
 })();
