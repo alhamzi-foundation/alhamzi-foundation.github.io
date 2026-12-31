@@ -3,18 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة تحكم الإدارة</title>
+<title>لوحة تحكم الإدارة الشاملة</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;background:#eef3f0;margin:0;padding:16px}
-.box{max-width:720px;margin:auto;background:#fff;padding:20px;border-radius:18px;box-shadow:0 3px 16px #0002}
-h2{text-align:center;color:#0a6b3a;margin:4px}
-input,textarea,select{width:100%;padding:13px;margin:7px 0;border:1px solid #bbb;border-radius:11px;font-size:16px;background:#fff}
-button{width:100%;padding:14px;border:0;border-radius:11px;background:#0a6b3a;color:#fff;font-size:17px;margin:7px 0}
-.red{background:#b00020}.gray{background:#555}
+*{box-sizing:border-box}body{font-family:Arial;background:#eef3f0;margin:0;padding:14px}
+.box{max-width:760px;margin:auto;background:#fff;padding:18px;border-radius:18px;box-shadow:0 3px 16px #0002}
+h2,h3{text-align:center;color:#0a6b3a}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #bbb;border-radius:11px;font-size:16px;background:#fff}
+button{padding:12px;border:0;border-radius:11px;background:#0a6b3a;color:#fff;font-size:15px;margin:5px 2px;cursor:pointer}
+.full{width:100%;font-size:17px;padding:14px}
+.red{background:#b00020}.gray{background:#555}.gold{background:#b8860b}.blue{background:#1565c0}
 #panel{display:none}#msg{text-align:center;font-weight:bold;color:#0a6b3a}
 .card{border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0}
-.card img{width:100%;border-radius:10px}
-.tag{display:inline-block;background:#e6f4ec;color:#0a6b3a;padding:3px 10px;border-radius:20px;font-size:13px}
+.card img,.card video,#preview img,#preview video{width:100%;border-radius:10px;margin:5px 0}
+.tag{display:inline-block;background:#e6f4ec;color:#0a6b3a;padding:3px 10px;border-radius:20px;font-size:13px;margin:2px}
+.stats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.stat{background:#e6f4ec;border-radius:12px;padding:10px;text-align:center;min-width:100px}
+.stat b{font-size:22px;color:#0a6b3a;display:block}
+.row{display:flex;flex-wrap:wrap;gap:4px}.row button{flex:1}
+label{font-weight:bold}
 </style>
 </head>
 <body>
@@ -24,11 +30,14 @@ button{width:100%;padding:14px;border:0;border-radius:11px;background:#0a6b3a;co
 <div id="login">
 <input id="email" type="email" placeholder="البريد الإلكتروني">
 <input id="password" type="password" placeholder="كلمة السر">
-<button onclick="login()">دخول الإدارة</button>
+<button class="full" onclick="login()">دخول الإدارة</button>
 </div>
 
 <div id="panel">
-<label><b>اختر النافذة اللي تنشر فيها:</b></label>
+<div class="stats" id="stats"></div>
+
+<h3 id="formTitle">نشر جديد</h3>
+<label>اختر النافذة:</label>
 <select id="section">
 <option value="news">الأخبار والفعاليات</option>
 <option value="library">المكتبة</option>
@@ -38,16 +47,45 @@ button{width:100%;padding:14px;border:0;border-radius:11px;background:#0a6b3a;co
 <option value="donate">تبرع</option>
 <option value="help">طلب مساعدة</option>
 </select>
+<input id="title" placeholder="عنوان المنشور">
+<textarea id="content" rows="5" placeholder="نص المنشور"></textarea>
+<input id="tags" placeholder="كلمات مفتاحية / هاشتاقات (اختياري)">
+<label>ارفع صورة أو فيديو أو صوت أو كتاب PDF، تقدر تختار أكثر من ملف:</label>
+<input id="file" type="file" multiple accept="image/*,video/*,audio/*,.pdf" onchange="showPreview()">
+<div id="preview"></div>
+<input id="link" placeholder="رابط إضافي: يوتيوب / كتاب / صوت (اختياري)">
+<label>جدولة النشر (اختياري):</label>
+<input id="schedule" type="datetime-local">
+<label><input id="pinned" type="checkbox" style="width:auto"> تثبيت المنشور أعلى النافذة 📌</label>
 
-<input id="title" placeholder="عنوان البطاقة">
-<textarea id="content" rows="5" placeholder="نص البطاقة أو الخبر"></textarea>
-<input id="image" placeholder="رابط الصورة (اختياري)">
-<input id="link" placeholder="رابط إضافي: كتاب / صوت / فيديو (اختياري)">
-<button onclick="publish()">نشر في الموقع 📢</button>
+<button class="full" onclick="publish('published')">نشر في الموقع 📢</button>
+<div class="row">
+<button class="gold" onclick="publish('draft')">حفظ مسودة 📝</button>
+<button class="gray" onclick="resetForm()">إلغاء التعديل</button>
+</div>
+<div class="row">
+<button class="blue" onclick="exportBackup()">نسخة احتياطية ⬇️</button>
+<button class="blue" onclick="shareSite()">مشاركة الموقع 🔗</button>
+</div>
 
-<input id="search" placeholder="ابحث في المنشورات..." oninput="render()">
+<h3>المنشورات</h3>
+<input id="search" placeholder="ابحث بعنوان المنشور..." oninput="render()">
+<select id="filter" onchange="render()">
+<option value="">كل النوافذ</option>
+<option value="news">الأخبار والفعاليات</option>
+<option value="library">المكتبة</option>
+<option value="studio">الاستديو والصوتيات</option>
+<option value="projects">المشاريع</option>
+<option value="home">الرئيسية</option>
+<option value="donate">تبرع</option>
+<option value="help">طلب مساعدة</option>
+</select>
 <div id="list"></div>
-<button class="red" onclick="auth.signOut()">تسجيل الخروج</button>
+
+<h3>طلبات المساعدة والتبرع الواصلة</h3>
+<div id="requests"><p>لا توجد طلبات واصلة</p></div>
+
+<button class="full red" onclick="auth.signOut()">تسجيل الخروج</button>
 </div>
 <p id="msg"></p>
 </div>
@@ -55,6 +93,7 @@ button{width:100%;padding:14px;border:0;border-radius:11px;background:#0a6b3a;co
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script>
 firebase.initializeApp({
 apiKey:"AIzaSyDcu3LSnwgF--j0LbkOBxaT4Ar97IBMAhM",
@@ -63,63 +102,216 @@ projectId:"alhamzi-foundation",
 storageBucket:"alhamzi-foundation.firebasestorage.app",
 messagingSenderId:"459234612486",
 appId:"1:459234612486:web:afbddf18b386d322f07a87"});
-const auth=firebase.auth(),db=firebase.firestore();
-let posts=[];
+const auth=firebase.auth(),db=firebase.firestore(),storage=firebase.storage();
+const SITE="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/index.html";
 const names={news:'الأخبار والفعاليات',library:'المكتبة',studio:'الاستديو والصوتيات',projects:'المشاريع',home:'الرئيسية',donate:'تبرع',help:'طلب مساعدة'};
+let posts=[],editingId=null,oldMedia=[];
 
 auth.onAuthStateChanged(u=>{
-loginBox(u); if(u) load();
-});
-function loginBox(u){
 document.getElementById('login').style.display=u?'none':'block';
 document.getElementById('panel').style.display=u?'block':'none';
-}
+if(u){load();loadRequests();}
+});
 function login(){
 auth.signInWithEmailAndPassword(email.value.trim(),password.value)
 .catch(()=>msg.textContent='البريد أو كلمة السر خطأ');
 }
-async function publish(){
+function typeOf(f){
+if(f.type.startsWith('video'))return'video';
+if(f.type.startsWith('audio'))return'audio';
+if(f.type==='application/pdf')return'pdf';
+return'image';
+}
+function showPreview(){
+preview.innerHTML=[...file.files].map(f=>{
+const u=URL.createObjectURL(f),t=typeOf(f);
+if(t==='video')return`<video src="${u}" controls></video>`;
+if(t==='audio')return`<audio src="${u}" controls style="width:100%"></audio>`;
+if(t==='pdf')return`<p>📕 ${f.name}</p>`;
+return`<img src="${u}">`;
+}).join('');
+}
+async function publish(status){
 if(!title.value.trim()||!content.value.trim()){msg.textContent='اكتب العنوان والنص';return}
-msg.textContent='جاري النشر...';
+msg.textContent='جاري الرفع والنشر... لا تقفل الصفحة';
+try{
+let media=[...oldMedia];
+for(const f of file.files){
+const ref=storage.ref('uploads/'+Date.now()+'_'+f.name);
+await ref.put(f);
+media.push({url:await ref.getDownloadURL(),type:typeOf(f),name:f.name});
+}
+const main=media[0]||{url:'',type:''};
+const when=schedule.value?new Date(schedule.value):null;
+const finalStatus=when&&when>new Date()?'scheduled':status;
 const data={
 title:title.value.trim(),content:content.value.trim(),text:content.value.trim(),
 body:content.value.trim(),description:content.value.trim(),
-image:image.value.trim(),imageUrl:image.value.trim(),img:image.value.trim(),
+tags:tags.value.trim(),media:media,mediaUrl:main.url,mediaType:main.type,
+image:main.type==='image'?main.url:'',imageUrl:main.type==='image'?main.url:'',
+video:main.type==='video'?main.url:'',videoUrl:main.type==='video'?main.url:'',
+audio:main.type==='audio'?main.url:'',pdf:main.type==='pdf'?main.url:'',
 link:link.value.trim(),url:link.value.trim(),
 section:section.value,category:section.value,type:section.value,
-sectionName:names[section.value],
+sectionName:names[section.value],pinned:pinned.checked,
+status:finalStatus,publishAt:when?when.toISOString():'',
 date:new Date().toLocaleDateString('ar-YE'),
-createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-try{
+updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+if(editingId){
+await db.collection('news').doc(editingId).update(data);
+await db.collection('cards').doc(editingId).set(data,{merge:true});
+await db.collection('posts').doc(editingId).set(data,{merge:true});
+msg.textContent='تم حفظ التعديل ✅';
+}else{
+data.views=0;
+data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
 const ref=db.collection('news').doc();
 await ref.set(data);
 await db.collection('cards').doc(ref.id).set(data);
 await db.collection('posts').doc(ref.id).set(data);
-msg.textContent='تم النشر في '+names[section.value]+' ✅';
-title.value=content.value=image.value=link.value='';
-}catch(e){msg.textContent='ما تم النشر: '+e.message}
+msg.textContent=(finalStatus==='draft'?'تم حفظ المسودة 📝':
+finalStatus==='scheduled'?'تمت جدولة المنشور ⏰':
+'تم النشر في '+names[section.value]+' ✅');
+}
+resetForm();
+}catch(e){msg.textContent='ما تم: '+e.message}
+}
+function resetForm(){
+editingId=null;oldMedia=[];
+title.value=content.value=tags.value=link.value=file.value=schedule.value='';
+pinned.checked=false;preview.innerHTML='';
+formTitle.textContent='نشر جديد';
 }
 function load(){
 db.collection('news').orderBy('createdAt','desc').onSnapshot(s=>{
-posts=s.docs.map(d=>({id:d.id,...d.data()}));render();
+posts=s.docs.map(d=>({id:d.id,...d.data()}));
+posts.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
+render();renderStats();
 },e=>msg.textContent=e.message);
 }
+function renderStats(){
+let views=posts.reduce((a,p)=>a+(p.views||0),0);
+stats.innerHTML=`<div class="stat"><b>${posts.length}</b>كل المنشورات</div>
+<div class="stat"><b>${views}</b>المشاهدات</div>`+
+Object.keys(names).map(k=>`<div class="stat"><b>${posts.filter(p=>p.section===k).length}</b>${names[k]}</div>`).join('');
+}
+function mediaHtml(p){
+return (p.media&&p.media.length?p.media:[{url:p.mediaUrl,type:p.mediaType}])
+.filter(m=>m.url).map(m=>{
+if(m.type==='video')return`<video src="${m.url}" controls></video>`;
+if(m.type==='audio')return`<audio src="${m.url}" controls style="width:100%"></audio>`;
+if(m.type==='pdf')return`<a href="${m.url}" target="_blank">📕 فتح الكتاب PDF</a>`;
+return`<img src="${m.url}">`;
+}).join('');
+}
 function render(){
-const q=(search.value||'').trim();
-list.innerHTML=posts.filter(p=>!q||(p.title||'').includes(q)).map(p=>`
-<div class="card">
-<span class="tag">${p.sectionName||names[p.section]||'بدون نافذة'}</span>
-<h3>${p.title||''}</h3><p>${p.content||p.text||''}</p>
-${p.image?`<img src="${p.image}">`:''}
-<button class="red" onclick="del('${p.id}')">حذف المنشور 🗑️</button>
+const q=(search.value||'').trim(),f=filter.value;
+list.innerHTML=posts
+.filter(p=>(!q||(p.title||'').includes(q))&&(!f||p.section===f))
+.map(p=>`<div class="card">
+<span class="tag">${p.sectionName||'بدون نافذة'}</span>
+${p.pinned?'<span class="tag">📌 مثبت</span>':''}
+<span class="tag">${p.status==='draft'?'مسودة':p.status==='scheduled'?'مجدول':'منشور'}</span>
+<span class="tag">👁️ ${p.views||0}</span>
+<h3>${p.title||''}</h3><p>${p.content||''}</p>${mediaHtml(p)}
+<div class="row">
+<button onclick="editPost('${p.id}')">تعديل ✏️</button>
+<button class="gold" onclick="togglePin('${p.id}',${!!p.pinned})">${p.pinned?'إلغاء التثبيت':'تثبيت 📌'}</button>
+<button class="blue" onclick="duplicatePost('${p.id}')">نسخ المنشور</button>
+<button class="red" onclick="del('${p.id}')">حذف 🗑️</button>
+</div>
+<div class="row">
+<button onclick="sharePost('${p.id}','wa')">واتساب</button>
+<button class="blue" onclick="sharePost('${p.id}','fb')">فيسبوك</button>
+<button class="blue" onclick="sharePost('${p.id}','tg')">تيليجرام</button>
+<button class="gray" onclick="sharePost('${p.id}','x')">إكس</button>
+<button class="gray" onclick="copyLink('${p.id}')">نسخ الرابط</button>
+<button class="gray" onclick="showQR('${p.id}')">QR</button>
+</div>
+<div id="qr-${p.id}"></div>
 </div>`).join('')||'<p>لا توجد منشورات</p>';
 }
+function editPost(id){
+const p=posts.find(x=>x.id===id);if(!p)return;
+editingId=id;oldMedia=p.media||[];
+section.value=p.section||'news';title.value=p.title||'';
+content.value=p.content||'';tags.value=p.tags||'';
+link.value=p.link||'';pinned.checked=!!p.pinned;
+formTitle.textContent='تعديل: '+p.title;
+window.scrollTo({top:0,behavior:'smooth'});
+msg.textContent='عدّل ثم اضغط نشر لحفظ التعديل';
+}
+async function togglePin(id,cur){
+const v=!cur;
+await db.collection('news').doc(id).update({pinned:v});
+await db.collection('cards').doc(id).set({pinned:v},{merge:true});
+await db.collection('posts').doc(id).set({pinned:v},{merge:true});
+}
+async function duplicatePost(id){
+const p={...posts.find(x=>x.id===id)};delete p.id;
+p.title+=' (نسخة)';p.status='draft';
+p.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+const ref=db.collection('news').doc();
+await ref.set(p);
+await db.collection('cards').doc(ref.id).set(p);
+await db.collection('posts').doc(ref.id).set(p);
+msg.textContent='تم نسخ المنشور كمسودة ✅';
+}
 async function del(id){
-if(!confirm('تحذف المنشور؟'))return;
+if(!confirm('تحذف المنشور نهائيًا؟'))return;
 await db.collection('news').doc(id).delete();
 await db.collection('cards').doc(id).delete().catch(()=>{});
 await db.collection('posts').doc(id).delete().catch(()=>{});
 msg.textContent='تم الحذف ✅';
+}
+function postLink(id){return SITE+'?post='+id}
+function shareText(p){
+return p.title+'\n'+(p.content||'').slice(0,150)+'\n'+postLink(p.id)+
+(p.tags?'\n'+p.tags:'')+'\n#مؤسسة_الحمزي';
+}
+function sharePost(id,where){
+const p=posts.find(x=>x.id===id),t=encodeURIComponent(shareText(p)),
+u=encodeURIComponent(postLink(id));
+const urls={
+wa:'https://wa.me/?text='+t,
+fb:'https://www.facebook.com/sharer/sharer.php?u='+u,
+tg:'https://t.me/share/url?url='+u+'&text='+t,
+x:'https://twitter.com/intent/tweet?text='+t};
+window.open(urls[where],'_blank');
+}
+async function copyLink(id){
+await navigator.clipboard.writeText(postLink(id));
+msg.textContent='تم نسخ رابط المنشور ✅';
+}
+function showQR(id){
+document.getElementById('qr-'+id).innerHTML=
+`<img style="width:180px" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(postLink(id))}">`;
+}
+function shareSite(){
+window.open('https://wa.me/?text='+encodeURIComponent('موقع مؤسسة الحمزي\n'+SITE),'_blank');
+}
+function exportBackup(){
+const blob=new Blob([JSON.stringify(posts,null,2)],{type:'application/json'});
+const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download='backup.json';a.click();
+}
+function loadRequests(){
+let all={};
+['requests','helpRequests','donations','help'].forEach(col=>{
+db.collection(col).onSnapshot(s=>{
+s.docs.forEach(d=>all[col+'/'+d.id]={col,id:d.id,...d.data()});
+const arr=Object.values(all);
+requests.innerHTML=arr.length?arr.map(r=>`<div class="card">
+<b>${r.name||r.title||'طلب'}</b>
+<p>${r.message||r.content||r.text||''}</p>
+<p>${r.phone||''} ${r.email||''}</p>
+<button class="red" onclick="delRequest('${r.col}','${r.id}')">حذف الطلب</button>
+</div>`).join(''):'<p>لا توجد طلبات واصلة</p>';
+},()=>{});
+});
+}
+async function delRequest(col,id){
+if(confirm('تحذف الطلب؟'))await db.collection(col).doc(id).delete();
 }
 </script>
 </body>
