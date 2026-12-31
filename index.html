@@ -657,3 +657,22 @@ setInterval(function(){
 </body>
 </html>
 <link rel="stylesheet" href="nav-fix.css?v=1">
+<script>
+(function(){
+  var link=document.createElement('a');
+  link.href='admin2.html';
+  link.textContent='الإدارة';
+  link.style.cssText='cursor:pointer;text-decoration:none;color:inherit;padding:8px 12px;display:inline-block;font-weight:bold';
+
+  var els=document.querySelectorAll('a,button,li,span,div');
+  for(var i=0;i<els.length;i++){
+    if(els[i].children.length===0 && els[i].textContent.trim()==='الرئيسية'){
+      if(els[i].className) link.className=els[i].className;
+      els[i].parentNode.insertBefore(link, els[i].nextSibling);
+      return;
+    }
+  }
+  link.style.cssText='position:fixed;top:10px;left:10px;z-index:9999;background:#0a6b3a;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold';
+  document.body.appendChild(link);
+})();
+</script>
