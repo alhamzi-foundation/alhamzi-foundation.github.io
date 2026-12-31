@@ -98,3 +98,38 @@ setTimeout(function(){clearInterval(iv);},30000);
  setTimeout(fix,1000);
  setTimeout(fix,3000);
 })();
+(function(){
+ var st=document.createElement('style');
+ st.textContent=
+ ".goldStripFix{position:relative!important;overflow:hidden!important;height:26px!important;min-height:26px!important;background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b)!important;margin:0!important;padding:0!important;z-index:998!important}"+
+ ".goldStripFix::before,.goldStripFix::after{display:none!important;content:none!important}"+
+ ".goldTextFix{position:absolute!important;right:0!important;top:0!important;z-index:10!important;display:inline-block!important;white-space:nowrap!important;color:#3a2a00!important;font-size:11px!important;font-weight:bold!important;line-height:26px!important;opacity:1!important;animation:goldFixAll 14s linear infinite!important}"+
+ "@keyframes goldFixAll{from{transform:translateX(100%)}to{transform:translateX(-100vw)}}" +
+ "input[placeholder*='ابحث']{width:80px!important;height:22px!important;font-size:9px!important;padding:2px 5px!important;margin:0!important}";
+ document.head.appendChild(st);
+
+ function fixAll(){
+  document.querySelectorAll('*').forEach(function(b){
+   var x=(b.textContent||'').trim();
+
+   if(b.children.length===0&&x.includes('الاجتماعية')&&x.includes('التنموية')){
+    if(!b.dataset.goldDone){
+     b.dataset.goldDone='1';
+     b.textContent='الاجتماعية - التنموية - الخيرية - الإنسانية - الحقوقية - الفكرية - الثقافية';
+    }
+    b.classList.add('goldTextFix');
+    if(b.parentElement)b.parentElement.classList.add('goldStripFix');
+   }
+
+   if(x.length<22&&(x.includes('قراءة')||x.includes('الإشعارات')||x.includes('مشاركة')||x==='EN'||x==='+I'||x==='-I'||x==='+ا'||x==='-ا')){
+    b.style.cssText+=';font-size:8px!important;line-height:1.2!important;height:22px!important;min-height:22px!important;padding:2px 5px!important;white-space:nowrap!important;margin:0 1px!important;vertical-align:middle!important;';
+    var bar=b.parentElement;
+    if(bar&&bar.parentElement)bar=bar.parentElement;
+    if(bar)bar.style.cssText+=';display:flex!important;flex-wrap:nowrap!important;align-items:center!important;transform:scale(.72)!important;transform-origin:top right!important;width:138%!important;overflow:visible!important;';
+   }
+  });
+ }
+
+ fixAll();
+ setInterval(fixAll,500);
+})();
