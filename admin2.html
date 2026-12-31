@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم الإدارة</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial;background:#eef3f0;margin:0;padding:16px}
+.box{max-width:720px;margin:auto;background:#fff;padding:20px;border-radius:18px;box-shadow:0 3px 16px #0002}
+h2{text-align:center;color:#0a6b3a;margin:4px}
+input,textarea,select{width:100%;padding:13px;margin:7px 0;border:1px solid #bbb;border-radius:11px;font-size:16px;background:#fff}
+button{width:100%;padding:14px;border:0;border-radius:11px;background:#0a6b3a;color:#fff;font-size:17px;margin:7px 0}
+.red{background:#b00020}.gray{background:#555}
+#panel{display:none}#msg{text-align:center;font-weight:bold;color:#0a6b3a}
+.card{border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0}
+.card img{width:100%;border-radius:10px}
+.tag{display:inline-block;background:#e6f4ec;color:#0a6b3a;padding:3px 10px;border-radius:20px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>لوحة تحكم الإدارة 🔐</h2>
+
+<div id="login">
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة السر">
+<button onclick="login()">دخول الإدارة</button>
+</div>
+
+<div id="panel">
+<label><b>اختر النافذة اللي تنشر فيها:</b></label>
+<select id="section">
+<option value="news">الأخبار والفعاليات</option>
+<option value="library">المكتبة</option>
+<option value="studio">الاستديو والصوتيات</option>
+<option value="projects">المشاريع</option>
+<option value="home">الصفحة الرئيسية</option>
+<option value="donate">تبرع</option>
+<option value="help">طلب مساعدة</option>
+</select>
+
+<input id="title" placeholder="عنوان البطاقة">
+<textarea id="content" rows="5" placeholder="نص البطاقة أو الخبر"></textarea>
+<input id="image" placeholder="رابط الصورة (اختياري)">
+<input id="link" placeholder="رابط إضافي: كتاب / صوت / فيديو (اختياري)">
+<button onclick="publish()">نشر في الموقع 📢</button>
+
+<input id="search" placeholder="ابحث في المنشورات..." oninput="render()">
+<div id="list"></div>
+<button class="red" onclick="auth.signOut()">تسجيل الخروج</button>
+</div>
+<p id="msg"></p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyDcu3LSnwgF--j0LbkOBxaT4Ar97IBMAhM",
+authDomain:"alhamzi-foundation.firebaseapp.com",
+projectId:"alhamzi-foundation",
+storageBucket:"alhamzi-foundation.firebasestorage.app",
+messagingSenderId:"459234612486",
+appId:"1:459234612486:web:afbddf18b386d322f07a87"});
+const auth=firebase.auth(),db=firebase.firestore();
+let posts=[];
+const names={news:'الأخبار والفعاليات',library:'المكتبة',studio:'الاستديو والصوتيات',projects:'المشاريع',home:'الرئيسية',donate:'تبرع',help:'طلب مساعدة'};
+
+auth.onAuthStateChanged(u=>{
+loginBox(u); if(u) load();
+});
+function loginBox(u){
+document.getElementById('login').style.display=u?'none':'block';
+document.getElementById('panel').style.display=u?'block':'none';
+}
+function login(){
+auth.signInWithEmailAndPassword(email.value.trim(),password.value)
+.catch(()=>msg.textContent='البريد أو كلمة السر خطأ');
+}
+async function publish(){
+if(!title.value.trim()||!content.value.trim()){msg.textContent='اكتب العنوان والنص';return}
+msg.textContent='جاري النشر...';
+const data={
+title:title.value.trim(),content:content.value.trim(),text:content.value.trim(),
+body:content.value.trim(),description:content.value.trim(),
+image:image.value.trim(),imageUrl:image.value.trim(),img:image.value.trim(),
+link:link.value.trim(),url:link.value.trim(),
+section:section.value,category:section.value,type:section.value,
+sectionName:names[section.value],
+date:new Date().toLocaleDateString('ar-YE'),
+createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+try{
+const ref=db.collection('news').doc();
+await ref.set(data);
+await db.collection('cards').doc(ref.id).set(data);
+await db.collection('posts').doc(ref.id).set(data);
+msg.textContent='تم النشر في '+names[section.value]+' ✅';
+title.value=content.value=image.value=link.value='';
+}catch(e){msg.textContent='ما تم النشر: '+e.message}
+}
+function load(){
+db.collection('news').orderBy('createdAt','desc').onSnapshot(s=>{
+posts=s.docs.map(d=>({id:d.id,...d.data()}));render();
+},e=>msg.textContent=e.message);
+}
+function render(){
+const q=(search.value||'').trim();
+list.innerHTML=posts.filter(p=>!q||(p.title||'').includes(q)).map(p=>`
+<div class="card">
+<span class="tag">${p.sectionName||names[p.section]||'بدون نافذة'}</span>
+<h3>${p.title||''}</h3><p>${p.content||p.text||''}</p>
+${p.image?`<img src="${p.image}">`:''}
+<button class="red" onclick="del('${p.id}')">حذف المنشور 🗑️</button>
+</div>`).join('')||'<p>لا توجد منشورات</p>';
+}
+async function del(id){
+if(!confirm('تحذف المنشور؟'))return;
+await db.collection('news').doc(id).delete();
+await db.collection('cards').doc(id).delete().catch(()=>{});
+await db.collection('posts').doc(id).delete().catch(()=>{});
+msg.textContent='تم الحذف ✅';
+}
+</script>
+</body>
+</html>
