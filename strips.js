@@ -82,8 +82,12 @@ topFix();
 var iv=setInterval(run,200);
 setTimeout(function(){clearInterval(iv);},30000);
 setInterval(topFix,1000);
+var ls=document.createElement('style');
+ls.textContent='#loader,.loader,#preloader,.preloader{animation:hideLoader .5s ease 4s forwards!important}@keyframes hideLoader{to{opacity:0;visibility:hidden;pointer-events:none}}';
+document.head.appendChild(ls);
 setTimeout(function(){
- var l=document.getElementById('loader');
- if(l)l.style.setProperty('display','none','important');
-},6000);
+ document.querySelectorAll('#loader,.loader,#preloader,.preloader').forEach(function(l){
+  l.style.setProperty('display','none','important');
+ });
+},5000);
 })();
