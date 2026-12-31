@@ -568,6 +568,71 @@ const vals=[90,75,65,55,45],labels=['اجتماعي','تنموي','تعليمي'
 chart.font='bold 16px Cairo';chart.textAlign='center';
 vals.forEach((v,i)=>{const x=70+i*115;chart.fillStyle='#ffd95e';chart.fillRect(x,250-v*2,58,v*2);chart.fillText(v+'%',x+29,240-v*2);chart.fillStyle='#fff';chart.fillText(labels[i],x+29,282)});
 </script>
+ <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyDcu3LSnwgF--j0LbkOBxaT4Ar97IBMAhM",
+  authDomain: "alhamzi-foundation.firebaseapp.com",
+  projectId: "alhamzi-foundation",
+  storageBucket: "alhamzi-foundation.firebasestorage.app",
+  messagingSenderId: "459234612486",
+  appId: "1:459234612486:web:afbddf18b386d322f07a87"
+});
+const fbAuth = firebase.auth();
+const fbDb = firebase.firestore();
+const fbDoc = fbDb.collection('site').doc('data');
+
+const fbBtn = document.createElement('button');
+fbBtn.textContent = '🔐 دخول الإدارة';
+fbBtn.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:9999;padding:11px 16px;border:0;border-radius:24px;background:#065f46;color:#fff;font-weight:bold';
+fbBtn.onclick = async function(){
+  if(fbAuth.currentUser){
+    if(confirm('أنت مسجل دخول. تريد الخروج؟')) await fbAuth.signOut();
+    return;
+  }
+  const email = prompt('بريد الإدارة:');
+  if(!email) return;
+  const pass = prompt('كلمة المرور:');
+  if(!pass) return;
+  try{
+    await fbAuth.signInWithEmailAndPassword(email.trim(), pass);
+    alert('تم تسجيل الدخول ✅');
+    fbUpload();
+  }catch(e){ alert('البريد أو كلمة المرور غير صحيحة'); }
+};
+document.body.appendChild(fbBtn);
+
+fbAuth.onAuthStateChanged(function(u){
+  fbBtn.textContent = u ? '✅ الإدارة مسجلة' : '🔐 دخول الإدارة';
+});
+
+function fbUpload(){
+  if(!fbAuth.currentUser) return;
+  fbDoc.set({
+    publishedSlides: localStorage.publishedSlides || '[]',
+    news: localStorage.news || '[]',
+    updatedAt: Date.now()
+  }, {merge:true}).catch(function(){});
+}
+
+fbDoc.onSnapshot(function(snap){
+  if(!snap.exists) return;
+  const d = snap.data();
+  if(d.publishedSlides) localStorage.publishedSlides = d.publishedSlides;
+  if(d.news) localStorage.news = d.news;
+  if(window.refreshSlider) refreshSlider(false);
+  if(window.renderNews) renderNews();
+  if(window.updateAdmin) updateAdmin();
+});
+
+const fbOldSet = localStorage.setItem.bind(localStorage);
+localStorage.setItem = function(k, v){
+  fbOldSet(k, v);
+  if(k === 'publishedSlides' || k === 'news') fbUpload();
+};
+</script>
 </body>
 </html>
 <link rel="stylesheet" href="nav-fix.css?v=1">
