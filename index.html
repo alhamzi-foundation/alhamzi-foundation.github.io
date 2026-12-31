@@ -633,6 +633,27 @@ localStorage.setItem = function(k, v){
   if(k === 'publishedSlides' || k === 'news') fbUpload();
 };
 </script>
+ <script>
+setInterval(function(){
+  var btns = document.querySelectorAll('button,a');
+  var admin = null, portal = null;
+  btns.forEach(function(b){
+    if(b.textContent.includes('دخول الإدارة') || b.textContent.includes('الإدارة مسجلة')) admin = b;
+    if(b.textContent.trim() === 'بوابة المؤسسة') portal = b;
+  });
+  if(!admin || !portal) return;
+  var r = portal.getBoundingClientRect();
+  admin.style.position = 'fixed';
+  admin.style.left = r.left + 'px';
+  admin.style.width = r.width + 'px';
+  admin.style.height = r.height + 'px';
+  admin.style.bottom = (window.innerHeight - r.top + 8) + 'px';
+  admin.style.zIndex = '10001';
+  admin.style.borderRadius = '24px';
+  admin.style.fontSize = '16px';
+  admin.style.fontWeight = 'bold';
+}, 500);
+</script>
 </body>
 </html>
 <link rel="stylesheet" href="nav-fix.css?v=1">
