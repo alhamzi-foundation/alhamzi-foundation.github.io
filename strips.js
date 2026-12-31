@@ -69,18 +69,21 @@ function topFix(){
   s.placeholder='البحث';
   s.style.cssText+=';width:52px!important;min-width:52px!important;height:22px!important;font-size:8px!important;padding:2px 4px!important;margin:0!important;flex:0 0 auto!important;';
  }
- document.querySelectorAll('*').forEach(function(b){
+ document.querySelectorAll('a,button').forEach(function(b){
   var x=(b.textContent||'').trim();
   if(x.length<22&&(x.includes('قراءة')||x.includes('الإشعارات')||x.includes('مشاركة')||x==='EN'||x==='+I'||x==='-I'||x==='+ا'||x==='-ا')){
    b.style.cssText+=';font-size:7px!important;line-height:1.2!important;height:22px!important;min-height:22px!important;padding:2px 4px!important;white-space:nowrap!important;margin:0 1px!important;flex:0 0 auto!important;';
-   var bar=b.parentElement;
-   if(bar&&bar.parentElement)bar=bar.parentElement;
-   if(bar)bar.style.cssText+=';display:flex!important;flex-wrap:nowrap!important;align-items:center!important;transform:none!important;width:100%!important;max-width:100vw!important;overflow:visible!important;gap:2px!important;';
   }
  });
 }
-function run(){loaderFix();headStrip();breakingStrip();topFix();}
+function run(){loaderFix();headStrip();breakingStrip();}
 run();
-var iv=setInterval(run,50);
-setTimeout(function(){clearInterval(iv);setInterval(topFix,500);},30000);
+topFix();
+var iv=setInterval(run,200);
+setTimeout(function(){clearInterval(iv);},30000);
+setInterval(topFix,1000);
+setTimeout(function(){
+ var l=document.getElementById('loader');
+ if(l)l.style.setProperty('display','none','important');
+},6000);
 })();
