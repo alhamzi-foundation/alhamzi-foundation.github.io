@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إدارة المؤسسة</title>
+<style>
+body{font-family:Tahoma;background:#064e3b;color:#fff;padding:18px;text-align:center}
+input,textarea,button{width:100%;max-width:480px;padding:13px;margin:7px auto;display:block;border:0;border-radius:12px;font-size:17px;box-sizing:border-box}
+button{background:#f59e0b;font-weight:bold}
+.card{background:#fff;color:#111;border-radius:14px;padding:12px;margin:10px auto;max-width:480px}
+.del{background:#dc2626;color:#fff}
+</style>
+</head>
+<body>
+<h2>🔐 إدارة المؤسسة</h2>
+<div id="loginBox">
+<input id="email" type="email" placeholder="بريد الإدارة">
+<input id="pass" type="password" placeholder="كلمة المرور">
+<button onclick="login()">دخول</button>
+</div>
+<div id="panel" style="display:none">
+<p id="who"></p>
+<input id="title" placeholder="عنوان البطاقة">
+<textarea id="text" rows="4" placeholder="نص البطاقة أو الخبر"></textarea>
+<button onclick="publish()">نشر في الموقع</button>
+<button onclick="logout()">خروج</button>
+<div id="list"></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyDcu3LSnwgF--j0LbkOBxaT4Ar97IBMAhM",
+authDomain:"alhamzi-foundation.firebaseapp.com",
+projectId:"alhamzi-foundation",
+storageBucket:"alhamzi-foundation.firebasestorage.app",
+messagingSenderId:"459234612486",
+appId:"1:459234612486:web:afbddf18b386d322f07a87"
+});
+const auth=firebase.auth(),doc=firebase.firestore().collection('site').doc('data');
+let slides=[];
+async function login(){
+try{await auth.signInWithEmailAndPassword(email.value.trim(),pass.value)}
+catch(e){alert('البريد أو كلمة المرور غير صحيحة')}
+}
+function logout(){auth.signOut()}
+auth.onAuthStateChanged(u=>{
+loginBox.style.display=u?'none':'block';
+panel.style.display=u?'block':'none';
+if(u)who.textContent='مسجل دخول: '+u.email;
+});
+doc.onSnapshot(s=>{
+slides=s.exists?JSON.parse(s.data().publishedSlides||'[]'):[];
+list.innerHTML=slides.map((x,i)=>'<div class="card"><b>'+x.title+'</b><p>'+x.text+'</p><button class="del" onclick="del('+i+')">حذف</button></div>').join('');
+});
+async function save(){
+await doc.set({publishedSlides:JSON.stringify(slides),updatedAt:Date.now()},{merge:true});
+}
+async function publish(){
+if(!title.value||!text.value)return alert('اكتب العنوان والنص');
+slides.push({icon:'📰',title:title.value,text:text.value,link:'#news',btn:'اقرأ الخبر',img:''});
+await save();title.value='';text.value='';
+alert('تم النشر في الموقع ✅');
+}
+async function del(i){slides.splice(i,1);await save()}
+</script>
+</body>
+</html>
