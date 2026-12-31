@@ -676,3 +676,24 @@ setInterval(function(){
   document.body.appendChild(link);
 })();
 </script>
+<script>
+window.addEventListener('load',function(){
+setTimeout(function(){
+  if(document.getElementById('adminTab'))return;
+  var link=document.createElement('a');
+  link.id='adminTab';
+  link.href='admin2.html';
+  link.textContent='الإدارة';
+  var els=document.querySelectorAll('a,button,li,span,div');
+  for(var i=0;i<els.length;i++){
+    var t=els[i].textContent.trim();
+    if(t.indexOf('الرئيسية')>-1 && t.length<20){
+      link.className=els[i].className;
+      link.style.cssText='cursor:pointer;text-decoration:none';
+      els[i].parentNode.insertBefore(link,els[i].nextSibling);
+      return;
+    }
+  }
+},800);
+});
+</script>
