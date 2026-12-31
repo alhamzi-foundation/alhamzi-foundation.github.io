@@ -211,5 +211,54 @@ setInterval(function(){
   a.style.setProperty('box-shadow','0 4px 14px rgba(0,0,0,.4)','important');
 },100);
 </script>
+ <style>
+@keyframes goldMove2{
+  from{transform:translateX(70vw)}
+  to{transform:translateX(-70vw)}
+}
+</style>
+<script>
+setInterval(function(){
+  document.querySelectorAll('*').forEach(function(b){
+    var t=(b.textContent||'').trim();
+    if(t.length<22&&(t.includes('قراءة')||t.includes('الإشعارات')||t.includes('مشاركة'))){
+      b.style.setProperty('font-size','8px','important');
+      b.style.setProperty('padding','2px 4px','important');
+      b.style.setProperty('white-space','nowrap','important');
+      b.style.setProperty('margin','0','important');
+    }
+    if(b.children.length===0&&t.includes('التنموية')&&t.includes('الخيرية')){
+      if(!b.dataset.moving2){
+        b.textContent='اجتماعية - تنموية - خيرية - إنسانية - حقوقية';
+        b.dataset.moving2='1';
+      }
+      b.style.setProperty('display','inline-block','important');
+      b.style.setProperty('white-space','nowrap','important');
+      b.style.setProperty('font-size','11px','important');
+      b.style.setProperty('line-height','1.4','important');
+      b.style.setProperty('padding','0','important');
+      b.style.setProperty('animation','goldMove2 14s linear infinite','important');
+      var p=b.parentElement;
+      if(p){
+        p.style.setProperty('height','26px','important');
+        p.style.setProperty('min-height','26px','important');
+        p.style.setProperty('padding','0','important');
+        p.style.setProperty('overflow','hidden','important');
+        p.style.setProperty('display','flex','important');
+        p.style.setProperty('align-items','center','important');
+        p.style.setProperty('animation','none','important');
+        p.style.setProperty('transform','none','important');
+      }
+    }
+  });
+  var s=document.querySelector('input[placeholder*="ابحث"]');
+  if(s){
+    s.style.setProperty('width','72px','important');
+    s.style.setProperty('font-size','9px','important');
+    s.style.setProperty('padding','3px 6px','important');
+    s.style.setProperty('margin','0','important');
+  }
+},100);
+</script>
 </body>
 </html>
