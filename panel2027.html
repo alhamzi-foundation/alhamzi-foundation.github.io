@@ -17,7 +17,6 @@ img,video{max-width:100%}</style></head><body>
  onclick="localStorage.removeItem('token');token.value='';msg('انمسح التوكن')">🚪 تسجيل الخروج ومسح التوكن</button>
 <input id="token" class="w" type="password" placeholder="توكن GitHub">
 <button class="w" onclick="localStorage.token=token.value.trim();msg('انحفظ التوكن')">حفظ التوكن</button>
-
 <label><b>اختر نافذة الموقع اللي بتنشر فيها:</b></label>
 <select id="section" class="w">
 <option value="news">الأخبار</option>
@@ -64,7 +63,7 @@ img,video{max-width:100%}</style></head><body>
 <button class="pub" onclick="publish()">نشر الآن</button>
 <div id="msg">جاهز</div>
 <script>
-const OWNER="اسم-حسابك",REPO="اسم-المستودع",BRANCH="main";
+const OWNER="alhamzi-foundation",REPO="alhamzi-foundation.github.io",BRANCH="main";
 const $=id=>document.getElementById(id);
 token.value=localStorage.token||"";
 function msg(t){$("msg").textContent=t}
@@ -96,7 +95,7 @@ async function publish(){try{
  if(!localStorage.token)return msg("احفظ التوكن أول");
  const sec=section.value,postsFile="posts-"+sec+".json";
  let f=file.files[0],media="",type="";
- const curPromise=api(postsFile); // يجهز بالتوازي مع الرفع للسرعة
+ const curPromise=api(postsFile);
  if(f){type=f.type.split("/")[0];
   if(type==="image"){msg("ضغط الصورة...");f=await compressImage(f)}
   if(f.size>20*1048576)return msg("فوق 20 ميجا، صغّره أول");
