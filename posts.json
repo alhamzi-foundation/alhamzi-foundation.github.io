@@ -1,5 +1,26 @@
 [
   {
+    "title": "post1.jpg",
+    "content": "",
+    "media": [
+      {
+        "url": "https://raw.githubusercontent.com/alhamzi-foundation/alhamzi-foundation.github.io/main/uploads/1798826220402_Screenshot_________-_______1.jpg",
+        "type": "image",
+        "name": "Screenshot_٢٠٢٧٠١٠١-٢٠٥٣٠٧_1.jpg"
+      }
+    ],
+    "section": "home",
+    "tags": "",
+    "link": "",
+    "pinned": false,
+    "status": "published",
+    "date": "2027-01-01T17:57:12.395Z",
+    "font": "sans-serif",
+    "color": "#1a1a1a",
+    "titleColor": "#063d24",
+    "size": 18
+  },
+  {
     "title": "الحياة",
     "content": "الحياة لا يمكن لها أن تكن إلا بعز وكرامة",
     "section": "news",
