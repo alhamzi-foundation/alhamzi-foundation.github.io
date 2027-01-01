@@ -83,7 +83,86 @@ document.getElementById('site').addEventListener('load',function(){
  document.getElementById("myPosts").innerHTML=html;
 })();
 </script>
+<div style="max-width:700px;margin:auto;padding:14px;font-family:Tahoma">
+<button onclick="agencyForm.style.display=agencyForm.style.display=='none'?'block':'none'"
+ style="width:100%;padding:14px;font-size:18px;background:#7a1f1f;color:#fff;border:0;border-radius:10px">
+📰 نشر في وكالة أخبار المؤسسة</button>
 
+<div id="agencyForm" style="display:none;border:1px solid #ddd;border-radius:10px;padding:12px;margin-top:10px">
+<input id="aToken" type="password" placeholder="توكن GitHub" style="width:100%;padding:11px;margin:5px 0;box-sizing:border-box">
+<button onclick="localStorage.token=aToken.value.trim();aMsg.textContent='انحفظ التوكن'"
+ style="width:100%;padding:11px">حفظ التوكن</button>
+<input id="aTitle" placeholder="عنوان الخبر" style="width:100%;padding:11px;margin:5px 0;box-sizing:border-box">
+<textarea id="aBody" rows="5" placeholder="نص الخبر" style="width:100%;padding:11px;box-sizing:border-box"></textarea>
+<input id="aFile" type="file" accept="image/*,video/*,audio/*" style="width:100%;padding:11px">
+<div id="aPrev"></div>
+<button onclick="publishAgency()" style="width:100%;padding:14px;font-size:17px;background:#0a7d2c;color:#fff;border:0;border-radius:8px">نشر الخبر الآن</button>
+<div id="aMsg" style="background:#eee;padding:10px;border-radius:8px;margin-top:8px;white-space:pre-wrap">جاهز</div>
+</div>
+<h2>📰 وكالة أخبار المؤسسة</h2>
+<div id="agencyPosts"></div>
+</div>
+<script>
+const OWNER="alhamzi-foundation",REPO="alhamzi-foundation.github.io",BRANCH="main";
+aToken.value=localStorage.token||"";
+aFile.onchange=()=>{const f=aFile.files[0];if(!f)return;
+ const u=URL.createObjectURL(f);
+ aPrev.innerHTML=f.type.startsWith("video")?`<video controls src="${u}" style="max-width:100%"></video>`
+ :f.type.startsWith("audio")?`<audio controls src="${u}" style="width:100%"></audio>`
+ :`<img src="${u}" style="max-width:100%">`;
+ aMsg.textContent=f.name+" | "+(f.size/1048576).toFixed(2)+" ميجا"};
+function b64(buf){let s="";const b=new Uint8Array(buf);
+ for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));
+ return btoa(s)}
+async function api(p,m="GET",d){
+ const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${p}`,
+ {method:m,headers:{Authorization:"Bearer "+localStorage.token},
+ body:d?JSON.stringify(d):undefined});
+ if(r.status===404&&m==="GET")return null;
+ if(!r.ok)throw new Error(r.status+": "+(await r.text()).slice(0,200));
+ return r.json()}
+async function compress(f){const img=await createImageBitmap(f);
+ let w=img.width,h=img.height;if(w>1200){h=Math.round(h*1200/w);w=1200}
+ const c=document.createElement("canvas");c.width=w;c.height=h;
+ c.getContext("2d").drawImage(img,0,0,w,h);
+ return new Promise(r=>c.toBlob(r,"image/jpeg",.75))}
+async function publishAgency(){try{
+ if(!localStorage.token)return aMsg.textContent="احفظ التوكن أول";
+ let f=aFile.files[0],media="",type="";
+ const curP=api("posts-agency.json");
+ if(f){type=f.type.split("/")[0];
+  if(type==="image"){aMsg.textContent="ضغط الصورة...";f=await compress(f)}
+  if(f.size>20*1048576)return aMsg.textContent="فوق 20 ميجا، صغّره أول";
+  const ext=type==="image"?"jpg":f.name.split(".").pop().toLowerCase();
+  media="media/agency/"+Date.now()+"."+ext;aMsg.textContent="رفع الملف...";
+  await api(media,"PUT",{message:"agency media",branch:BRANCH,
+   content:b64(await f.arrayBuffer())})}
+ aMsg.textContent="نشر الخبر...";
+ const cur=await curP;
+ let posts=cur?JSON.parse(decodeURIComponent(escape(atob(cur.content)))):[];
+ posts.unshift({title:aTitle.value,section:"agency",
+  body:aBody.value.replace(/\n/g,"<br>"),media,type,
+  date:new Date().toISOString()});
+ await api("posts-agency.json","PUT",{message:"agency post",branch:BRANCH,
+  sha:cur?cur.sha:undefined,
+  content:btoa(unescape(encodeURIComponent(JSON.stringify(posts,null,2))))});
+ aMsg.textContent="تم نشر الخبر في الوكالة ✅ حدّث الصفحة";
+ loadAgency();
+}catch(e){aMsg.textContent="فشل: "+e.message}}
+async function loadAgency(){try{
+ const r=await fetch("posts-agency.json?t="+Date.now());
+ if(!r.ok)return;const posts=await r.json();let h="";
+ for(const p of posts){
+  h+="<article style='border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0'>";
+  if(p.title)h+="<h3>"+p.title+"</h3>";
+  if(p.media&&p.type==="image")h+="<img src='"+p.media+"' style='max-width:100%;border-radius:8px'>";
+  if(p.media&&p.type==="video")h+="<video controls src='"+p.media+"' style='max-width:100%'></video>";
+  if(p.media&&p.type==="audio")h+="<audio controls src='"+p.media+"' style='width:100%'></audio>";
+  h+="<div>"+(p.body||"")+"</div></article>"}
+ agencyPosts.innerHTML=h;
+}catch(e){}}
+loadAgency();
+</script>
 </body>
 </html>
 <script src="live-posts.js?v=1"></script>
