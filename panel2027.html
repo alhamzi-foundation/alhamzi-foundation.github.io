@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة النشر المتقدمة</title>
+<style>body{font-family:Tahoma;max-width:650px;margin:auto;padding:14px;background:#fafafa}
+input,select,button{padding:10px;margin:4px 0;font-size:15px}
+.w{width:100%;box-sizing:border-box}
+#editor{min-height:180px;border:1px solid #ccc;border-radius:8px;padding:12px;background:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:4px}.bar button{flex:1}
+.pub{width:100%;background:#0a7d2c;color:#fff;border:0;border-radius:8px;padding:14px;font-size:18px}
+#msg{white-space:pre-wrap;background:#eee;padding:10px;border-radius:8px;margin-top:8px}
+img,video{max-width:100%}</style></head><body>
+<h2>لوحة النشر المتقدمة</h2>
+<button class="w" style="background:#333;color:#fff;border:0;border-radius:8px"
+ onclick="location.href='index.html'">🏠 مغادرة اللوحة والدخول إلى الموقع</button>
+<button class="w" style="background:#b00020;color:#fff;border:0;border-radius:8px"
+ onclick="localStorage.removeItem('token');token.value='';msg('انمسح التوكن')">🚪 تسجيل الخروج ومسح التوكن</button>
+<input id="token" class="w" type="password" placeholder="توكن GitHub">
+<button class="w" onclick="localStorage.token=token.value.trim();msg('انحفظ التوكن')">حفظ التوكن</button>
+
+<label><b>اختر نافذة الموقع اللي بتنشر فيها:</b></label>
+<select id="section" class="w">
+<option value="news">الأخبار</option>
+<option value="videos">الفيديوهات</option>
+<option value="audio">الصوتيات</option>
+<option value="photos">الصور</option>
+<option value="articles">المقالات</option>
+</select>
+<input id="title" class="w" placeholder="عنوان المنشور">
+<div class="bar">
+<select onchange="cmd('fontName',this.value)">
+<option>Tahoma</option><option>Arial</option>
+<option value="'Traditional Arabic'">خط تقليدي</option>
+<option value="'Amiri',serif">أميري</option>
+<option value="'Cairo',sans-serif">القاهرة</option></select>
+<select onchange="cmd('fontSize',this.value)">
+<option value="3">عادي</option><option value="4">كبير</option>
+<option value="5">أكبر</option><option value="6">عنوان</option>
+<option value="7">ضخم</option><option value="2">صغير</option></select>
+<input type="color" onchange="cmd('foreColor',this.value)">
+<input type="color" onchange="cmd('hiliteColor',this.value)">
+</div>
+<div class="bar">
+<button onclick="cmd('bold')"><b>عريض</b></button>
+<button onclick="cmd('italic')"><i>مائل</i></button>
+<button onclick="cmd('underline')"><u>تسطير</u></button>
+<button onclick="cmd('justifyRight')">يمين</button>
+<button onclick="cmd('justifyCenter')">وسط</button>
+<button onclick="cmd('justifyLeft')">يسار</button>
+<button onclick="cmd('insertUnorderedList')">• قائمة</button>
+<button onclick="link()">رابط</button>
+<button onclick="cmd('removeFormat')">مسح التنسيق</button>
+</div>
+<div id="editor" contenteditable="true">اكتب المنشور هنا...</div>
+<label>الملف: صورة / فيديو / صوت</label>
+<input id="file" class="w" type="file" accept="image/*,video/*,audio/*">
+<label>ضغط الصورة، العرض الأقصى:</label>
+<select id="maxw" class="w"><option>800</option>
+<option selected>1200</option><option>1600</option></select>
+<label>جودة الصورة: <span id="qv">75</span>%</label>
+<input id="q" class="w" type="range" min="40" max="95" value="75"
+ oninput="qv.textContent=this.value">
+<div id="prev"></div>
+<button class="pub" onclick="publish()">نشر الآن</button>
+<div id="msg">جاهز</div>
+<script>
+const OWNER="اسم-حسابك",REPO="اسم-المستودع",BRANCH="main";
+const $=id=>document.getElementById(id);
+token.value=localStorage.token||"";
+function msg(t){$("msg").textContent=t}
+function cmd(c,v){document.execCommand(c,false,v);editor.focus()}
+function link(){const u=prompt("حط الرابط");if(u)cmd("createLink",u)}
+file.onchange=()=>{const f=file.files[0];if(!f)return;
+ const u=URL.createObjectURL(f);
+ prev.innerHTML=f.type.startsWith("video")?`<video controls src="${u}"></video>`
+ :f.type.startsWith("audio")?`<audio controls src="${u}"></audio>`:`<img src="${u}">`;
+ msg(f.name+" | "+(f.size/1048576).toFixed(2)+" ميجا"+
+ (f.size>20*1048576?"\n⚠️ فوق 20 ميجا، صغّره أول":""))};
+async function compressImage(f){
+ const img=await createImageBitmap(f);let w=img.width,h=img.height;
+ const m=+$("maxw").value;if(w>m){h=Math.round(h*m/w);w=m}
+ const c=document.createElement("canvas");c.width=w;c.height=h;
+ c.getContext("2d").drawImage(img,0,0,w,h);
+ return new Promise(r=>c.toBlob(r,"image/jpeg",+$("q").value/100))}
+function b64(buf){let s="";const b=new Uint8Array(buf);
+ for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));
+ return btoa(s)}
+async function api(p,m="GET",d){
+ const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${p}`,
+ {method:m,headers:{Authorization:"Bearer "+localStorage.token},
+ body:d?JSON.stringify(d):undefined});
+ if(r.status===404&&m==="GET")return null;
+ if(!r.ok)throw new Error(r.status+": "+(await r.text()).slice(0,200));
+ return r.json()}
+async function publish(){try{
+ if(!localStorage.token)return msg("احفظ التوكن أول");
+ const sec=section.value,postsFile="posts-"+sec+".json";
+ let f=file.files[0],media="",type="";
+ const curPromise=api(postsFile); // يجهز بالتوازي مع الرفع للسرعة
+ if(f){type=f.type.split("/")[0];
+  if(type==="image"){msg("ضغط الصورة...");f=await compressImage(f)}
+  if(f.size>20*1048576)return msg("فوق 20 ميجا، صغّره أول");
+  const ext=type==="image"?"jpg":f.name.split(".").pop().toLowerCase();
+  media="media/"+sec+"/"+Date.now()+"."+ext;msg("رفع الملف...");
+  await api(media,"PUT",{message:"media",branch:BRANCH,
+   content:b64(await f.arrayBuffer())})}
+ msg("نشر في نافذة: "+section.options[section.selectedIndex].text);
+ const cur=await curPromise;
+ let posts=cur?JSON.parse(decodeURIComponent(escape(atob(cur.content)))):[];
+ posts.unshift({title:title.value,section:sec,body:editor.innerHTML,
+  media,type,date:new Date().toISOString()});
+ await api(postsFile,"PUT",{message:"post "+sec,branch:BRANCH,
+  sha:cur?cur.sha:undefined,
+  content:btoa(unescape(encodeURIComponent(JSON.stringify(posts,null,2))))});
+ msg("تم النشر ✅ في "+postsFile);
+}catch(e){msg("فشل: "+e.message)}}
+</script></body></html>
