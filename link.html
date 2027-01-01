@@ -56,7 +56,34 @@ document.getElementById('site').addEventListener('load',function(){
  setInterval(hideOriginals,1000);
 });
 </script>
- <a href="panel.html" style="display:block;text-align:center;background:#063d24;color:#fff;padding:16px;margin:14px;border-radius:14px;font-size:19px;text-decoration:none;font-weight:bold">🔐 لوحة تحكم الإدارة</a>
+<a href="panel.html" style="display:block;text-align:center;background:#063d24;color:#fff;padding:16px;margin:14px;border-radius:14px;font-size:19px;text-decoration:none;font-weight:bold">🔐 لوحة تحكم الإدارة</a>
+<div id="myPosts" style="max-width:700px;margin:auto;padding:14px;font-family:Tahoma"></div>
+<script>
+(async()=>{
+ const secs=[["news","الأخبار"],["videos","الفيديوهات"],
+ ["audio","الصوتيات"],["photos","الصور"],["articles","المقالات"]];
+ let html="";
+ for(const [id,name] of secs){
+  try{
+   const r=await fetch("posts-"+id+".json?t="+Date.now());
+   if(!r.ok)continue;
+   const posts=await r.json();
+   if(!posts.length)continue;
+   html+="<h2>"+name+"</h2>";
+   for(const p of posts){
+    html+="<article style='border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0'>";
+    if(p.title)html+="<h3>"+p.title+"</h3>";
+    if(p.media&&p.type==="image")html+="<img src='"+p.media+"' style='max-width:100%;border-radius:8px'>";
+    if(p.media&&p.type==="video")html+="<video controls src='"+p.media+"' style='max-width:100%'></video>";
+    if(p.media&&p.type==="audio")html+="<audio controls src='"+p.media+"' style='width:100%'></audio>";
+    html+="<div>"+(p.body||"")+"</div></article>";
+   }
+  }catch(e){}
+ }
+ document.getElementById("myPosts").innerHTML=html;
+})();
+</script>
+
 </body>
 </html>
 <script src="live-posts.js?v=1"></script>
