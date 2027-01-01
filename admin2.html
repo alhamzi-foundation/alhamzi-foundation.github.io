@@ -479,3 +479,19 @@ document.body.appendChild(fab);
 },500);
 });
 </script>
+<script>
+window.addEventListener('load',()=>{
+setTimeout(()=>{
+document.querySelectorAll('a').forEach(a=>{
+if(a.textContent.includes('العودة للموقع'))a.remove();
+});
+let bak=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('نسخة احتياطية'));
+if(!bak)return;
+let a=document.createElement('a');
+a.innerHTML='🏠<br>العودة للموقع';
+a.href='agency3.html';
+a.style.cssText='background:#063d24;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px;font-size:14px;line-height:1.6;text-align:center;box-sizing:border-box';
+bak.after(a);
+},800);
+});
+</script>
