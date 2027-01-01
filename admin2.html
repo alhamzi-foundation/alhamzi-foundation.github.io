@@ -411,3 +411,21 @@ ghPublish(t.includes('مسودة')?'draft':'published');
 }
 },true);
 </script>
+<script>
+window.addEventListener('load',()=>{
+let d=document.createElement('div');
+d.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#063d24;padding:10px;display:flex;gap:8px';
+let i=document.createElement('input');
+i.type='password';
+i.placeholder='الصق التوكن هنا';
+i.value=localStorage.getItem('gh_token')||'';
+i.style.cssText='flex:1;padding:10px;border-radius:8px;border:none;font-size:15px';
+let b=document.createElement('button');
+b.textContent='حفظ التوكن';
+b.style.cssText='background:#c9a227;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:bold';
+b.onclick=()=>{localStorage.setItem('gh_token',i.value.trim());b.textContent='✅ انحفظ'};
+d.appendChild(i);d.appendChild(b);
+document.body.appendChild(d);
+});
+</script>
+
