@@ -440,3 +440,42 @@ a.style.cssText='background:#063d24;color:#fff;border-radius:10px;text-decoratio
 bak.after(a);
 });
 </script>
+<script>
+window.addEventListener('load',()=>{
+setTimeout(()=>{
+let inp=document.querySelector('input[type=password][placeholder*="التوكن"]');
+if(inp)inp.parentElement.style.display='none';
+
+let menu=document.createElement('div');
+menu.style.cssText='position:fixed;bottom:75px;right:15px;z-index:10001;background:#fff;border-radius:12px;box-shadow:0 4px 20px #0005;padding:8px;display:none;flex-direction:column;gap:6px;min-width:180px';
+
+let view=document.createElement('div');
+view.style.cssText='position:fixed;bottom:75px;left:15px;right:15px;z-index:10000;background:#fff;border:2px solid #063d24;border-radius:12px;padding:12px;word-break:break-all;display:none;font-size:13px';
+document.body.appendChild(view);
+
+function addBtn(txt,fn){
+let b=document.createElement('button');
+b.textContent=txt;
+b.style.cssText='padding:12px;border:none;border-radius:8px;background:#eef5f0;font-weight:bold;font-size:15px;text-align:right';
+b.onclick=()=>{fn();menu.style.display='none'};
+menu.appendChild(b);
+}
+addBtn('👁 إظهار التوكن',()=>{
+view.textContent=localStorage.getItem('gh_token')||'لا يوجد توكن محفوظ';
+view.style.display='block';
+});
+addBtn('🙈 إخفاء التوكن',()=>{view.style.display='none'});
+addBtn('🔄 تبديل التوكن',()=>{
+let t=prompt('الصق التوكن الجديد:');
+if(t){localStorage.setItem('gh_token',t.trim());alert('✅ تم تبديل التوكن')}
+});
+document.body.appendChild(menu);
+
+let fab=document.createElement('button');
+fab.textContent='☰';
+fab.style.cssText='position:fixed;bottom:15px;right:15px;z-index:10002;width:52px;height:52px;border-radius:50%;border:none;background:#063d24;color:#fff;font-size:24px;box-shadow:0 4px 15px #0006';
+fab.onclick=()=>{menu.style.display=menu.style.display=='flex'?'none':'flex'};
+document.body.appendChild(fab);
+},500);
+});
+</script>
