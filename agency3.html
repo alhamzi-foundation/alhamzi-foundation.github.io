@@ -32,6 +32,12 @@ header{background:#063d24;padding:52px 10px 20px;text-align:center;overflow:hidd
 .box{flex:1;overflow:hidden;display:flex;align-items:center}
 .ticker{color:var(--tickColor);font-family:var(--tickFont),Tahoma,sans-serif!important;white-space:nowrap;font-size:var(--tickSize);font-weight:700;animation:tick 10s linear infinite}
 @keyframes tick{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.postBar{display:flex;gap:4px;margin:14px 0 4px;padding:6px;background:#063d24;border:1px solid #c9a227;border-radius:30px;box-shadow:0 3px 10px #0003}
+.postBar button{flex:1;background:transparent;color:#fff;border:0;border-left:1px solid #c9a22766;border-radius:20px;padding:5px 1px;font-size:11px;font-weight:900;line-height:1.4;white-space:nowrap}
+.postBar button:last-child{border-left:0}
+.postBar button span{display:inline;font-size:13px;margin-left:2px}
+.postBar button.on{background:#c8102e;color:#fff}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#063d24;color:#fff;border:2px solid #c9a227;padding:10px 22px;border-radius:25px;font-weight:900;z-index:10001;display:none;white-space:nowrap}
 .close{display:block;margin:20px auto;background:#c8102e;color:#fff;border:0;padding:10px 46px;border-radius:30px;font-size:20px;font-weight:900}
 article{padding:6px 22px 30px;overflow:hidden}
 h1{font-size:5.2vw;font-weight:900;text-align:center;line-height:1.55;margin:8px 0;color:var(--color);white-space:nowrap!important;width:100%}
@@ -40,7 +46,7 @@ h1{font-size:5.2vw;font-weight:900;text-align:center;line-height:1.55;margin:8px
 p{font-size:var(--size);line-height:2;text-align:justify;margin:14px 0;color:var(--color)}
 .last{font-weight:700;color:#063d24;text-align:center}
 .back{position:fixed;bottom:26px;left:22px;background:#d4af37;color:#fff;padding:11px 18px;border-radius:25px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px #0005;z-index:9998}
-#menuBtn,#tickBtn,#pubBtn{position:fixed;top:8px;z-index:10000;background:#063d24;color:#fff;border:2px solid #c9a227;width:34px;height:34px;border-radius:50%;font-size:15px;font-weight:900;box-shadow:0 4px 14px #0007;padding:0}
+#menuBtn,#tickBtn,#pubBtn{position:fixed;top:8px;z-index:10000;background:#063d24;color:#fff;border:2px solid #c9a227;width:34px;height:34px;border-radius:50%;font-size:15px;font-weight:900;box-shadow:0 4px 14px #0007;padding:0;display:none}
 #menuBtn{left:8px}
 #tickBtn{left:46px;background:#c8102e}
 #pubBtn{left:84px;background:#0a7d2c}
@@ -67,14 +73,7 @@ p{font-size:var(--size);line-height:2;text-align:justify;margin:14px 0;color:var
 <h3>إعدادات الخط</h3>
 <label>نوع الخط</label>
 <select id="fontSel" onchange="applyFont()">
-<option value="Cairo">القاهرة Cairo</option>
-<option value="Amiri">أميري Amiri</option>
-<option value="Tajawal">تجول Tajawal</option>
-<option value="Almarai">المراعي Almarai</option>
-<option value="Scheherazade New">شهرزاد Scheherazade</option>
-<option value="Noto Naskh Arabic">نسخ Noto Naskh</option>
-<option value="Rubik">روبيك Rubik</option>
-<option value="Harmattan">هرمطان Harmattan</option>
+<option value="Cairo">القاهرة Cairo</option><option value="Amiri">أميري Amiri</option><option value="Tajawal">تجول Tajawal</option><option value="Almarai">المراعي Almarai</option><option value="Scheherazade New">شهرزاد Scheherazade</option><option value="Noto Naskh Arabic">نسخ Noto Naskh</option><option value="Rubik">روبيك Rubik</option><option value="Harmattan">هرمطان Harmattan</option>
 </select>
 <label>حجم الخط: <span class="val" id="sizeVal">21</span></label>
 <input type="range" id="sizeRange" min="16" max="32" value="21" oninput="applyFont()">
@@ -90,14 +89,7 @@ p{font-size:var(--size);line-height:2;text-align:justify;margin:14px 0;color:var
 <input type="text" id="tickText" value="كلمة وفاء في ذكرى أربعين الشهيد" oninput="applyTick()">
 <label>خط الشريط</label>
 <select id="tickFontSel" onchange="applyTick()">
-<option value="Cairo">القاهرة Cairo</option>
-<option value="Amiri">أميري Amiri</option>
-<option value="Tajawal">تجول Tajawal</option>
-<option value="Almarai">المراعي Almarai</option>
-<option value="Scheherazade New">شهرزاد Scheherazade</option>
-<option value="Noto Naskh Arabic">نسخ Noto Naskh</option>
-<option value="Rubik">روبيك Rubik</option>
-<option value="Harmattan">هرمطان Harmattan</option>
+<option value="Cairo">القاهرة Cairo</option><option value="Amiri">أميري Amiri</option><option value="Tajawal">تجول Tajawal</option><option value="Almarai">المراعي Almarai</option><option value="Scheherazade New">شهرزاد Scheherazade</option><option value="Noto Naskh Arabic">نسخ Noto Naskh</option><option value="Rubik">روبيك Rubik</option><option value="Harmattan">هرمطان Harmattan</option>
 </select>
 <label>حجم خط الشريط: <span class="val" id="tickSizeVal">17</span></label>
 <input type="range" id="tickSizeRange" min="13" max="26" value="17" oninput="applyTick()">
@@ -114,6 +106,7 @@ p{font-size:var(--size);line-height:2;text-align:justify;margin:14px 0;color:var
 <input type="text" id="aTitle" placeholder="عنوان الخبر">
 <label>نص الخبر</label>
 <textarea id="aBody" rows="5" placeholder="نص الخبر"></textarea>
+<button class="resetBtn" style="background:#063d24" onclick="pasteText()">📋 لصق النص المنسوخ</button>
 <label>صورة / فيديو / صوت</label>
 <input type="file" id="aFile" accept="image/*,video/*,audio/*" style="width:100%">
 <div id="aPrev"></div>
@@ -125,9 +118,10 @@ p{font-size:var(--size);line-height:2;text-align:justify;margin:14px 0;color:var
 <div class="s">مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي</div>
 </header>
 <div class="breaking"><div class="label">عاجل</div><div class="box"><div class="ticker" id="ticker">كلمة وفاء في ذكرى أربعين الشهيد</div></div></div>
+<div id="toast"></div>
 <button class="close" onclick="location.href='link.html?v=23'">إغلاق ✕</button>
 <div id="agencyPosts"></div>
-<article>
+<article data-id="post1">
 <h1>كلمة وفاء في ذكرى أربعين الشهيد</h1>
 <div class="line"></div>
 <div class="src">وكالة أخبار المؤسسة | خاص</div>
@@ -139,7 +133,7 @@ p{font-size:var(--size);line-height:2;text-align:justify;margin:14px 0;color:var
 <p>سلامٌ عليك يوم وُلدت، ويوم وقفتَ موقف الرجال، ويوم ارتقيتَ شهيدًا، ويوم تُبعث حيًّا. وسلامٌ على روحك الطاهرة، ما تعاقب الليل والنهار، وما بقي فينا قلبٌ يعرف معنى الوفاء.</p>
 <p class="last">رحمك الله يا شهيدنا، وجعل ذكراك نورًا لا ينطفئ، وسيرتك عهدًا لا يُنسى.</p>
 </article>
-<article>
+<article data-id="post2">
 <h1>كلمة المؤسسة في حق الشهيد</h1>
 <div class="line"></div>
 <div class="src">وكالة أخبار المؤسسة | خاص</div>
@@ -154,6 +148,72 @@ p{font-size:var(--size);line-height:2;text-align:justify;margin:14px 0;color:var
 </article>
 <a class="back" href="link.html?v=23">بوابة المؤسسة</a>
 <script>
+const PAGE_URL="https://raw.githack.com/alhamzi-foundation/alhamzi-foundation.github.io/main/agency3.html?v=12";
+if(location.search.indexOf('editor=1')>-1){
+ localStorage.editor='1';
+ history.replaceState(null,'',location.pathname+'?v=12');
+}
+if(localStorage.editor=='1')['menuBtn','tickBtn','pubBtn'].forEach(function(id){document.getElementById(id).style.display='block'});
+function toast(m){var e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+async function copyText(t,m){try{await navigator.clipboard.writeText(t)}catch(e){
+ var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}toast(m)}
+function articleText(btn){var a=btn.closest('article').cloneNode(true);
+ var bar=a.querySelector('.postBar');if(bar)bar.remove();
+ return a.innerText.trim()+'\n\n'+PAGE_URL}
+function copyArticle(btn){copyText(articleText(btn),'تم نسخ الخبر ✅')}
+function copyLink(){copyText(PAGE_URL,'تم نسخ رابط الوكالة ✅')}
+async function pasteText(){try{var t=await navigator.clipboard.readText();
+ if(t){aBody.value+=(aBody.value?'\n':'')+t;toast('تم اللصق ✅')}else toast('ما في نص منسوخ')}
+ catch(e){toast('الصق يدويًا: اضغط مطولًا في الخانة')}}
+async function sharePost(btn){var a=btn.closest('article');
+ var title=a.querySelector('h1')?a.querySelector('h1').innerText:'وكالة أخبار المؤسسة';
+ var d={title:title,text:title+'\nوكالة أخبار المؤسسة',url:PAGE_URL};
+ if(navigator.share){try{await navigator.share(d)}catch(e){}}else copyLink()}
+function invitePost(btn){var a=btn.closest('article');
+ var title=a.querySelector('h1')?a.querySelector('h1').innerText:'وكالة أخبار المؤسسة';
+ var t='أدعوك لقراءة: '+title+'\nوكالة أخبار مؤسسة الشهيد العميد / عبد المجيد خالد هاشم محمد الحمزي\n'+PAGE_URL;
+ location.href='https://wa.me/?text='+encodeURIComponent(t)}
+async function counter(name,dir){try{
+ var r=await fetch('https://api.counterapi.dev/v1/alhamzi-agency/'+name+'/'+dir);
+ var j=await r.json();return j.count}catch(e){return null}}
+async function toggleFollow(btn){var on=localStorage.agencyFollow=='1';
+ localStorage.agencyFollow=on?'0':'1';paintBars();
+ var c=await counter('follows',on?'down':'up');
+ if(c!=null)document.querySelectorAll('.followCount').forEach(e=>e.textContent=c);
+ toast(on?'ألغيت المتابعة':'تمت متابعة الوكالة ✅')}
+async function toggleLike(btn){var id=btn.closest('article').dataset.id||'post';
+ var key='like-'+id,on=localStorage[key]=='1';
+ localStorage[key]=on?'0':'1';paintBars();
+ var c=await counter('likes-'+id,on?'down':'up');
+ if(c!=null)btn.querySelector('.likeCount').textContent=c;
+ toast(on?'ألغيت الإعجاب':'أعجبك الخبر ❤️')}
+function paintBars(){
+ document.querySelectorAll('.followBtn').forEach(function(b){
+  var on=localStorage.agencyFollow=='1';b.classList.toggle('on',on);
+  b.querySelector('.followLabel').textContent=on?'تتم متابعتها':'متابعة'});
+ document.querySelectorAll('article').forEach(function(a){
+  var b=a.querySelector('.likeBtn');if(!b)return;
+  b.classList.toggle('on',localStorage['like-'+a.dataset.id]=='1')})}
+function makeBar(){
+ var d=document.createElement('div');d.className='postBar';
+ d.innerHTML=
+ '<button class="followBtn" onclick="toggleFollow(this)"><span>➕</span><i class="followLabel" style="font-style:normal">متابعة</i> <b class="followCount"></b></button>'+
+ '<button class="likeBtn" onclick="toggleLike(this)"><span>❤️</span>إعجاب <b class="likeCount"></b></button>'+
+ '<button onclick="copyArticle(this)"><span>📋</span>نسخ</button>'+
+ '<button onclick="sharePost(this)"><span>📤</span>مشاركة</button>'+
+ '<button onclick="invitePost(this)"><span>💌</span>دعوة</button>';
+ return d}
+async function addBars(){
+ document.querySelectorAll('article').forEach(function(a){
+  if(!a.querySelector('.postBar'))a.appendChild(makeBar())});
+ paintBars();
+ var f=await counter('follows','');
+ if(f!=null)document.querySelectorAll('.followCount').forEach(e=>e.textContent=f);
+ document.querySelectorAll('article').forEach(async function(a){
+  var c=await counter('likes-'+a.dataset.id,'');
+  if(c!=null)a.querySelector('.likeCount').textContent=c})}
+addBars();
+
 function togglePanel(id){
  ['panel','tickPanel','pubPanel'].forEach(function(x){
   var p=document.getElementById(x);
@@ -235,14 +295,16 @@ async function publishAgency(){try{
 async function loadAgency(){try{
  const r=await fetch("posts-agency.json?t="+Date.now());
  if(!r.ok)return;const posts=await r.json();let h="";
- for(const p of posts){h+="<article>";
+ posts.forEach(function(p,i){
+  var id='p'+String(p.date||i).replace(/[^0-9]/g,'').slice(0,14);
+  h+="<article data-id='"+id+"'>";
   if(p.title)h+="<h1>"+p.title+"</h1><div class='line'></div><div class='src'>وكالة أخبار المؤسسة | خاص</div>";
   if(p.media&&p.type==="image")h+="<img src='"+p.media+"'>";
   if(p.media&&p.type==="video")h+="<video controls src='"+p.media+"'></video>";
   if(p.media&&p.type==="audio")h+="<audio controls src='"+p.media+"'></audio>";
   if(p.body)h+="<p>"+p.body+"</p>";
-  h+="</article>"}
- agencyPosts.innerHTML=h;
+  h+="</article>"});
+ agencyPosts.innerHTML=h;addBars();
 }catch(e){}}
 loadAgency();
 </script>
