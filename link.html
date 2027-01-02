@@ -18,91 +18,65 @@ body{margin:0}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 #bar{position:fixed;top:62px;left:6px;right:6px;z-index:9999;display:flex;gap:6px}
 #bar button{background:#063d24;color:#fff;border:2px solid #c9a227;padding:9px 4px;border-radius:30px;font-size:13px;font-weight:900;box-shadow:0 4px 14px #0007;white-space:nowrap;height:42px}
-#agencyBtn{flex:1.7}
-#shareBtn{flex:1}
-#notifBtn{flex:1.1}
+#agencyBtn{flex:1.7}#shareBtn{flex:1}#notifBtn{flex:1.1}
+#agencyPage{position:fixed;left:6px;right:6px;bottom:6px;z-index:10000;background:#f7f5ee;overflow:auto;display:none;padding:12px;max-height:58vh;border:2px solid #c9a227;border-radius:18px;box-shadow:0 8px 30px #0009}
+#agencyPage .box{max-width:700px;margin:auto}
+#agencyPage h2{color:#063d24;text-align:center;margin:8px 0;font-size:19px}
+.btn{width:100%;padding:12px;font-size:16px;border:0;border-radius:10px;margin:5px 0;font-weight:bold}
+.green{background:#063d24;color:#fff;border:2px solid #c9a227}
+.red{background:#7a1f1f;color:#fff}
+.pub{background:#0a7d2c;color:#fff}
+#agencyForm{display:none;background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;margin-top:10px}
+#agencyForm input,#agencyForm textarea{width:100%;padding:11px;margin:5px 0}
+#aMsg{background:#eee;padding:10px;border-radius:8px;margin-top:8px;white-space:pre-wrap}
+article{background:#fff;border:1px solid #ddd;border-top:4px solid #c9a227;border-radius:10px;padding:12px;margin:10px 0}
+article img,article video{max-width:100%;border-radius:8px}
+article audio{width:100%}
 </style>
 </head>
 <body>
 <iframe id="site" src="index.html?v=54" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
 <div id="bar">
-<button id="agencyBtn" onclick="location.href='agency3.html?v=5'">📰 وكالة أخبار المؤسسة</button>
+<button id="agencyBtn" onclick="openAgency()">📰 وكالة أخبار المؤسسة</button>
 <button id="shareBtn" onclick="press('مشاركة')">مشاركة 🔗</button>
 <button id="notifBtn" onclick="press('الإشعارات')">الإشعارات 🔔</button>
 </div>
-<script>
-function allBtns(word){
- var list=[];
- try{
-  var d=document.getElementById('site').contentDocument;
-  d.querySelectorAll('button,a,div,span,li').forEach(function(el){
-   var t=(el.textContent||'').trim();
-   if(t.indexOf(word)>-1&&t.length<25&&el.children.length<=2)list.push(el);
-  });
- }catch(e){}
- return list;
-}
-function hideOriginals(){
- ['مشاركة','الإشعارات'].forEach(function(w){
-  allBtns(w).forEach(function(el){el.style.visibility='hidden';});
- });
-}
-function press(word){
- var list=allBtns(word);
- if(list.length)list[list.length-1].click();
-}
-document.getElementById('site').addEventListener('load',function(){
- hideOriginals();
- setInterval(hideOriginals,1000);
-});
-</script>
-<a href="panel.html" style="display:block;text-align:center;background:#063d24;color:#fff;padding:16px;margin:14px;border-radius:14px;font-size:19px;text-decoration:none;font-weight:bold">🔐 لوحة تحكم الإدارة</a>
-<div id="myPosts" style="max-width:700px;margin:auto;padding:14px;font-family:Tahoma"></div>
-<script>
-(async()=>{
- const secs=[["news","الأخبار"],["videos","الفيديوهات"],
- ["audio","الصوتيات"],["photos","الصور"],["articles","المقالات"]];
- let html="";
- for(const [id,name] of secs){
-  try{
-   const r=await fetch("posts-"+id+".json?t="+Date.now());
-   if(!r.ok)continue;
-   const posts=await r.json();
-   if(!posts.length)continue;
-   html+="<h2>"+name+"</h2>";
-   for(const p of posts){
-    html+="<article style='border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0'>";
-    if(p.title)html+="<h3>"+p.title+"</h3>";
-    if(p.media&&p.type==="image")html+="<img src='"+p.media+"' style='max-width:100%;border-radius:8px'>";
-    if(p.media&&p.type==="video")html+="<video controls src='"+p.media+"' style='max-width:100%'></video>";
-    if(p.media&&p.type==="audio")html+="<audio controls src='"+p.media+"' style='width:100%'></audio>";
-    html+="<div>"+(p.body||"")+"</div></article>";
-   }
-  }catch(e){}
- }
- document.getElementById("myPosts").innerHTML=html;
-})();
-</script>
-<div style="max-width:700px;margin:auto;padding:14px;font-family:Tahoma">
-<button onclick="agencyForm.style.display=agencyForm.style.display=='none'?'block':'none'"
- style="width:100%;padding:14px;font-size:18px;background:#7a1f1f;color:#fff;border:0;border-radius:10px">
-📰 نشر في وكالة أخبار المؤسسة</button>
 
-<div id="agencyForm" style="display:none;border:1px solid #ddd;border-radius:10px;padding:12px;margin-top:10px">
-<input id="aToken" type="password" placeholder="توكن GitHub" style="width:100%;padding:11px;margin:5px 0;box-sizing:border-box">
-<button onclick="localStorage.token=aToken.value.trim();aMsg.textContent='انحفظ التوكن'"
- style="width:100%;padding:11px">حفظ التوكن</button>
-<input id="aTitle" placeholder="عنوان الخبر" style="width:100%;padding:11px;margin:5px 0;box-sizing:border-box">
-<textarea id="aBody" rows="5" placeholder="نص الخبر" style="width:100%;padding:11px;box-sizing:border-box"></textarea>
-<input id="aFile" type="file" accept="image/*,video/*,audio/*" style="width:100%;padding:11px">
-<div id="aPrev"></div>
-<button onclick="publishAgency()" style="width:100%;padding:14px;font-size:17px;background:#0a7d2c;color:#fff;border:0;border-radius:8px">نشر الخبر الآن</button>
-<div id="aMsg" style="background:#eee;padding:10px;border-radius:8px;margin-top:8px;white-space:pre-wrap">جاهز</div>
-</div>
+<div id="agencyPage"><div class="box">
+<button class="btn green" onclick="agencyPage.style.display='none'">✖ إغلاق</button>
 <h2>📰 وكالة أخبار المؤسسة</h2>
-<div id="agencyPosts"></div>
+<button class="btn green" onclick="location.href='agency3.html?v=5'">فتح صفحة الوكالة الأصلية</button>
+<button class="btn red" onclick="agencyForm.style.display=agencyForm.style.display=='none'?'block':'none'">✍️ نشر خبر جديد في الوكالة</button>
+<div id="agencyForm">
+<input id="aToken" type="password" placeholder="توكن GitHub">
+<button class="btn" onclick="localStorage.token=aToken.value.trim();aMsg.textContent='انحفظ التوكن'">حفظ التوكن</button>
+<input id="aTitle" placeholder="عنوان الخبر">
+<textarea id="aBody" rows="5" placeholder="نص الخبر"></textarea>
+<input id="aFile" type="file" accept="image/*,video/*,audio/*">
+<div id="aPrev"></div>
+<button class="btn pub" onclick="publishAgency()">نشر الخبر الآن</button>
+<div id="aMsg">جاهز</div>
 </div>
+<div id="agencyPosts"></div>
+<div id="myPosts"></div>
+<a href="panel.html" style="display:block;text-align:center;background:#063d24;color:#fff;padding:14px;margin:12px 0;border-radius:14px;font-size:17px;text-decoration:none;font-weight:bold">🔐 لوحة تحكم الإدارة</a>
+</div></div>
+
 <script>
+function allBtns(word){var list=[];try{
+ var d=document.getElementById('site').contentDocument;
+ d.querySelectorAll('button,a,div,span,li').forEach(function(el){
+  var t=(el.textContent||'').trim();
+  if(t.indexOf(word)>-1&&t.length<25&&el.children.length<=2)list.push(el);});
+}catch(e){}return list}
+function hideOriginals(){['مشاركة','الإشعارات'].forEach(function(w){
+ allBtns(w).forEach(function(el){el.style.visibility='hidden'})})}
+function press(word){var list=allBtns(word);
+ if(list.length)list[list.length-1].click()}
+document.getElementById('site').addEventListener('load',function(){
+ hideOriginals();setInterval(hideOriginals,1000)});
+
+function openAgency(){agencyPage.style.display='block';loadAgency();loadPosts()}
 const OWNER="alhamzi-foundation",REPO="alhamzi-foundation.github.io",BRANCH="main";
 aToken.value=localStorage.token||"";
 aFile.onchange=()=>{const f=aFile.files[0];if(!f)return;
@@ -146,23 +120,30 @@ async function publishAgency(){try{
  await api("posts-agency.json","PUT",{message:"agency post",branch:BRANCH,
   sha:cur?cur.sha:undefined,
   content:btoa(unescape(encodeURIComponent(JSON.stringify(posts,null,2))))});
- aMsg.textContent="تم نشر الخبر في الوكالة ✅ حدّث الصفحة";
+ aMsg.textContent="تم نشر الخبر في الوكالة ✅";
  loadAgency();
 }catch(e){aMsg.textContent="فشل: "+e.message}}
+function render(posts){let h="";
+ for(const p of posts){h+="<article>";
+  if(p.title)h+="<h3>"+p.title+"</h3>";
+  if(p.media&&p.type==="image")h+="<img src='"+p.media+"'>";
+  if(p.media&&p.type==="video")h+="<video controls src='"+p.media+"'></video>";
+  if(p.media&&p.type==="audio")h+="<audio controls src='"+p.media+"'></audio>";
+  h+="<div>"+(p.body||"")+"</div></article>"}return h}
 async function loadAgency(){try{
  const r=await fetch("posts-agency.json?t="+Date.now());
- if(!r.ok)return;const posts=await r.json();let h="";
- for(const p of posts){
-  h+="<article style='border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0'>";
-  if(p.title)h+="<h3>"+p.title+"</h3>";
-  if(p.media&&p.type==="image")h+="<img src='"+p.media+"' style='max-width:100%;border-radius:8px'>";
-  if(p.media&&p.type==="video")h+="<video controls src='"+p.media+"' style='max-width:100%'></video>";
-  if(p.media&&p.type==="audio")h+="<audio controls src='"+p.media+"' style='width:100%'></audio>";
-  h+="<div>"+(p.body||"")+"</div></article>"}
- agencyPosts.innerHTML=h;
+ agencyPosts.innerHTML=r.ok?render(await r.json()):"<p style='text-align:center'>لا توجد أخبار منشورة بعد</p>";
 }catch(e){}}
-loadAgency();
+async function loadPosts(){
+ const secs=[["news","الأخبار"],["videos","الفيديوهات"],["audio","الصوتيات"],["photos","الصور"],["articles","المقالات"]];
+ let html="";
+ for(const [id,name] of secs){try{
+  const r=await fetch("posts-"+id+".json?t="+Date.now());
+  if(!r.ok)continue;const posts=await r.json();
+  if(posts.length)html+="<h2>"+name+"</h2>"+render(posts);
+ }catch(e){}}
+ myPosts.innerHTML=html}
 </script>
+<script src="live-posts.js?v=1"></script>
 </body>
 </html>
-<script src="live-posts.js?v=1"></script>
